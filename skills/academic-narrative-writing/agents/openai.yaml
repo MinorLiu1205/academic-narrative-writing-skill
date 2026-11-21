@@ -1,0 +1,6 @@
+interface:
+  display_name: "Academic Narrative Writing v2.0"
+  short_description: "以科学主张、证据边界与研究决策推动中英文学术论述和结构修订"
+  default_prompt: "请使用 $academic-narrative-writing 审阅这段学术文本，保留科学限定并检查论证连续性。"
+policy:
+  allow_implicit_invocation: true
