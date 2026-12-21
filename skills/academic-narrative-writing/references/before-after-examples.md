@@ -1,4 +1,4 @@
-# 编辑判断示例 · v2.1.2
+# 编辑判断示例 · v2.1.3
 
 以下是虚构微型语言测试，不是研究事实或可复用结论。
 
@@ -87,3 +87,51 @@
 **With a documented link.** “The increase in electricity use was concentrated between noon and 4 pm, when the building logs showed that the chillers were running. We used the chiller submeter to examine how much electricity the chillers drew during those hours.”
 
 A shared time window makes the measurement relevant. Establishing a contribution to the increase also requires a suitable comparison period. Without operating logs or other support, present the submeter analysis as a separate question.
+
+## 同一组观察怎样从标题写到下一段
+
+下列资料均为虚构。例句只展示给定事实所支持的写法。
+
+### 标题、开头和结尾各解决一个问题
+
+**材料**　图书馆有 20 家分馆。在两个观察周之间，12 家试行周末延时开放，全部 12 家的周末入馆次数均增加。另 8 家中有 3 家增加。延时组中，3 家的全周入馆次数增加，9 家未增加。分时统计可以区分原开放时段和新增时段，没有个人追踪记录。
+
+**原稿**　“开放时间调整及入馆情况分析。我们进一步分析了各馆的变化。延时组周末入馆次数增加的有 12 家，另一组有 3 家，延时组有 9 家全周未增加。综上，延时开放吸引了更多读者。随后又分析了分时数据。”
+
+**可用标题**　延时开放的分馆周末入馆次数均增加
+
+**正文**　“两个观察周相比，12 家延时开放的分馆周末入馆次数均增加，另 8 家中有 3 家增加。在延时组，只有 3 家的全周入馆次数也增加。由此可见，延时组各馆的共同变化限于周末，不能概括为全周入馆次数普遍增加。”
+
+**下一段可以这样开头**　“为确定增量出现在哪些时段，我们分别查看了原开放时段与新增时段的入馆记录。”
+
+**再压缩一次**　如果读者只需知道周末和全周的区别，正文可直接写成“与前一个观察周相比，12 家延时开放的分馆周末入馆次数均增加，另 8 家中有 3 家增加。延时组 12 家中有 9 家的全周入馆次数未增加。”末句已经把两种时间范围区分开。现有材料不能证明读者人数增加，也不能证明同一批人改变了到访时间。若资料没有分时记录，省去下一段的预告。
+
+### 条件先于数字
+
+**中文**　“从 7 月起，换乘乘客第二次上车无须刷卡。下半年刷卡次数同比减少 18%，单凭刷卡记录无法确定同期乘车人次的变化。”
+
+**English**　“Starting in July, passengers no longer tapped their cards on the second leg of a transfer. Recorded taps fell by 18% in the second half of the year compared with the same period a year earlier. Tap counts alone could no longer establish how ridership had changed.”
+
+若直接把下降写成客流减少，标题就已经越过了计数规则所允许的范围。
+
+### 两个分母，一条有用的判断
+
+“4,000 份投稿中，600 份来自初次投稿者。其中 120 份获选，占初次投稿者稿件的 20%。本期全部 300 份入选稿件中，初次投稿者的稿件占 40%。”两项比例分别描述入选率和构成。若问题只关心入选率，第二项可移到汇总表。不能把 40% 误作初次投稿者的入选率。
+
+### 从总排名引出另一问题
+
+“全年预测误差最低的是模型甲。按原有综合评分，模型乙排第三。我们关注的另一个问题是信号中断时能否继续给出预测。前三名中只有模型乙可以直接使用离线缓存，后续断网试验因此选用模型乙。”
+
+这一写法要求已有记录支持选择理由。若试验在评分前就已选定模型乙，可写“断网试验使用了此前选定的模型乙。它在综合评分中列第三，支持离线缓存。”不能把后来得到的名次改写成原始决策依据。
+
+### 一处收束足以连接两项证据
+
+“馆藏目录将桥梁的通车年份记为 1912 年，市政年报记为 1914 年。”若两种记录的定义均不明确，可在列明出处后停笔。若下一段已有同期报刊对‘临时开放’和‘正式通车’的原始记载，可由这两个用词切入，核对各记录指代的事件。没有这项材料时，不能补写分期通车的解释。
+
+### Let the last observation do the work
+
+**Before**　“Changes in repair time were investigated. The median fell from 50 to 34 minutes across the same eight workshops. Two workshops took longer. Overall, the results suggest shorter repair times.”
+
+**After**　“Across the same eight workshops, the median repair time fell from 50 to 34 minutes. In two workshops, repairs took longer.”
+
+The exception limits the scope of the first sentence. Repeating the median trend would obscure that point. A follow-up paragraph on staffing needs actual staffing records and a reason to consider them. No explanation for the two exceptions is implied here.

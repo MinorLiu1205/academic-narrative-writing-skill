@@ -1,6 +1,6 @@
 # academic-narrative-writing
 
-当前版本为 v2.1.2，适用于中英文 Article 全篇、图表与补充材料。完整规范见 [style-charter.md](references/style-charter.md)。
+当前版本为 v2.1.3，适用于中英文 Article 全篇、图表与补充材料。完整规范见 [style-charter.md](references/style-charter.md)。
 
 ## 安装与使用
 
@@ -12,4 +12,4 @@
 
 在此目录运行 `shasum -a 256 -c SHA256SUMS.txt` 可核对文件完整性。使用 [验收案例](tests/acceptance-cases.md) 检查编辑判断；格式检查与行为测试分别记录。
 
-标准名称与调用策略保持不变，显示名称为 Academic Narrative Writing v2.1.2。若要回退，恢复备份的整个同名目录并重新校验，避免混用两个版本的参考文件。本包采用 CC BY 4.0，署名为 MinorLiu1205；见 LICENSE 与 ATTRIBUTION.md。
+标准名称与调用策略保持不变，显示名称为 Academic Narrative Writing v2.1.3。若要回退，恢复备份的整个同名目录并重新校验，避免混用两个版本的参考文件。本包采用 CC BY 4.0，署名为 MinorLiu1205；见 LICENSE 与 ATTRIBUTION.md。

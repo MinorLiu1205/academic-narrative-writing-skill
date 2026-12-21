@@ -1,8 +1,8 @@
-# Academic Narrative Writing v2.1.2
+# Academic Narrative Writing v2.1.3
 
 面向各学科中英文 Article 的写作、结构审阅、修订与翻译。覆盖标题、摘要、引言、方法、结果、讨论、结论、图表及补充材料。适配原始研究、理论与方法论文、综述、观点文章，也可按需用于基金与方案。
 
-**版本 v2.1.2 · 2026-12-21 · MinorLiu1205 · CC BY 4.0**
+**版本 v2.1.3 · 2026-12-21 · MinorLiu1205 · CC BY 4.0**
 
 ## 这一版解决什么问题
 
@@ -12,15 +12,22 @@
 - 描述核心定量发现时说明方向、量级与不确定性。定性研究通过具体材料和反例说明模式，避免虚构频次。
 - 多项次要结果可成组概括，保留关键分歧。跨研究仅按真实可比范围衔接。保留预设、探索、独立比较与真实分析流程的区别。
 
-### v2.1.2 的修订重点
+### v2.1.3 的修订重点
 
-“航班延误的时段分析”只告诉读者研究了什么。“晚班延误时间缩短，早班变化方向尚不明确”让读者先看到主要发现和判断范围。正文可直接给出两个时段各自的估计与区间。两项估计的精度不同，本身不能证明时段间有差异。
+让标题、首句和末句各自帮助读者理解一个问题。
 
-- 连读小标题时，能否说出主要发现？隐去标题和图号后，能否从正文说明依据与适用条件？
-- 删去一个数字，读者会不会误判差异有多大、涉及多少对象或估计有多准？按这一判断[安排正文和图表](skills/academic-narrative-writing/references/results-reporting.md)。
-- 为何从总体转向某个具体对象？用可核实的联系说明选择依据。常规诊断细节交给方法或补充材料，足以改变推断的质量问题留在相关发现旁。
+> **延时开放的分馆周末入馆次数均增加**
+>
+> 与前一个观察周相比，12 家延时开放的分馆周末入馆次数均增加，另 8 家中有 3 家增加。延时组 12 家中有 9 家的全周入馆次数未增加。
 
-参阅[虚构中英文示例](skills/academic-narrative-writing/references/before-after-examples.md)，比较同一项指标在不同研究问题中的写法。
+这个虚构例子中，标题概括发现，首句补足参照，末句说明换成全周统计后结论的适用范围。入馆次数不足以说明有多少人改变了到访习惯。可以直接收段。
+
+- **小标题**优先保留一项能成立的简短判断。如果删去条件会改变含义，就把条件放回去。
+- **段内**通常先写观察，再交代证据让读者多知道了什么。计数规则有变时，可先说明口径。用关键比较或例外收尾，不强加总结句。
+- **段间**连读前一段末句与后一段首句。删去重复，补足有依据的联系。多段可以共用一次综合判断。
+- **跨来源比较**区分参照与分母、测量范围与数值、实际排序与后续选择依据。
+
+参阅[段落衔接](skills/academic-narrative-writing/references/narrative-logic.md)、[结果写作](skills/academic-narrative-writing/references/results-reporting.md)和[中英文虚构示例](skills/academic-narrative-writing/references/before-after-examples.md)。
 
 ## 核心写作约束
 
@@ -42,13 +49,13 @@
 | [结果写作](skills/academic-narrative-writing/references/results-reporting.md) | 分母、定量与定性表达、证据分层和跨方法承接 |
 | [编辑示例](skills/academic-narrative-writing/references/before-after-examples.md) | 跨学科虚构短例与判断依据 |
 | [检查清单](skills/academic-narrative-writing/references/revision-checklist.md) | 科学与读者双向检查、充分披露及免责表达判断 |
-| [验收场景](skills/academic-narrative-writing/tests/acceptance-cases.md) | 33 项跨领域编辑判断测试 |
+| [验收场景](skills/academic-narrative-writing/tests/acceptance-cases.md) | 43 项跨领域编辑判断测试 |
 | [安装与使用](skills/academic-narrative-writing/README.md) | 完整导入、调用与文件校验 |
 | [版本沿革](VERSION_HISTORY.md) | 写作规则的演变与公开版本范围 |
 
 ## 使用示例
 
-> 请使用 $academic-narrative-writing 整合这份 Results。保留主要比较和反例，将补充材料中的敏感性分析集中概括。只改正文，另列待核实信息。
+> 请使用 $academic-narrative-writing 审阅这份 Results。先连读小标题，再分别读段内首尾与跨段相邻两句。指出重复、跳步和结论过宽的位置。只给意见。
 
 > Use $academic-narrative-writing to check whether the title, abstract and conclusions are supported by the same population, comparisons and outcome definitions. Report discrepancies only.
 
