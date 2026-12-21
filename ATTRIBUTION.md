@@ -1,6 +1,6 @@
 # 署名与许可
 
-**作品：** academic-narrative-writing 2.0.1  
+**作品：** academic-narrative-writing 2.1<br>
 **署名：** [MinorLiu1205](https://github.com/MinorLiu1205)  
 **来源：** [https://github.com/MinorLiu1205/academic-narrative-writing-skill](https://github.com/MinorLiu1205/academic-narrative-writing-skill)  
 **许可：** [Creative Commons Attribution 4.0 International（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)
@@ -13,4 +13,4 @@ Copyright © 2026 MinorLiu1205.
 
 推荐署名示例：
 
-> academic-narrative-writing 2.0.1，MinorLiu1205，CC BY 4.0。来源：https://github.com/MinorLiu1205/academic-narrative-writing-skill。如有修改，请补充修改说明。
+> academic-narrative-writing 2.1，MinorLiu1205，CC BY 4.0。来源：https://github.com/MinorLiu1205/academic-narrative-writing-skill。如有修改，请补充修改说明。
