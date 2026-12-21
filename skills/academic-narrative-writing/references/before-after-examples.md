@@ -1,4 +1,4 @@
-# 编辑判断示例 · v2.1
+# 编辑判断示例 · v2.1.1
 
 以下是虚构微型语言测试，不是研究事实或可复用结论。
 
@@ -23,3 +23,33 @@
 **质性研究。** 访谈中，轮班人员描述照明时段与工作时间冲突。也有人在照明充足时因入口关闭无法使用场地。可写“开放时间限制了轮班人员使用场地。部分叙述指向夜间照明时段，另有受访者提到，照明开启时入口仍可能关闭。”例外改变了解释范围，不能据此估算总体发生率。
 
 **Changing the unit of observation.** “The district average concealed differences among schools. Attendance rose in five schools and fell in two (Table 2). Individual attendance records were unavailable, so these comparisons describe schools.” The last sentence earns its place when the draft otherwise implies that individual students improved. Do not add it routinely.
+
+## 事实相邻时怎样决定句间关系
+
+以下材料彼此独立，均为虚构。每例给出决定句间关系的事实。换了研究问题，写法也可能改变。
+
+### 把例外放在正确的指标旁
+
+原句写“尽管所有车次的能耗都下降，仍有两班车晚点时间增加”。材料中没有能耗与晚点之间的预测。可写“复测的 24 个车次能耗均下降。晚点时间在 22 个车次缩短，另有 2 个车次延长。”两班车限定的是晚点时间的总体表现。
+
+若研究事先预测节能方案会同时缩短所有车次的晚点时间，可以改为“24 个车次能耗均下降。与所有车次晚点时间都会缩短的预测不同，2 个车次的晚点时间延长。”此时要让读者知道哪项预期落空。
+
+### 变化与终点分别报告
+
+“40 个监测点的夜间平均声级均下降。以 50 dB 为分组界值，高于该值的点位由 31 个减至 18 个。”下降和高于界值可以同时成立。材料只把 50 dB 用于分组，不能改写为法定限值。若研究目标明定所有点位均不超过 50 dB，末句可以交代“仍有 18 个点位未达到项目目标”。
+
+### 先回答读者关心的频率问题
+
+**关注类型。** “最常见的标注问题为漏标（19/100）和边界偏移（13/100）。100 幅图像中，26 幅至少出现一种问题。同一幅图像可有多类问题。”
+
+**关注总体。** “100 幅图像中有 26 幅至少出现一种标注问题，其中 19 幅存在漏标，13 幅存在边界偏移。两类问题可以并存。”此处报告类别数量，未把 26 幅误作原比例的分母。
+
+### 给区间以实际含义
+
+两种设备比较的耗时差均按新设备减旧设备计算。甲任务平均差为 −0.1 秒（95% CI 为 −0.2 至 +0.1 秒），乙任务为 −0.1 秒（95% CI 为 −6.0 至 +5.8 秒）。可以写“两个任务的平均耗时差估计均为 −0.1 秒，方向均未确定。甲任务的区间限于缩短 0.2 秒至延长 0.1 秒，乙任务的数据仍与数秒的缩短或延长相容。”相同点估计和相同的跨零表现可以对应很不一样的精度。
+
+### 说明资料为何能回答下一问
+
+“道路旁的固定站记录了早高峰颗粒物浓度上升。固定站只能反映站点附近的情况。为考察同一时段沿通勤路线的浓度分布，我们比较了移动监测资料中各路段的读数。”只有材料确认时段与采样条件时才这样写。若两次观测不同时，分别交代时间范围，不声称追踪了同一污染过程。
+
+**From a restricted sample to a broader source.** “The laboratory recordings covered adult speakers only. To examine how often the same speech pattern occurred in other age groups, we compared age groups in a separate, annotated speech archive.” The archive supports a comparison by age. Without repeated observations of the same speakers, the comparison cannot establish how individuals changed as they aged.
