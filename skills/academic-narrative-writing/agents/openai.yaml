@@ -1,6 +1,6 @@
 interface:
-  display_name: "Academic Narrative Writing v2.1.1"
-  short_description: "组织中英文论文全篇，核对句间逻辑、统计含义与跨研究衔接"
+  display_name: "Academic Narrative Writing v2.1.2"
+  short_description: "组织中英文论文全篇，提炼核心发现，分配正文与图表证据"
   default_prompt: "请使用 $academic-narrative-writing 修订稿件，从首次阅读者的角度组织发现，并核对正文、图表和补充材料的证据边界。"
 policy:
   allow_implicit_invocation: true

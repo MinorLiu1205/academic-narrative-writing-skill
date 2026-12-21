@@ -1,4 +1,4 @@
-# 编辑判断示例 · v2.1.1
+# 编辑判断示例 · v2.1.2
 
 以下是虚构微型语言测试，不是研究事实或可复用结论。
 
@@ -53,3 +53,37 @@
 “道路旁的固定站记录了早高峰颗粒物浓度上升。固定站只能反映站点附近的情况。为考察同一时段沿通勤路线的浓度分布，我们比较了移动监测资料中各路段的读数。”只有材料确认时段与采样条件时才这样写。若两次观测不同时，分别交代时间范围，不声称追踪了同一污染过程。
 
 **From a restricted sample to a broader source.** “The laboratory recordings covered adult speakers only. To examine how often the same speech pattern occurred in other age groups, we compared age groups in a separate, annotated speech archive.” The archive supports a comparison by age. Without repeated observations of the same speakers, the comparison cannot establish how individuals changed as they aged.
+
+## 让结果标题、正文和图表各自提供信息
+
+以下数字与图表指代均为虚构，示范如何根据问题选择信息。
+
+### 标题说发现，正文给依据
+
+**原题**　航班延误的时段分析
+
+**改题**　晚班延误时间缩短，早班变化方向尚不明确
+
+**正文**　对同一航线调整班表前后的航班进行配对，60 对晚班航班的平均延误时间缩短 8 分钟（95% CI 为缩短 5 至 11 分钟）。50 对早班航班的平均延误时间估计缩短 1 分钟，95% CI 从缩短 6 分钟到延长 4 分钟。
+
+若没有直接比较两个班次的变化，不能进一步写成“晚班获益更大”。如果期刊已规定小节名，保留规定标题，把发现放到段首。
+
+### 同一指标在两篇文章里的位置
+
+**关注不同海域共有的季节特征。** “近岸站和外海站的浮游植物密度均在春季达到峰值，河口站则在冬季达到峰值（补表 2）。”只有逐站资料确实支持这些判断时才这样概括。研究另用模型核对季节标签。若分类误差不改变上述判断，准确率可留在补表。
+
+**关注季节分类器的外部性能。** “独立测试集的 200 条观测中，模型正确识别了 168 条记录的季节，准确率为 84%（95% CI 为 78% 至 89%）。”若错误主要集中于某一季节且影响部署，还需说明该季节的误判规模。此时“分类表现见补表 2”不足以回答研究问题。
+
+### 质量检查何时需要写进 Results
+
+**常规检查。** 若记录仪校准均符合预设要求，校准参数可放在方法中。若研究目标就是验证仪器精度，应报告实际误差及适用范围。
+
+**改变推断。** “12 个站点中有 3 个在暴雨期间停止记录，均位于上游。暴雨期间的水位比较仅覆盖其余 9 个站点。”一句“数据经过质量控制”会隐藏缺失发生的时间和地点。
+
+### Why this particular measurement?
+
+**Weak.** “Building electricity use rose in August. We therefore studied the cooling system.”
+
+**With a documented link.** “The increase in electricity use was concentrated between noon and 4 pm, when the building logs showed that the chillers were running. We used the chiller submeter to examine how much electricity the chillers drew during those hours.”
+
+A shared time window makes the measurement relevant. Establishing a contribution to the increase also requires a suitable comparison period. Without operating logs or other support, present the submeter analysis as a separate question.
