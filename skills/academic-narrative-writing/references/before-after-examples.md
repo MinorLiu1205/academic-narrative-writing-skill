@@ -1,4 +1,4 @@
-# 编辑判断示例 · v2.1.3
+# 编辑判断示例 · v2.1.4
 
 以下是虚构微型语言测试，不是研究事实或可复用结论。
 
@@ -9,6 +9,49 @@
 输入：“首先校准仪器，其次测量样本。”若顺序真实且重要，保留。“现有观察仅支持关联，尚不能确定因果作用”若限制必要，也应保留。
 
 思想单位练习：研究对象、可支持结论、扩展主张所需证据及其设计后果可在同一推理链完成；不要求每个知识点独占一段，也不要求强行合并相互独立的问题。
+
+## 同一研究的三种写法
+
+虚构研究以门诊登记日志评价短信提醒前后两段时期。每人仅保留研究期内首次预约，两个时期各 8 周。未在原定预约时间起 48 小时内完成登记且无提前取消记录者计为失约。两期门诊每日开放时长也不同。以下分别展示方法、观察与解释的任务。
+
+| 位置 | 中文 |
+|---|---|
+| 方法 · 预约记录与失约定义 | 我们回顾短信提醒实施前后各 8 周的门诊日志，每人保留研究期内首次预约。未在原定预约时间起 48 小时内完成登记且未事先取消者计为失约。分别计算两期失约人数占各期首次预约人数的比例。 |
+| 结果 · 提醒实施后的失约比例较低 | 提醒实施前，120 名患者中有 18 人失约（15%）。实施后，140 名患者中有 14 人失约（10%）。 |
+| 讨论 | 两期失约比例相差 5 个百分点。门诊开放时长也发生了变化，现有比较无法分清短信提醒和开放时间变化各自的影响。 |
+
+**Methods · Appointment records and outcome definition**
+
+We reviewed clinic logs for the eight weeks before and the eight weeks after the introduction of text reminders. We retained each patient's first appointment during the study. We classified an appointment as missed if the patient did not check in within 48 hours after the scheduled time and had not canceled in advance. For each period, we calculated the proportion of patients who missed their first appointment.
+
+**Results · The proportion of missed first appointments was lower after reminders began**
+
+The proportion of patients who missed their first appointment was 15% (18/120) before reminders began and 10% (14/140) afterward.
+
+**Discussion**
+
+The proportion of missed appointments was 5 percentage points lower in the second period. Clinic hours also changed, so this comparison cannot separate the effects of the reminders from those of the change in opening hours.
+
+方法中保留判定窗口，结果中重述分析对象。这里比较的是两个时期的比例，不能写成同一患者的前后变化。若期刊要求固定标题，保留原题，把具体观察留在结果正文。
+
+## 开发活动怎样进入 Methods
+
+**内部笔记**　“做了几次讨论后，我们终于想出一种避免短暂停电误报的办法。每分钟读取一次，连续三次低于预设电压下限才算一个事件。电压回到下限或以上才结束。记录缺一条就重新计数，事件中缺测的处理待确认。新版应该更可靠。”
+
+**方法草稿**　“每分钟采集一次电压。连续 3 次读数低于预设下限时判为一次事件，直至读数恢复至下限或以上。判定事件前若缺测，连续次数从下一条有效记录重新计算。”
+
+**另给作者**　核实下限及其依据、已判定事件中的缺测处理。若要报告误报减少，需有参照及实际评价结果。会议次数与期望的改善不构成方法证据。正文保留分支规则，已有的补件可展开边界示例。
+
+**如果迭代本身是研究**　另一项假设研究在访谈后修改问卷。材料明确有两轮认知访谈，首轮逐条标记受访者无法复述的题意，研究组改写这些题目，再由新受访者试答。方法可写“我们在首轮认知访谈中请受访者逐题复述题意，改写其无法复述的题目，再招募另一组受访者试答修订版。”改写了几题、是否易懂需看结果。不能补写专家投票或改进幅度。
+
+## 从常规方法到改良方法
+
+**Editing a published procedure.** The fictional source used a 60-minute matching window. The authors shortened it to 30 minutes, retained the nearest reading and selected the earlier reading in a tie. Replace “We adjusted the published approach to make it more accurate” with “We shortened the matching window from 60 to 30 minutes and retained the nearest reading. For ties, we selected the earlier reading.” Cite the actual procedure when supplied. Accuracy needs its own evaluation.
+
+**一次修订的两种权限**　原句为“观察到初步结果后，我们将复核窗口从两周延长到四周，随即用同一批样本复核。”
+
+- 忠实英译可写 “After reviewing the preliminary results, we extended the review window from two to four weeks and reassessed the same samples.”
+- 若只审阅“预设四周窗口”的另一稿，指出窗口是在观察初步结果后修改，且复用原样本。只交代问题和影响，不擅自改变文稿。若获准重写，保留修改时点和样本关系，不能直接缩成“复核窗口为四周”。
 
 ## 结果的收束与取舍
 
