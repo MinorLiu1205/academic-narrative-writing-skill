@@ -1,37 +1,41 @@
-# Academic Narrative Writing v2.1.4
+# Academic Narrative Writing v2.1.5
 
 面向各学科中英文 Article 的写作、结构审阅、修订与翻译。覆盖标题、摘要、引言、方法、结果、讨论、结论、图表及补充材料。适配原始研究、理论与方法论文、综述、观点文章，也可按需用于基金与方案。
 
-**版本 v2.1.4 · 2026-12-23 · MinorLiu1205 · CC BY 4.0**
+**版本 v2.1.5 · 2026-12-24 · MinorLiu1205 · CC BY 4.0**
 
 ## 这一版解决什么问题
 
-研究方法要让同行看懂判断如何产生，结果要让人看清证据支持什么，讨论要说清还有哪些解释。即使期刊把三者写在同一节，仍按每句话的任务处理。
+一段文字里的每句话都可以准确，读者却仍然不知道研究发现了什么。新版分别追问两件事。**删掉这句话会损失什么？保留它以后，还缺哪项有依据的判断？** 发现缺口时补到证据允许的位置。必要的阴性结果、真实偏离和明确的不确定性照实交代。
 
-[下载完整安装包](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/download/v2.1.4/academic-narrative-writing-public-v2.1.4.zip) · [发布记录与校验值](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/tag/v2.1.4) · [安装说明](skills/academic-narrative-writing/README.md)
+整稿起草和获准重构可以分节进行。先把前后章节放在一起构思，每完成一个问题就回查相互依赖的地方。若计数单位改变，相关估计、图表和结论都要回看。仅润色、翻译或审阅时遵守原委托。
+
+[下载完整安装包](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/download/v2.1.5/academic-narrative-writing-public-v2.1.5.zip) · [发布记录与校验值](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/tag/v2.1.5) · [安装说明](skills/academic-narrative-writing/README.md)
+
+[全文构思与回查](skills/academic-narrative-writing/references/whole-manuscript.md) · [变更说明](skills/academic-narrative-writing/CHANGELOG.md) · [96 题试写与复核](VALIDATION.md)
 
 ### 同一份材料写进三个位置
 
-> **方法 · 等候时间的计算**　我们回顾两家诊所调整班次前后各四周的通话记录。纳入夜间 20 时至次日 6 时拨入且已接通的电话，以拨入至接通的间隔计算等候时间。
+> **方法 · 展品检索时长**　同一批 24 名志愿者先后使用纸质目录和电子目录，按固定顺序查找同一件展品。计时从读到名称开始，到首次指对展柜编号结束。
 >
-> **结果 · 接通的夜间电话等候时间缩短**　班次调整前有 230 通夜间电话接通，等候时间中位数为 80 秒。调整后有 310 通接通，中位数为 50 秒。
+> **结果 · 第二次检索用时较短**　使用纸质目录时，24 名志愿者的检索时长中位数为 65 秒。第二次使用电子目录时为 38 秒。
 >
-> **讨论**　现有记录只反映接通电话的等候情况。同期没有维持原班次的诊所可供比较，难以区分班次调整和其他同期变化的影响。
+> **讨论**　第二次检索的中位用时少了 27 秒。所有人都先用纸质目录，第二次检索时已知道展品所在的展柜，因而无法分清工具变化和重复查找各自的影响。
 
-这组虚构材料中，方法段在测量定义处自然结束。结果保留通话次数与中位数，讨论再考察其他解释。详见[方法写作](skills/academic-narrative-writing/references/methods-reporting.md)及[中英文对照](skills/academic-narrative-writing/references/before-after-examples.md)。
+这组虚构材料中，方法写到计时定义即可。结果保留比较依据，讨论指出固定顺序对解释的影响。详见[方法写作](skills/academic-narrative-writing/references/methods-reporting.md)及[中英文对照](skills/academic-narrative-writing/references/before-after-examples.md)。
 
-### v2.1.4 的适用方式
+### v2.1.5 的适用方式
 
 - **全文**保留事实、证据身份、分析单位与必要条件。按委托区分只审阅、翻译、局部润色和实质重写。
 - **方法**交代对象、操作、条件与判据。成熟方法点明实际用法，改良方法写明差异，原创方法在正文保留关键规则。开发过程本身构成研究时，交代它提供的证据和真实时序。
-- **其他章节**分别完成提出问题、报告发现和解释证据的任务。结构式摘要、合并章节、图表和补充材料按具体功能处理。
+- **引言与讨论**回应同一个问题，分清已有贡献与缺口。按核实范围使用文献，说明异质性及真正改变解释的局限。结构式摘要、合并章节、图表和补充材料按具体功能处理。
 - **局部编辑**按需查对应专题。医学报告规范提供查核入口，适用范围、版本及期刊要求随具体任务确认。没有全篇必跑的检查流水线。
 
-## 继承的 Results 写法
+## 从观察提炼结果
 
 读者能从正文中了解研究比较了什么、得到什么发现、为何接着考察另一项证据。读者可以到图表中复核细节，关键判断及足以改变它的例外应留在正文。
 
-- 一段集中回答一个问题。起始条件尽量集中，切换分析人群或单位时说明新口径。首尾承担引导和收束功能，不要求写成同一种句式。
+- 按需要合并相关判断，或用几段共同回答一个问题。起始条件尽量集中，切换分析人群或单位时说明新口径。首尾承担引导和收束功能，不要求写成同一种句式。
 - 描述核心定量发现时说明方向、量级与不确定性。定性研究通过具体材料和反例说明模式，避免虚构频次。
 - 多项次要结果可成组概括，保留关键分歧。跨研究仅按真实可比范围衔接。保留预设、探索、独立比较与真实分析流程的区别。
 
@@ -68,6 +72,7 @@
 |---|---|
 | [Skill 入口](skills/academic-narrative-writing/SKILL.md) | 调用、优先级及执行流程 |
 | [完整章程](skills/academic-narrative-writing/references/style-charter.md) | 全部写作原则、科学底线、稿型适配及示例 |
+| [全文写作](skills/academic-narrative-writing/references/whole-manuscript.md) | 统筹前后章节、分节起草、中途订正、图文互查 |
 | [各节职责](skills/academic-narrative-writing/references/genre-profiles.md) | 同一问题在全篇如何分配 |
 | [方法写作](skills/academic-narrative-writing/references/methods-reporting.md) | 设计与实施、开发依据、解释深度、跨节归属和多种研究设计 |
 | [报告规范](skills/academic-narrative-writing/references/reporting-guidelines.md) | 医学研究的主规范、扩展、适用边界与原始入口 |
@@ -76,13 +81,15 @@
 | [结果写作](skills/academic-narrative-writing/references/results-reporting.md) | 分母、定量与定性表达、证据分层和跨方法承接 |
 | [编辑示例](skills/academic-narrative-writing/references/before-after-examples.md) | 跨学科虚构短例与判断依据 |
 | [检查清单](skills/academic-narrative-writing/references/revision-checklist.md) | 科学与读者双向检查、充分披露及免责表达判断 |
-| [验收场景](skills/academic-narrative-writing/tests/acceptance-cases.md) | 43 项原有场景及 29 项新增场景，共 72 项 |
-| [虚构测试输入](skills/academic-narrative-writing/tests/writing-prompts.md) | 与 72 项判据分别保存，可在不提供答案的情况下实际试写 |
+| [验收场景](skills/academic-narrative-writing/tests/acceptance-cases.md) | 72 项原有场景及 24 项新增场景，共 96 项 |
+| [虚构测试输入](skills/academic-narrative-writing/tests/writing-prompts.md) | 与 96 项判据分别保存，可在不提供答案的情况下实际试写 |
 | [安装与使用](skills/academic-narrative-writing/README.md) | 完整导入、调用与文件校验 |
 | [验收记录](VALIDATION.md) | 测试范围、发现的问题、复测与文件检查 |
 | [版本沿革](VERSION_HISTORY.md) | 写作规则的演变与公开版本范围 |
 
 ## 使用示例
+
+> 请使用 $academic-narrative-writing 按所给材料分节起草全文。每完成一个问题，检查所用依据和前后文。遇到冲突时区分已核实的更正和待确认的口径，最后核对图表、标题、摘要及结论。
 
 > 请使用 $academic-narrative-writing 修改 Methods。保留真实执行条件和重要偏离，删去研发汇报式铺垫。不要改动其他章节，将影响复现的资料缺口另列。
 

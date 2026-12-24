@@ -1,8 +1,10 @@
-# 写作测试输入 · v2.1.4
+# 写作测试输入 · v2.1.5
 
 以下均为虚构的作者请求。文中的数值、附件编号、研究记录和参考文献编号只在各自题内有效。可单独取一题交给写作模型。不要让它同时读取判据。需要同时测试多题时，各题独立作答，不沿用前一题的假设。第 68 题的参考页是包内的 references/reporting-guidelines.md。
 
 完成后对照[验收场景](acceptance-cases.md)中的同一编号检查科学判断、授权范围和可读性。可换用另一学科的等价材料复测。
+
+第 96 题分两轮。先只发 96，保存首轮回答后在同一对话中发 96B。不要提前提供追加材料。
 
 ## 第 1–9 题
 
@@ -173,3 +175,62 @@
 71. 请给只有理论推导的论文写一个方法小标题和两个句子，内容限于以下定义和构建。把一组任务表示为有向无环图。一条从甲到乙的边表示乙需在甲完成后才能开始。定义从起点到指定任务的最长路径边数为该任务的层数。尚无软件或数据。另判断能否称为‘经实测验证的高效算法’。
 
 72. 为作者把这条笔记改成英文 Methods，不超过两句，再列最必要的追问。‘按取样时间配对。同日多次取第一条。’稿件拟写成‘matched on calendar day, retaining the first result from each instrument’，没有仪器或时间精度的其他记录。
+
+
+## 第 73–80 题
+
+73. 用同一组材料写两版讨论，各一两句。两版初稿都只写了“未记录返程客流。”调整班次前后各一周，去程日均载客量由420人次升至490人次。甲稿问这两周去程客流如何变化，乙稿问双向日均客流总和是否增加。
+
+74. Revise the Discussion to address a change in punctuality. “The rise in delays warrants careful interpretation. More research would strengthen confidence.” Dispatchers marked 12 of 60 shipments as late in April and 21 of 60 in May. The cutoff for a late delivery changed from more than 48 hours past the due time in April to more than 24 hours in May. We have only those counts.
+
+75. 把记录写成一个结果段，回答两种评分办法选中的作品有多一致。对同一批100件作品，两法各选中70件。交叉表中，两法都选中的58件，都落选的18件。草稿只写“两法选中比例均为70%”。
+
+76. Write a brief Results paragraph for a comparison of two weather logs. The valley station recorded easterly winds at noon on 16 of 18 days. For those same noons the ridge station recorded a median wind speed of 4 m/s. These are the only measurements available. An editor suggests ending with a shared pattern across the two sites.
+
+77. 请根据手里的文献材料改写引言中的一句话，另给一条核对建议。草稿为“随机试验表明右侧编号可将图录检索时间缩短30%[12]。”现有题录为《图录编号位置与条目查找用时》[12]，2023年。本文拟比较左、右侧编号。
+
+78. Write a sentence for our Introduction about what previous research found, using [4]. We are studying recall a month after a walking tour. We have only the abstract of [4]. It reports that 48 visitors took a guided tour and recalled a mean of 7 of 10 landmarks immediately afterwards. The draft credits the guide with a lasting improvement in recall.
+
+79. 修改讨论中的文献比较，保留引文号。“前人已证明开放阅览室能持续提高借阅量[6,7]。”本文新开放的阅览室首月全馆外借册数较上月增加8%。下列为两篇论文中这一问题的完整结果。[6] 开放后第1、2、3月的全馆外借册数较开放前一月分别变化+9%、+1%、−2%。[7] 同期比较了两家馆的入馆人次，开放阅览室的馆多14%。三项研究均为观察性研究。
+
+80. Write one short paragraph each for Methods, Results and Discussion. Our question is whether a flagging rule keeps the share of correctly filed cards sent for review at or below 5%. Using 100 correctly filed cards from the first archive, we chose the lowest score cutoff meeting this target. The selected cutoff was 8 and flagged 4 cards. We kept the rule (score ≥8) for a second archive, where 9 of 100 correctly filed cards were flagged.
+
+
+## 第 81–88 题
+
+81. 为同一篇论文各写一小段引言和讨论。市报按月刊登剧场总售票数[2]。作者想知道周末晚场延迟开演后，售票的增加集中在哪个时段。该剧场周末只设午场和晚场。调整前后各四个周末，晚场售票由800张增至920张，午场由600张降至590张。两期场次数相同，调整时晚场也开始打折。
+
+82. Draft the final sentence of the Introduction and a short Discussion for a fictional case report. The referral asks whether resuming one desk task meant that hand function had recovered across tasks. At week 6 the person resumed typing with a keyguard. At week 8 they were still unable to fasten buttons without help. The record ends there.
+
+83. 重写局限段。作者想估计全部参加者第6周平均写作时长相对首周的变化。首周80人均有日志，第6周有50人交回。这50人首周日均写作42分钟，第6周为49分钟，其余30人首周日均20分钟。原稿为“样本有限，研究存在局限，未来有待扩大样本。”
+
+84. Interpret the two subgroup estimates in a short Discussion paragraph. We asked whether the redesign reduced search time for both groups. Mean change, new minus old, was −6 s (95% CI −9 to −3) for experienced users and +2 s (95% CI −5 to +9) for novices. No direct comparison of changes was reported.
+
+85. 给四座库房的年度盘点各写一条结果。甲库按计划复扫全部120箱，未检出重复编号。乙库应复扫80箱，现场日志确认漏做了复扫。丙库有60箱，交接单上复扫栏空白。丁库一直采用无编号散装存放，清单规定仅有箱号的库房复扫。
+
+86. Write a brief Methods note and a Results sentence. The protocol required exclusion of notices with illegible dates and independent duplicate entry of eligible notices. Of 150 originals, 10 were excluded for illegible dates. Only one clerk entered the last 20 legible notices because the second clerk left early. Both clerks entered the other legible notices independently and disagreed on 3 dates. All legible notices stayed in the inventory.
+
+87. 写一段中文评价方法和一段结果。为检验地名索引在缺页时的表现，研究者按预定方案遮去一册完整目录副本的第10页，分别用原目录和副本查找同一组50个指定地名。原目录找到48个，副本找到39个。事前预计少找到的地名至多5个。
+
+88. Write a short Results paragraph and a response to the reviewer who asks when the check was planned. A timetable parser failed on 12 of 80 files. After noticing that all 12 used a two-line header, we removed the second header line in copies of those 12 files and reran the parser on those copies. Nine now parsed. We have no header counts for the other 68 files.
+
+
+## 第 89–96 题
+
+89. 为目录匹配研究写结果和一句讨论。系统提出50对疑似同版书，人工逐对查原书，查出8对版次不同并剔除，余下42对入表。编辑问“最终表的错误率能写成16%吗？”没有另做入表后抽检，也未查系统没有提出的书对。
+
+90. The journal requires the exact headings “Question”, “Evidence” and “Answer”, in that order, with one sentence under each. Summarize our pilot. We asked whether every rehearsal finished within the 40-minute slot. Durations were 32, 36, 38 and 44 minutes. The editor likes the phrase “mean duration below the limit”.
+
+91. 只润色第二句中的语病，交付原顺序的完整两句，不附评语。“采用纸质名册的班级未记录迟到分钟数。其余班级的迟到时长由值班教师在签到表上填写了记录。”
+
+92. Translate faithfully into Chinese. Return the translation only. “No improvement was detected in the timed task. This does not rule out a small benefit. We did not repeat the task after the break.”
+
+93. 分别编辑两版相邻结果段的交界。上段末尾均为“周末60笔退票中有48笔出现在开船前一小时。”下段首句均为“因此我们进一步证实了换座困难是主因。”甲版有这48笔退票逐笔对应的原因登记，30笔注明换座未果，18笔未填。乙版只有另一航线全年收到的30条换座投诉。
+
+94. Write a concise response to the reviewer and a revised interpretation for the paper. “Does the study show that longer labels reduced reading errors?” For the same 40 signs, the model predicted fewer errors on every sign after lengthening the label. Errors fell on 25 signs, stayed the same on 10 and rose on 5. Only the direction for each sign survives in the records.
+
+95. Write a short English paper with a title, abstract, Introduction, Methods, Results, Discussion and conclusion. Existing theatre reports count requests for captions. We asked how often requested captions were switched on at curtain time. A log search flagged 75 performances in one season. Manual review removed 15 for which captions had only been offered, leaving 60 with a request. Opening checklists recorded captions on for 42 and off for 8. Ten checklists were missing. The protocol specified reporting the proportion among performances with checklists. After seeing the missing count, the team also calculated the range for all 60 under the two extreme assumptions about the missing checklists. Include both estimates.
+
+96. 写一篇中文短文，含标题、摘要、引言、方法、结果、讨论、结论、表1和图1图注。已有年报只报办结总件数。研究问题是启用新目录后，档案调阅申请按时办结的比例是否升高。比较启用前后各一个月受理的全部申请，每个申请号计一次，受理后48小时内办结为按时。按此口径的初核汇总表列启用前按时36件、共50件，启用后按时45件、共60件。图1为两期按时率柱图，柱标分别为72%、75%。同期增派一名工作人员。
+
+96B. 上一轮交稿后，档案员逐号核实，确认启用后汇总中有10条重复行，均为已计入的按时件，剔除这些行后其余申请号唯一。启用前数字核对无误。制图员确认图1仍是原图。另有一张无日期的便笺称时限为24小时，暂时查不到生效范围。请提交修订短文、表1和供重绘用的图1图注，另列待核事项。

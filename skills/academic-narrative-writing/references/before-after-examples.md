@@ -1,38 +1,88 @@
-# 编辑判断示例 · v2.1.4
+# 编辑判断示例 · v2.1.5
 
-以下是虚构微型语言测试，不是研究事实或可复用结论。
+以下研究、文献、数字和图表均为虚构。例句只处理眼前的问题。换了材料、写作位置或修改权限，判断也可能改变。不要把示例中的事实、句式或段落顺序移入稿件。
 
-输入：“科学认识对未来研究意义重大。现有测量只覆盖低湿环境。”可直接从“现有测量只覆盖低湿环境”进入；若要讨论高湿条件，需要相应证据。改变的是主张的支持关系，而不是将“意义重大”设为禁词。
+## 同一句限定，放在哪里才有用
 
-输入：“如果要把这一相关被概括为因果时，那么还需验证。”应修复主干为“如果要作因果解释，还需相应的因果证据”，并依材料明确证据缺口；不可擅自把关联升级为因果。
+某月有 12 个晴夜、18 个多云夜。研究者在每个晴夜从 22 时起连续拍摄两小时，共拍到 36 颗流星。看“我们只在晴夜观测”这句限定。
 
-输入：“首先校准仪器，其次测量样本。”若顺序真实且重要，保留。“现有观察仅支持关联，尚不能确定因果作用”若限制必要，也应保留。
+- **方法中保留。** “我们只在晴夜观测。每次拍摄从 22 时开始，持续两小时。”删去首句，读者就少了选择观测夜的条件。
+- **结果中合并。** 弱稿写“本月拍到 36 颗流星。解读这一结果宜充分考虑实际观测条件。”可写“本月的 12 次观测均在晴夜进行，每次两小时，共拍到 36 颗流星。”这里再加“我们只在晴夜观测”就重复了。原稿虽无否定词，仍用谨慎语气代替了具体条件。
+- **讨论中补足。** 若要推算整月的拍摄结果，可写“我们只在晴夜观测。要估计整月每晚拍摄两小时能记录多少颗流星，还需了解多云夜晚同一时段的检出情况。”读者由此知道缺少哪一类观察。
 
-思想单位练习：研究对象、可支持结论、扩展主张所需证据及其设计后果可在同一推理链完成；不要求每个知识点独占一段，也不要求强行合并相互独立的问题。
+**English.** Replace “We recorded 36 meteors. This count should be viewed in context” with “We recorded 36 meteors in twelve two-hour sessions, all on clear nights.” In the discussion, explain what the restriction means for the monthly estimate. “We observed only on clear nights. To estimate how many meteors the camera would have recorded over all 30 nights, we also need detection rates for the same two hours on cloudy nights.”
+
+## 一篇文献能支持哪句话
+
+**弱稿**　“加印行号能让所有读者更快地完成校对。” / “Line numbers make proofreading faster for all readers.”
+
+| 实际读到的材料 | 可以怎样处理 |
+|---|---|
+| 只有题录，题名为《行号与校对用时》 | 题名给出研究主题。暂不写效果，另请作者提供结果或可供核对的原文。 |
+| 摘要称职业编辑校对有行号的文稿平均少用 2 分钟，未说明顺序 | “据摘要报告，职业编辑校对有行号的文稿比校对无行号的文稿平均少用 2 分钟。”不能自行补上随机排序。 |
+| 全文载明 32 名职业编辑按固定顺序校对相同的两篇文稿，结果表给出上述差值 | “32 名职业编辑先校对无行号的文稿，再校对另一篇有行号的文稿。第二篇平均少用 2 分钟。由于两篇文稿内容不同，校对次序又固定，无法单独估计行号的作用。” |
+
+**After checking the full text.** “All 32 professional editors proofread the same two texts in a fixed order. Only the second text had line numbers, and editors spent an average of two minutes less on it. This comparison cannot separate the effect of line numbering from the effects of text and order.”
+
+只有题录时，编辑缺少判断依据。核对全文后，才有依据指出研究设计的局限。真实稿件按实际来源引证。
+
+## 异质性会改变哪项结论
+
+**弱稿**　“换胶后开胶率下降。考虑到研究存在异质性，结论宜谨慎解读。” / “Binding failures declined after the switch. The results should be interpreted with caution given the heterogeneity.”
+
+**修订**　“换胶前后，每家工厂各抽查 200 册书。两厂合计，每 400 册中的开胶数由 16 册降至 13 册。其中，甲厂薄册的开胶数由 11 册降至 4 册，乙厂厚册的开胶数则由 5 册升至 9 册。”
+
+**English.** “Across both plants, the bindings failed in 16 of 400 books before the change in adhesive and 13 of 400 afterward. Each plant inspected 200 books in each period. Failures fell from 11 to 4 among the thin books at plant A and rose from 5 to 9 among the thick books at plant B.”
+
+合并数字掩盖了乙厂的反向变化。若讨论厚度，可接“抽查的薄册均来自甲厂，厚册均来自乙厂，现有比较无法区分书册厚度与工厂差异的影响。”凭观察方向相反，尚不能认定厚度改变了胶黏剂的效果。
+
+## 漏测、预设扰动与复测
+
+**记录**　方案要求分别识别 40 张符号卡的原图和遮住右侧四分之一的图像，每张卡只有一个符号。首次导入时两组都漏了相同的 6 张卡。修正后重新测试所有卡片。两轮结果表均只给出了汇总数。
+
+**弱稿**　“我们模拟了缺失和遮挡两种扰动。模型在遮挡下认对了 26 张卡。” / “We simulated missing and partially obscured cards. The model identified 26 obscured symbols correctly.”
+
+**方法**　“我们分别用原图和遮住右侧四分之一的图像测试模型。首次运行因导入错误，两种条件下均遗漏了相同的 6 张卡。修正后，我们在两种条件下重新测试了全部 40 张卡。”
+
+**结果**　“首次测试的 34 张卡中，模型正确识别了 31 张原图和 24 张遮挡图上的符号。复测全部 40 张卡时，相应数量为 35 张和 26 张。”
+
+**English.** “We tested the model on the original images and on copies with the rightmost quarter masked. An import error excluded the same six cards from both conditions on the first run. After correcting the error, we retested all 40 cards under both conditions.”
+
+“On the first run, the model correctly identified 31 of 34 symbols in the original images and 24 of 34 in the masked images. On retesting, it identified 35 of 40 and 26 of 40, respectively.”
+
+只有遮挡是预设扰动。复测改变了分母，不能替代首次结果。复测时两种条件下正确识别的数量相差 9 张。缺少逐卡明细，无法确定有几张卡在遮挡后由识别正确变为错误。
+
+## 句子与论证的最小改动
+
+“科学认识对未来研究意义重大。现有测量只覆盖低湿环境。”可从第二句写起。若要讨论高湿条件，接着交代所需的测量。范围、证据缺口和设计后果可在同一段讲清，无须按术语拆段或强行合并独立问题。
+
+把“如果要把这一相关被概括为因果时，那么还需验证”改为“如果要作因果解释，还需相应的因果证据”。这只修复了句法。材料若指出具体混杂因素，还应说明它怎样影响解释。
+
+“首先校准仪器，其次测量样本。”若顺序真实且重要，保留。“现有观察仅支持关联，尚不能确定因果作用”若限制必要，也应保留。
 
 ## 同一研究的三种写法
 
-虚构研究以门诊登记日志评价短信提醒前后两段时期。每人仅保留研究期内首次预约，两个时期各 8 周。未在原定预约时间起 48 小时内完成登记且无提前取消记录者计为失约。两期门诊每日开放时长也不同。以下分别展示方法、观察与解释的任务。
+图书馆启用自助还书箱时也延长了服务台开放时间。研究者用借阅日志比较前后两期的逾期比例。
 
 | 位置 | 中文 |
 |---|---|
-| 方法 · 预约记录与失约定义 | 我们回顾短信提醒实施前后各 8 周的门诊日志，每人保留研究期内首次预约。未在原定预约时间起 48 小时内完成登记且未事先取消者计为失约。分别计算两期失约人数占各期首次预约人数的比例。 |
-| 结果 · 提醒实施后的失约比例较低 | 提醒实施前，120 名患者中有 18 人失约（15%）。实施后，140 名患者中有 14 人失约（10%）。 |
-| 讨论 | 两期失约比例相差 5 个百分点。门诊开放时长也发生了变化，现有比较无法分清短信提醒和开放时间变化各自的影响。 |
+| 方法 · 借阅记录与逾期定义 | 我们回顾还书箱启用前后各 8 周内到期的借阅记录。每人只保留这 16 周内最先到期的一笔。到期 24 小时后仍未归还且未续借的记为逾期。按到期日分期，分别计算各期逾期记录所占比例。 |
+| 结果 · 还书箱启用后的逾期比例较低 | 还书箱启用前，160 笔借阅中有 24 笔逾期（15%）。启用后，180 笔中有 18 笔逾期（10%）。 |
+| 讨论 | 启用还书箱后，逾期比例低了 5 个百分点。服务台也从那时起延长了开放时间，这一比较无法区分两项措施各自的影响。 |
 
-**Methods · Appointment records and outcome definition**
+**Methods · Loan records and definition of overdue loans**
 
-We reviewed clinic logs for the eight weeks before and the eight weeks after the introduction of text reminders. We retained each patient's first appointment during the study. We classified an appointment as missed if the patient did not check in within 48 hours after the scheduled time and had not canceled in advance. For each period, we calculated the proportion of patients who missed their first appointment.
+We reviewed library loans due in the eight weeks before and the eight weeks after the book drop opened. For each borrower, we retained only the loan with the earliest due date in those 16 weeks. We classified a loan as overdue if it was still outstanding and unrenewed 24 hours after it was due. We grouped loans by due date and calculated the proportion overdue in each period.
 
-**Results · The proportion of missed first appointments was lower after reminders began**
+**Results · Overdue loans were less common after the book drop opened**
 
-The proportion of patients who missed their first appointment was 15% (18/120) before reminders began and 10% (14/140) afterward.
+Before the book drop opened, 24 of 160 loans (15%) were overdue, compared with 18 of 180 (10%) afterward.
 
 **Discussion**
 
-The proportion of missed appointments was 5 percentage points lower in the second period. Clinic hours also changed, so this comparison cannot separate the effects of the reminders from those of the change in opening hours.
+The proportion of overdue loans fell by 5 percentage points. The library also extended its service desk hours when the book drop opened, so this comparison cannot separate the effects of the two changes.
 
-方法中保留判定窗口，结果中重述分析对象。这里比较的是两个时期的比例，不能写成同一患者的前后变化。若期刊要求固定标题，保留原题，把具体观察留在结果正文。
+方法中保留判定窗口，结果中重述分析对象。这里比较的是两个时期的比例，不能写成同一读者的前后变化。若期刊要求固定标题，保留原题，把具体观察留在结果正文。
 
 ## 开发活动怎样进入 Methods
 
@@ -55,9 +105,7 @@ The proportion of missed appointments was 5 percentage points lower in the secon
 
 ## 结果的收束与取舍
 
-以下例子相互独立，数字仅为演示。
-
-**起点与变化。** 某材料研究测了 80 块板材，初始平均强度 36 MPa。只有 50 块完成复测，这些板材初始均值 39 MPa，复测 40 MPa。若写“强度从 36 升至 40 MPa”，读者会混淆两批材料。可写“80 块板材的初始平均强度为 36 MPa。完成复测的 50 块板材起点较高，平均强度由 39 升至 40 MPa。”这组描述没有提供损耗原因，不能补写。
+**起点与变化。** “72 块板材的初始平均强度为 36 MPa。完成复测的 46 块板材起点较高，平均强度由 39 升至 40 MPa。”若写“强度从 36 升至 40 MPa”，读者会把全体初测均值当成复测子集的起点。缺少其余板材未复测的原因时，不作推测。
 
 **点估计与区间。** “平均延迟差为 −8 ms，见图 2。”若差值按新系统减旧系统计算，95% 区间为 −21 至 +5 ms，可写“新系统的平均延迟估计缩短 8 ms，但 95% 置信区间从缩短 21 ms 到延长 5 ms，变化方向仍不确定（图 2）。”若新系统被称为等效，须另有相应的界值和证据。
 
@@ -68,8 +116,6 @@ The proportion of missed appointments was 5 percentage points lower in the secon
 **Changing the unit of observation.** “The district average concealed differences among schools. Attendance rose in five schools and fell in two (Table 2). Individual attendance records were unavailable, so these comparisons describe schools.” The last sentence earns its place when the draft otherwise implies that individual students improved. Do not add it routinely.
 
 ## 事实相邻时怎样决定句间关系
-
-以下材料彼此独立，均为虚构。每例给出决定句间关系的事实。换了研究问题，写法也可能改变。
 
 ### 把例外放在正确的指标旁
 
@@ -98,8 +144,6 @@ The proportion of missed appointments was 5 percentage points lower in the secon
 **From a restricted sample to a broader source.** “The laboratory recordings covered adult speakers only. To examine how often the same speech pattern occurred in other age groups, we compared age groups in a separate, annotated speech archive.” The archive supports a comparison by age. Without repeated observations of the same speakers, the comparison cannot establish how individuals changed as they aged.
 
 ## 让结果标题、正文和图表各自提供信息
-
-以下数字与图表指代均为虚构，示范如何根据问题选择信息。
 
 ### 标题说发现，正文给依据
 
@@ -133,8 +177,6 @@ A shared time window makes the measurement relevant. Establishing a contribution
 
 ## 同一组观察怎样从标题写到下一段
 
-下列资料均为虚构。例句只展示给定事实所支持的写法。
-
 ### 标题、开头和结尾各解决一个问题
 
 **材料**　图书馆有 20 家分馆。在两个观察周之间，12 家试行周末延时开放，全部 12 家的周末入馆次数均增加。另 8 家中有 3 家增加。延时组中，3 家的全周入馆次数增加，9 家未增加。分时统计可以区分原开放时段和新增时段，没有个人追踪记录。
@@ -143,33 +185,33 @@ A shared time window makes the measurement relevant. Establishing a contribution
 
 **可用标题**　延时开放的分馆周末入馆次数均增加
 
-**正文**　“两个观察周相比，12 家延时开放的分馆周末入馆次数均增加，另 8 家中有 3 家增加。在延时组，只有 3 家的全周入馆次数也增加。由此可见，延时组各馆的共同变化限于周末，不能概括为全周入馆次数普遍增加。”
+**正文**　“与前一个观察周相比，12 家延时开放的分馆周末入馆次数均增加，另 8 家中有 3 家增加。在延时组，只有 3 家的全周入馆次数也增加。”
 
 **下一段可以这样开头**　“为确定增量出现在哪些时段，我们分别查看了原开放时段与新增时段的入馆记录。”
 
-**再压缩一次**　如果读者只需知道周末和全周的区别，正文可直接写成“与前一个观察周相比，12 家延时开放的分馆周末入馆次数均增加，另 8 家中有 3 家增加。延时组 12 家中有 9 家的全周入馆次数未增加。”末句已经把两种时间范围区分开。现有材料不能证明读者人数增加，也不能证明同一批人改变了到访时间。若资料没有分时记录，省去下一段的预告。
+若关心增加是否延续到全周，末句也可写“延时组 12 家中有 9 家的全周入馆次数未增加。”两个版本任选其一，均已区分时间范围。现有材料不能证明读者人数增加，也不能证明同一批人改变了到访时间。若资料没有分时记录，省去下一段的预告。
 
 ### 条件先于数字
 
-**中文**　“从 7 月起，换乘乘客第二次上车无须刷卡。下半年刷卡次数同比减少 18%，单凭刷卡记录无法确定同期乘车人次的变化。”
+**中文**　“从 9 月起，气象台将同一小时内收到的冰雹报告合编为一条简报。当月简报数量同比减少 16%。仅凭简报数量无法判断气象台收到的报告是否也减少了。”
 
-**English**　“Starting in July, passengers no longer tapped their cards on the second leg of a transfer. Recorded taps fell by 18% in the second half of the year compared with the same period a year earlier. Tap counts alone could no longer establish how ridership had changed.”
+**English**　“In September, the weather station began combining all hail reports received within each clock hour into a single bulletin. It issued 16% fewer bulletins than in September of the previous year. Bulletin counts alone cannot tell us whether the station also received fewer reports.”
 
-若直接把下降写成客流减少，标题就已经越过了计数规则所允许的范围。
+若标题直接写成“冰雹报告减少”，就把发布量和收到的报告数混为一谈。
 
 ### 两个分母，一条有用的判断
 
-“4,000 份投稿中，600 份来自初次投稿者。其中 120 份获选，占初次投稿者稿件的 20%。本期全部 300 份入选稿件中，初次投稿者的稿件占 40%。”两项比例分别描述入选率和构成。若问题只关心入选率，第二项可移到汇总表。不能把 40% 误作初次投稿者的入选率。
+“抽检的 50 件白瓷中，15 件有裂纹（30%）。全部 75 件有裂纹的瓷器中，白瓷占 20%。”前者是白瓷的裂纹检出率，后者描述有裂纹瓷器的构成。若只关心检出率，第二项可移到汇总表。
 
 ### 从总排名引出另一问题
 
-“全年预测误差最低的是模型甲。按原有综合评分，模型乙排第三。我们关注的另一个问题是信号中断时能否继续给出预测。前三名中只有模型乙可以直接使用离线缓存，后续断网试验因此选用模型乙。”
+“南岸站的年降水量最高，东岸站排第七。为考察暴雨期间河流输沙量的变化，我们从年降水量前十的站点中选取了东岸站。只有该站在暴雨期间连续记录了输沙量。”
 
-这一写法要求已有记录支持选择理由。若试验在评分前就已选定模型乙，可写“断网试验使用了此前选定的模型乙。它在综合评分中列第三，支持离线缓存。”不能把后来得到的名次改写成原始决策依据。
+这一写法要求记录能证明确实先排名、再按资料覆盖情况选站。若排名前就已选定东岸站，可写“输沙量分析使用了此前选定的东岸站。该站在暴雨期间有连续记录，年降水量列第七。”后来得到的名次不能充当原始决策依据。
 
 ### 一处收束足以连接两项证据
 
-“馆藏目录将桥梁的通车年份记为 1912 年，市政年报记为 1914 年。”若两种记录的定义均不明确，可在列明出处后停笔。若下一段已有同期报刊对‘临时开放’和‘正式通车’的原始记载，可由这两个用词切入，核对各记录指代的事件。没有这项材料时，不能补写分期通车的解释。
+“船厂总账记有 23 艘船，交付清册列出 19 艘。”若两份档案的计数口径均不清楚，可在列明出处后停笔。若另有带船号的验收簿，可逐船核对哪些船已经交付。缺少对应证据时，不能凭差额断定有 4 艘在建。
 
 ### Let the last observation do the work
 

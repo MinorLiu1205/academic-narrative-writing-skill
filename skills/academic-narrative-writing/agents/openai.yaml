@@ -1,6 +1,6 @@
 interface:
-  display_name: "Academic Narrative Writing v2.1.4"
-  short_description: "分清方法、发现与解释，组织中英文论文并核对各节证据边界"
-  default_prompt: "请使用 $academic-narrative-writing 修订这份稿件，按章节职责交代研究方法、呈现发现并核对解释与证据是否一致。"
+  display_name: "Academic Narrative Writing v2.1.5"
+  short_description: "提炼中英文论文的科学发现，补足论证，按授权分节写作并回查证据"
+  default_prompt: "请使用 $academic-narrative-writing 修订这份稿件，在授权范围内保留必要限定，提炼发现，核对各节的解释与证据。"
 policy:
   allow_implicit_invocation: true
