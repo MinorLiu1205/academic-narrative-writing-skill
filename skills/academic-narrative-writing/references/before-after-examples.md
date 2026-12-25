@@ -1,4 +1,4 @@
-# 编辑判断示例 · v2.1.5
+# 编辑判断示例 · v2.2.0
 
 以下研究、文献、数字和图表均为虚构。例句只处理眼前的问题。换了材料、写作位置或修改权限，判断也可能改变。不要把示例中的事实、句式或段落顺序移入稿件。
 
@@ -220,3 +220,28 @@ A shared time window makes the measurement relevant. Establishing a contribution
 **After**　“Across the same eight workshops, the median repair time fell from 50 to 34 minutes. In two workshops, repairs took longer.”
 
 The exception limits the scope of the first sentence. Repeating the median trend would obscure that point. A follow-up paragraph on staffing needs actual staffing records and a reason to consider them. No explanation for the two exceptions is implied here.
+
+## 传感器比较中的研究范围（虚构）
+
+以下三个示例使用通用的传感器测量场景，分别演示具体切入、主张扩展和设计后果。它们不构成一次连续实验的记录。
+
+**示例A｜从抽象开场直接进入科学比较**
+
+- 较弱：“测量结果需要通过科学解释，为后续研究提供重要依据。”
+- 较好：“在恒温条件下，研究者根据两种传感器相对于同一参考标准的测量误差，比较它们在该条件下的测量性能。”
+
+**原因：**较好的写法直接给出对象、比较和估计范围，不要求读者先理解空泛的“结果如何进入研究”概念。原句并非在所有语境都无意义；如果讨论的是知识传播机制而非测量性能，它可能承担不同功能。
+
+**示例B｜用拟扩大主张的选择引出证据要求**
+
+- 较弱：“平均测量误差与跨条件稳定性具有不同含义。这种区别对后续研究十分重要。”
+- 较好：“如果希望将单一温度下的测量结果概括为一组工作条件中的平均误差，就需要说明这些条件的范围及取样依据；如果进一步主张跨条件稳定，还需要考察误差随相关条件的变化。”
+
+**原因：**条件变化使读者知道具体新增了什么证据任务，同时把科学意义包含在主张变化中。不能把这类条件句固定为每段开头。
+
+**示例C｜使研究后果与方法学判断连续**
+
+- 较弱：“这一发现具有重要意义。它提示增加样本时应考虑统计目标。下一节讨论测量数量。”
+- 较好：“如果研究目标是提高当前条件下平均误差估计的精度，可以增加该条件下的独立测量样本；如果要检验误差在其他工作条件下的表现，新增数据就应覆盖相应的条件。”
+
+**原因：**研究设计的差别由研究目标自然产生，而不是依赖“重要意义”作桥接。实际设计还须结合独立性、方差结构、各条件下的精度及资源约束。

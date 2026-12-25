@@ -1,18 +1,20 @@
-# Academic Narrative Writing v2.1.5
+# Academic Narrative Writing v2.2.0
 
 面向各学科中英文 Article 的写作、结构审阅、修订与翻译。覆盖标题、摘要、引言、方法、结果、讨论、结论、图表及补充材料。适配原始研究、理论与方法论文、综述、观点文章，也可按需用于基金与方案。
 
-**版本 v2.1.5 · 2026-12-24 · MinorLiu1205 · CC BY 4.0**
+**版本 v2.2.0 · 2026-12-25 · MinorLiu1205 · CC BY 4.0**
 
-## 这一版解决什么问题
+## 从材料中找到影响判断的证据
 
-一段文字里的每句话都可以准确，读者却仍然不知道研究发现了什么。新版分别追问两件事。**删掉这句话会损失什么？保留它以后，还缺哪项有依据的判断？** 发现缺口时补到证据允许的位置。必要的阴性结果、真实偏离和明确的不确定性照实交代。
+一位研究者发现，两个航站楼合用一套叫号系统，上午未能按时登机的人数相同。他想知道两处旅客面对的风险是否一样。如果一处有 6 人误机、接待 240 人，另一处也是 6 人、接待 120 人，稿件只写“两处各有 6 人误机”就漏掉了关键发现。后一处的误机比例为 5%，是前一处的两倍。两处使用同一系统，这组观察没有比较启用与未启用系统的效果。
 
-整稿起草和获准重构可以分节进行。先把前后章节放在一起构思，每完成一个问题就回查相互依赖的地方。若计数单位改变，相关估计、图表和结论都要回看。仅润色、翻译或审阅时遵守原委托。
+这一虚构例子说明了新版的两次检查。**结论再弱一点，会漏掉什么？再强一点，会越过哪项依据？** 对有根据的差异、例外、机制区分和可推边界主动作答，同时交代什么仍然未知。无需给每段添加总结。
 
-[下载完整安装包](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/download/v2.1.5/academic-narrative-writing-public-v2.1.5.zip) · [发布记录与校验值](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/tag/v2.1.5) · [安装说明](skills/academic-narrative-writing/README.md)
+[入口](skills/academic-narrative-writing/SKILL.md)和[核心章程](skills/academic-narrative-writing/references/style-charter.md)供每个任务阅读。起草、实质修订和科学审阅先用[主动判断](skills/academic-narrative-writing/references/scientific-judgment.md)，然后按工作内容阅读专题。整稿按问题分节回查。仅润色、翻译和审阅各守范围。可用[分页读取器](skills/academic-narrative-writing/scripts/read_sections.py)逐页读取本包参考文件，无需安装第三方依赖。
 
-[全文构思与回查](skills/academic-narrative-writing/references/whole-manuscript.md) · [变更说明](skills/academic-narrative-writing/CHANGELOG.md) · [96 题试写与复核](VALIDATION.md)
+[下载完整安装包](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/download/v2.2.0/academic-narrative-writing-public-v2.2.0.zip) · [发布记录与校验值](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/tag/v2.2.0) · [安装说明](skills/academic-narrative-writing/README.md)
+
+[全文构思与回查](skills/academic-narrative-writing/references/whole-manuscript.md) · [变更说明](skills/academic-narrative-writing/CHANGELOG.md) · [96 题回归与匿名对照](VALIDATION.md)
 
 ### 同一份材料写进三个位置
 
@@ -24,7 +26,7 @@
 
 这组虚构材料中，方法写到计时定义即可。结果保留比较依据，讨论指出固定顺序对解释的影响。详见[方法写作](skills/academic-narrative-writing/references/methods-reporting.md)及[中英文对照](skills/academic-narrative-writing/references/before-after-examples.md)。
 
-### v2.1.5 的适用方式
+### v2.2.0 的适用方式
 
 - **全文**保留事实、证据身份、分析单位与必要条件。按委托区分只审阅、翻译、局部润色和实质重写。
 - **方法**交代对象、操作、条件与判据。成熟方法点明实际用法，改良方法写明差异，原创方法在正文保留关键规则。开发过程本身构成研究时，交代它提供的证据和真实时序。
@@ -71,7 +73,9 @@
 | 内容 | 用途 |
 |---|---|
 | [Skill 入口](skills/academic-narrative-writing/SKILL.md) | 调用、优先级及执行流程 |
-| [完整章程](skills/academic-narrative-writing/references/style-charter.md) | 全部写作原则、科学底线、稿型适配及示例 |
+| [完整章程](skills/academic-narrative-writing/references/style-charter.md) | 共同写作原则、科学底线与授权范围 |
+| [主动判断](skills/academic-narrative-writing/references/scientific-judgment.md) | 独立作答、反例、竞争解释和可推范围 |
+| [论证与表达](skills/academic-narrative-writing/references/composition.md) · [从观察到解释](skills/academic-narrative-writing/references/observations.md) | 旧章程的 2.2 至 2.32 细则，按内容选查 |
 | [全文写作](skills/academic-narrative-writing/references/whole-manuscript.md) | 统筹前后章节、分节起草、中途订正、图文互查 |
 | [各节职责](skills/academic-narrative-writing/references/genre-profiles.md) | 同一问题在全篇如何分配 |
 | [方法写作](skills/academic-narrative-writing/references/methods-reporting.md) | 设计与实施、开发依据、解释深度、跨节归属和多种研究设计 |
@@ -81,11 +85,15 @@
 | [结果写作](skills/academic-narrative-writing/references/results-reporting.md) | 分母、定量与定性表达、证据分层和跨方法承接 |
 | [编辑示例](skills/academic-narrative-writing/references/before-after-examples.md) | 跨学科虚构短例与判断依据 |
 | [检查清单](skills/academic-narrative-writing/references/revision-checklist.md) | 科学与读者双向检查、充分披露及免责表达判断 |
-| [验收场景](skills/academic-narrative-writing/tests/acceptance-cases.md) | 72 项原有场景及 24 项新增场景，共 96 项 |
+| [验收场景](skills/academic-narrative-writing/tests/acceptance-cases.md) | 完整继承 v2.1.5 的 96 项场景 |
 | [虚构测试输入](skills/academic-narrative-writing/tests/writing-prompts.md) | 与 96 项判据分别保存，可在不提供答案的情况下实际试写 |
 | [安装与使用](skills/academic-narrative-writing/README.md) | 完整导入、调用与文件校验 |
 | [验收记录](VALIDATION.md) | 测试范围、发现的问题、复测与文件检查 |
 | [版本沿革](VERSION_HISTORY.md) | 写作规则的演变与公开版本范围 |
+
+## 复核本版
+
+公开仓库只用虚构练习。题面、匿名稿、两份评分和解盲表见[验证说明](VALIDATION.md)。单次试写差异不能预测所有学科或模型上的性能。用户稿件无需传给本仓库。使用历史版本的复核程序时，请切换到对应版本。
 
 ## 使用示例
 
