@@ -1,21 +1,25 @@
-# academic-narrative-writing · v2.2.0
+# academic-narrative-writing · v2.2.1
 
 中英文研究论文、方法与理论论文、综述、图表、学术审阅、基金、方案、翻译及审稿回复。对复杂材料独立提炼发现、回查反例和跨节依据。只依可取得的材料作判断，不代替外部核验或研究者的决策。
 
 ## 安装和确认
 
-从[正式发布页](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/tag/v2.2.0)取得 ZIP 与外层 SHA256SUMS.txt，在同一目录运行下列命令。解压到空目录，不把旧版混入新版。
+从[正式发布页](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/tag/v2.2.1)取得 ZIP 与外层 SHA256SUMS.txt，在同一目录运行下列命令。解压到空目录，不把旧版混入新版。
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
-unzip academic-narrative-writing-public-v2.2.0.zip
+unzip academic-narrative-writing-public-v2.2.1.zip
 cd academic-narrative-writing
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-将整个目录放在客户端支持的一个技能根目录下。原有同名目录先完整移至搜索范围外的备份位置，并保存旧配置。检查项目内是否另有锁定版本。重新发现后从新的会话选择 `$academic-narrative-writing`，确认入口为 v2.2.0，再用虚构材料试写。文件校验、目录发现和实际写作分别检查。回退时移出本版，放回完整旧包并核对相关版本设置。其他工具可手动读取入口及所指资料。
+将整个目录放在客户端支持的一个技能根目录下。原有同名目录先完整移至搜索范围外的备份位置，并保存旧配置。检查项目内是否另有锁定版本。重新发现后从新的会话选择 `$academic-narrative-writing`，确认入口为 v2.2.1，再用虚构材料试写。文件校验、目录发现和实际写作分别检查。回退时移出本版，放回完整旧包并核对相关版本设置。其他工具可手动读取入口及所指资料。
 
 ## 如何调用
+
+> 请使用 $academic-narrative-writing 在已定顺序内重写 Results。核对作者的稿外解释，保留关键比较及反例，用已核对的图表承载明细。只交正文。
+
+对应[结果专题](references/results-reporting.md)和[结果六问](references/revision-checklist.md#结果六问)。
 
 > 请使用 $academic-narrative-writing，按这些材料实质重写讨论的开头。独立判断材料能回答什么，保留关键反例。只交两段英文正文。
 
@@ -34,4 +38,4 @@ python3 scripts/read_sections.py results-reporting 1
 
 ## 检验与许可
 
-包内保留[96 题](tests/writing-prompts.md)与[对应判据](tests/acceptance-cases.md)。写作时不给判据，96B 单独追加。新增公开虚构盲测、未使用本包的对照、试写和评分另见[验收记录](https://github.com/MinorLiu1205/academic-narrative-writing-skill/blob/v2.2.0/VALIDATION.md)。[版本变化](CHANGELOG.md) · [CC BY 4.0](LICENSE) · [署名](ATTRIBUTION.md)。
+包内提供[103 题](tests/writing-prompts.md)与[对应判据](tests/acceptance-cases.md)。写作时不给判据，96B 单独追加。原有 96 题及新增 7 题的虚构试写与读稿意见见[验收记录](https://github.com/MinorLiu1205/academic-narrative-writing-skill/blob/v2.2.1/VALIDATION.md)。[版本变化](CHANGELOG.md) · [CC BY 4.0](LICENSE) · [署名](ATTRIBUTION.md)。

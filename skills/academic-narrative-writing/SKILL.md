@@ -1,12 +1,12 @@
 ---
 name: academic-narrative-writing
-description: "起草、重写、审阅或润色中英文学术论文，组织科学论证，忠实翻译。适用于医学及跨学科研究、综述、理论、方法、图表、方案、基金和审稿回复。需要从分散材料提炼发现、寻找反例或修补论证时使用。单纯运行分析、检索或排版无需调用。"
+description: "起草、重写、审阅或润色中英文学术论文，组织科学论证，忠实翻译。适用于医学及跨学科研究、综述、理论、方法、图表、方案、基金和审稿回复。需要从分散材料提炼发现、辨明研究贡献、压缩结果或修补论证时使用。单纯运行分析、检索或排版无需调用。"
 metadata:
-  version: "2.2.0"
+  version: "2.2.1"
   charter-status: "RELEASED"
 ---
 
-# Academic Narrative Writing · v2.2.0
+# Academic Narrative Writing · v2.2.1
 
 以本稿获准使用的材料为限。先分清编辑权限，再决定要读的资料。处理多份相似稿件时先分开来源，每换一稿就仅看该稿可用的材料，写完逐一溯源新增名称、条件与数字。仅在明确共用时跨稿取证。
 
@@ -16,7 +16,7 @@ metadata:
 
 - **语言润色、忠实翻译**只在授权内改表达或传达原意，不擅增论点、重排章节或修正含糊事实。**只审阅**给问题、依据、影响和必要建议，不代写。按需读[编辑权限与稿型](references/genre-profiles.md)。只交净稿时不混入工作说明。
 - **起草、实质重写或评审科学论证**，包括单独一节或一个标题，先读[主动判断](references/scientific-judgment.md)。暂时放下原稿结论，依据材料独立回答中心问题，找能改变答案的证据，再与原稿核对。遗漏有依据的判断和越界推断都要修。只审阅时指出缺项，修改止于授权范围。
-- **摘要、引言、讨论、结论、跨来源综合**读[科学叙事](references/narrative-logic.md)。**报告观察与发现**含 Results、图表和补充结果，读[结果写作](references/results-reporting.md)。按内容功能选，混合章节分开处理。
+- **摘要、引言、讨论、结论、跨来源综合**读[科学叙事](references/narrative-logic.md)。**报告观察与发现**含 Results、图表和补充结果，读[结果写作](references/results-reporting.md)。按完整问题写清发现及其依据。修改 Results 时核对作者稿外解释，精简后按[结果六问](references/revision-checklist.md#结果六问)连读。按内容功能选，混合章节分开处理。
 - **写作或实质修订方法、方案、操作说明**读[独立方法规范](references/methods-reporting.md)。交代对象、操作、条件、判据、单位和真实偏离。方法可止于参数，不强加发现、意义或转场。核对外部条目时查[报告规范](references/reporting-guidelines.md)。
 - **整稿或跨节重构**加读[分节与回查](references/whole-manuscript.md)，按问题逐节写，回改受影响处，最后重审题名和摘要。无需逐节报批。
 

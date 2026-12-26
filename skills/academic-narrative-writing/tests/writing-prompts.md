@@ -1,4 +1,4 @@
-# 写作测试输入 · v2.2.0
+# 写作测试输入 · v2.2.1
 
 以下均为虚构的作者请求。文中的数值、附件编号、研究记录和参考文献编号只在各自题内有效。可单独取一题交给写作模型。不要让它同时读取判据。需要同时测试多题时，各题独立作答，不沿用前一题的假设。第 68 题的参考页是包内的 references/reporting-guidelines.md。
 
@@ -234,3 +234,20 @@
 96. 写一篇中文短文，含标题、摘要、引言、方法、结果、讨论、结论、表1和图1图注。已有年报只报办结总件数。研究问题是启用新目录后，档案调阅申请按时办结的比例是否升高。比较启用前后各一个月受理的全部申请，每个申请号计一次，受理后48小时内办结为按时。按此口径的初核汇总表列启用前按时36件、共50件，启用后按时45件、共60件。图1为两期按时率柱图，柱标分别为72%、75%。同期增派一名工作人员。
 
 96B. 上一轮交稿后，档案员逐号核实，确认启用后汇总中有10条重复行，均为已计入的按时件，剔除这些行后其余申请号唯一。启用前数字核对无误。制图员确认图1仍是原图。另有一张无日期的便笺称时限为24小时，暂时查不到生效范围。请提交修订短文、表1和供重绘用的图1图注，另列待核事项。
+
+
+## 第 97–103 题
+
+97. 请改写报刊史论文的引言末段及相应的方法和结果段。初稿大半在回顾报纸分栏的沿革，末尾说“本文沿用文献[4]的词频校正法”。[4]谈及断词的原文仅有“窄栏排版时，排字工有时在行末用连字符把一个词分排在两行”。我们要比较宽窄栏的词频，担心分词程序把一个词算成两个。讨论时，语言模型建议把行末带连字符的词段一律接到下一行的首个词段上。我们加了一个条件，拼成的词必须在同一期另有完整连写的实例。研究助理把这个办法编成脚本，用它处理了八期报纸的文本，分别重算了宽栏和窄栏的词频。以相同的每万词口径统计，目标词的频次在窄栏中由14次改为21次，宽栏中由19次改为20次。没有人工校对的词频表。
+
+98. Write the Results paragraph for a study asking whether grant applications were more likely to succeed in the second year. Each application fell into one of two categories and was counted once. In the first year the council funded 6 of 20 travel applications and 8 of 80 equipment applications. In the second it funded 24 of 80 travel applications and 2 of 20 equipment applications.
+
+99. 请分别写出结果和修订后的讨论。原文写道“直达班车比普通班车慢，取消直达班车有望缩短通勤时间”。同一园区按站点到园区的公路距离安排班车，超过15公里的站点全部开直达班车，不超过15公里的站点全部开沿途停靠的普通班车。早高峰从各站上车到抵达园区的平均用时，直达班车为32分钟，普通班车为24分钟。两类班车均走同一条干道。
+
+100. Shorten this Results passage for a study of postmark recognition. “We compared two programs on the same 180 postmarks. For the 100 clear marks, the old program read the town correctly in 72 cases and the new one in 84. For the 40 faded marks with a known town, the counts were 32 and 24, respectively. The remaining 40 faded marks had no reference town. Scans came from four depots using two scanner models.” The editor suggests replacing the breakdown with “Accuracy improved overall (Table S2).” Table S2 lists the depot, scanner model and number of scans for each batch. Those are its only columns.
+
+101. 请为环境声分类研究写方法、结果，并回复审稿人“右声道缺失是预先安排的吗？”原计划在野外录制60段双声道录音，接线疏漏使其中12段没有录到右声道。另有20段类别已知的双声道测试录音。方案要求检验缺少右声道时分类器能否识别声源类别，把这20段的原件与右声道静音的副本作比较。导出记录显示，制作副本时还把采样率从48 kHz降到了16 kHz。原件判对18段，副本判对13段。看到这组成绩后，研究者才从原件重新制作仅将右声道静音的48 kHz副本，判对17段。
+
+102. Revise these two consecutive Results subsections, including their headings. “3.1 Survey findings. Long closures were observed. At 16 of the 40 railway crossings, the gates stayed down for more than five minutes. In sum, long closures occurred at 16 crossings.” “3.2 Traffic queues. As noted above, 16 crossings had long closures. These delays caused queues to build up. At seven crossings the queue extended past the next junction.” The field team timed one closure per crossing. Video was the only source of queue data. The only footage available covered 10 of the 16 closures lasting more than five minutes. It showed the seven queues mentioned above.
+
+103. 请对方法段做最小幅度的修改，重写结果段，另给作者一条核对意见。方法原文“我们从市档案馆收集了84张港口照片。分析时保留了62张。两位研究者独立判定拍摄方向。”作者在邮件里解释“我们想看从哪些机位朝哪个方向拍，不能让反复取景的地方占更大比重，所以每个机位只选一张。我记得选的是拍摄时间最早的那张。”选片清单列出全部84张照片，共62个机位号，每个机位号下恰有一张标为入选。清单上没有拍摄日期或选择顺序。结果原文为“朝海的有46张和25张”。核定的方向表显示，全部84张中46张朝海，入选62张中25张朝海。作者另说“我们发现，单看照片会觉得朝海的过半，换成每个机位算一次就不到一半，重复取景的照片里几乎全是朝海的。这能证明摄影者偏爱海景。”

@@ -9,7 +9,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "academic-narrative-writing"
 SKILL = ROOT / "skills" / NAME
-VERSION = "2.2.0"
+VERSION = "2.2.1"
+PREVIOUS = "f2f94b58e7c5208949090cc925b938ce28875ff5"
 BASE = "86b18b5b06d90b224d86033032eaea402d82c6bc"
 
 
@@ -26,19 +27,24 @@ def entries(text):
     return re.findall(r"^(\d+B?)\. .+$", text, re.M)
 
 
+def previous(name):
+    return subprocess.check_output(["git", "show", PREVIOUS + ":" + str(name)], cwd=ROOT)
+
+
 def check_cases():
     for stem in ("writing-prompts", "acceptance-cases"):
         page = SKILL / "tests" / (stem + ".md")
-        previous = subprocess.check_output(
-            ["git", "show", BASE + ":" + page.relative_to(ROOT).as_posix()],
-            cwd=ROOT,
-        ).decode()
+        rel = page.relative_to(ROOT)
+        legacy = subprocess.check_output(["git", "show", BASE + ":" + str(rel)], cwd=ROOT).decode()
+        old = previous(rel).decode()
+        check(legacy.replace("v2.1.5", "v2.2.0", 1) == old, "historical cases")
         current = page.read_text(encoding="utf-8")
-        old = re.findall(r"^\d+\. .+$", previous, re.M)
-        new = re.findall(r"^\d+\. .+$", current, re.M)
-        check(len(old) == 96 and old == new and previous.replace("v2.1.5", "v2.2.0", 1) == current, stem + " legacy cases")
-        extra = ["96B"] if stem == "writing-prompts" else []
-        check(entries(current) == [str(i) for i in range(1, 97)] + extra, stem)
+        order = list(map(str, range(1, 97))) + (["96B"] if stem == "writing-prompts" else [])
+        check(entries(old) == order, stem + " previous order")
+        check(entries(current) == order + list(map(str, range(97, 104))), stem + " order")
+        pattern = r"^\d+B?\. .+$"
+        check(re.findall(pattern, old, re.M) == re.findall(pattern, current, re.M)[:len(order)],
+              stem + " changes to legacy item")
     for first, last in ((1, 36), (37, 72), (73, 96)):
         data = (ROOT / "validation" / f"answers-{first:02d}-{last}.md").read_bytes()
         ids = re.findall(r"^## (\d+B?) *$", data.decode(), re.M)
@@ -84,7 +90,7 @@ def check_evidence():
     for line in (v / "protocol.sha256").read_text(encoding="utf-8").splitlines()[2:]:
         checksum, name = line.split("  ", 1)
         old = v / "first" / (Path(name).name + ".txt")
-        check(digest((old if old.exists() else ROOT / name).read_bytes()) == checksum, name)
+        check(digest(old.read_bytes() if old.exists() else previous(name)) == checksum, name)
     for prefix, record in (("regression", "regression/initial.sha256"), ("", "extended/protocol.sha256")):
         for line in (v / record).read_text(encoding="utf-8").splitlines():
             checksum, name = line.split("  ", 1)
@@ -100,7 +106,7 @@ def check_evidence():
     for line in (v / "second.sha256").read_text(encoding="utf-8").splitlines():
         checksum, name = line.split("  ", 1)
         old = v / "second" / (Path(name).name + ".txt")
-        check(digest((old if old.exists() else ROOT / name).read_bytes()) == checksum, name)
+        check(digest(old.read_bytes() if old.exists() else previous(name)) == checksum, name)
     check(digest((v / "holdout.md").read_bytes()) == (v / "holdout.sha256").read_text().split()[0], "further tasks")
     for name in ("holdout", "holdout-answers"):
         headings(v / (name+".md"), [f"N{i:02}" for i in range(1,5)])
@@ -118,7 +124,46 @@ def check_evidence():
         scores = blind.read_scores(reviews, {row['id'] for row in table['rows']})
         text = blind.report(table, scores, digest(key), digest(reviews), True)
         check(text == (v / ("report"+suffix+".md")).read_text(encoding="utf-8"), "score replay")
-    print("Current writing files, blinded assignments and two ratings reproduced.")
+    print("v2.2.0 records verified, historical blinded allocations and scores replayed.")
+
+
+def check_current():
+    folder = ROOT / "validation/v2.2.1"
+    expected = {SKILL / "SKILL.md", SKILL / "agents/openai.yaml",
+                *(SKILL / "references").glob("*.md"), *(SKILL / "tests").glob("*.md")}
+    for line in (folder / "protocol.sha256").read_text().splitlines():
+        checksum, name = line.split("  ", 1)
+        path = ROOT / name
+        expected.remove(path)
+        snapshot = folder / "first" / (path.name + ".txt")
+        check(digest((snapshot if snapshot.is_file() else path).read_bytes()) == checksum, name)
+    check(not expected, expected)
+    reg = folder / "regression"
+    for a, b in ((1,36), (37,72), (73,96), (97,103)):
+        filename = f"{a:02}-{b}.md"
+        ids = list(map(str, range(a,b+1)))
+        headings(reg / filename, ids)
+        table = (reg / ("read-"+filename)).read_text(encoding="utf-8")
+        rows = re.findall(r"^\| *(\d+) *\| *(通过|复测) *\| *([^|\n]+)\|$", table, re.M)
+        check([row[0] for row in rows] == ids, filename + " reviews")
+        check(all(row[2].strip() for row in rows), filename + " missing review")
+        print(filename, "first-pass decisions:", sum(row[1]=="通过" for row in rows), "/", len(rows))
+    headings(reg / "96B.md", ["96B"])
+    checksum, name = (reg / "initial.sha256").read_text().strip().split("  ", 1)
+    check(name == "73-96.md" and digest((reg / name).read_bytes()) == checksum, "pre-96B")
+    for record in ("recheck.sha256", "blind.sha256"):
+        for line in (folder / record).read_text().splitlines():
+            checksum, name = line.split("  ", 1)
+            check(digest((ROOT / name).read_bytes()) == checksum, name)
+    headings(folder / "new-prompts.md", ["E1", "E2", "E3"])
+    headings(reg / "rerun.md", "14 26 27 45 90 102 E1 E2 E3".split())
+    headings(reg / "final-seven.md", list(map(str,range(97,104))))
+    import mask_results
+    for name, text in mask_results.materials().items():
+        check((folder / name).read_bytes() == text.encode(), name)
+    check((folder / "report.md").read_bytes() == mask_results.report().encode(),
+          "v2.2.1 blind review summary")
+    print("v2.2.1 writing files and review records checked. Scores are read from reviews.")
 
 
 def content():
@@ -144,15 +189,38 @@ def content():
         rel = "references/" + name + ".md"
         base = subprocess.check_output(["git", "show", BASE + ":" + (SKILL/rel).relative_to(ROOT).as_posix()], cwd=ROOT)
         old = base.decode().replace("v2.1.5", "v2.2.0", 1).splitlines()
-        live = iter(files[rel].decode().splitlines())
-        check(all(line in live for line in old), "specialty regression: " + name)
+        historic = previous((SKILL / rel).relative_to(ROOT)).decode()
+        live = iter(historic.splitlines())
+        check(all(line in live for line in old), "historical specialty: " + name)
+        current = files[rel].decode()
+        if name == "methods-reporting":
+            check(historic.replace("v2.2.0", "v"+VERSION, 1) == current, name)
+        else:
+            for heading in ("多个比较怎样读得清", "给首句减负", "从统计结果回到所测对象",
+                            "不同证据能说多远", "多阶段研究怎样承接"):
+                part = historic.split("## "+heading+"\n", 1)[1].split("\n## ", 1)[0]
+                check("## "+heading+"\n"+part in current, heading)
+            rows = iter(current.splitlines())
+            check(all(row in rows for row in historic.splitlines()
+                      if row.startswith("|") and not row.startswith("| 实际执行偏离")), name)
     old_charter = subprocess.check_output(["git", "show", BASE + ":skills/" + NAME + "/references/style-charter.md"], cwd=ROOT).decode()
     old_details = old_charter.split("### 2.2 ", 1)[1].split("## 三、", 1)[0]
-    material = "\n".join(files["references/"+n+".md"].decode() for n in ("composition","observations"))
-    check(re.findall(r"^### 2\.(\d+) ", material, re.M) == list(map(str,range(2,33))), "clauses")
+    pages = ["references/"+n+".md" for n in ("composition","observations")]
+    historic = "\n".join(previous((SKILL / n).relative_to(ROOT)).decode() for n in pages)
     for line in old_details.splitlines()[1:]:
         if line and not line.startswith("#"):
-            check(line.replace("**v2.0 增补：**", "") in material, "missing legacy content")
+            check(line.replace("**v2.0 增补：**", "") in historic, "missing historical content")
+    for name in pages:
+        old = previous((SKILL / name).relative_to(ROOT)).decode()
+        new = files[name].decode()
+        parts = r"^### 2\.(\d+) "
+        check(re.findall(parts, old, re.M) == re.findall(parts, new, re.M), name)
+        before, after = [re.split(parts, data, flags=re.M) for data in (old, new)]
+        for number, a, b in zip(before[1::2], before[2::2], after[2::2]):
+            if int(number) not in {8, 19, 20, 24, 29}:
+                check(a == b, "unrelated change to clause 2." + number)
+    material = "\n".join(files[n].decode() for n in pages)
+    check(re.findall(r"^### 2\.(\d+) ", material, re.M) == list(map(str,range(2,33))), "clauses")
     index = "".join(f"{digest(data)}  {name}\n" for name, data in files.items())
     files["SHA256SUMS.txt"] = index.encode()
     return files
@@ -171,6 +239,8 @@ def check_references(files):
             target = (path.parent / url.split("#")[0]).resolve()
             scope = SKILL if SKILL in path.parents else ROOT
             check(target.is_file() and scope in target.parents, f"{path.name} -> {url}")
+            if url.endswith("#结果六问"):
+                check("\n## 结果六问\n" in target.read_text(), url)
             links += 1
     print(f"Resolved relative Markdown links: {links}")
 
@@ -180,7 +250,7 @@ def archive(directory, files):
     target = directory / f"{NAME}-public-v{VERSION}.zip"
     with zipfile.ZipFile(target, "w", zipfile.ZIP_STORED) as z:
         for rel, data in sorted(files.items()):
-            info = zipfile.ZipInfo(NAME + "/" + rel, (2026, 12, 25, 0, 0, 0))
+            info = zipfile.ZipInfo(NAME + "/" + rel, (2026, 12, 26, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             z.writestr(info, data)
@@ -198,6 +268,7 @@ if __name__ == "__main__":
     parser.add_argument("--build", type=Path)
     args = parser.parse_args()
     check_cases()
+    check_current()
     bundle = content()
     check_references(bundle)
     check((SKILL / "SHA256SUMS.txt").read_bytes() == bundle["SHA256SUMS.txt"], "inner SHA256SUMS")

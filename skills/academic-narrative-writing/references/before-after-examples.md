@@ -1,4 +1,4 @@
-# 编辑判断示例 · v2.2.0
+# 编辑判断示例 · v2.2.1
 
 以下研究、文献、数字和图表均为虚构。例句只处理眼前的问题。换了材料、写作位置或修改权限，判断也可能改变。不要把示例中的事实、句式或段落顺序移入稿件。
 
@@ -26,6 +26,20 @@
 
 只有题录时，编辑缺少判断依据。核对全文后，才有依据指出研究设计的局限。真实稿件按实际来源引证。
 
+## 旧文的案例与本文的贡献
+
+**材料**　旧文以两则招工启事为例，建议按刊期和标题查找疑似重刊。本研究要判断同日同题能否保证正文相同。语言模型建议合并字数相同的启事。研究者未采纳，自行编写程序逐字比对馆藏副本中 12 对同日同题的启事。程序标出 5 对异文，人工核读发现其中 2 对只差工作地点。图书馆未将程序用于编目。
+
+**原稿**　“既有研究介绍了两则招工启事的刊期、标题和内容，为报刊整理提供了范例。本文沿用这一思路，将智能去重应用于馆藏编目。”
+
+**修订**　“旧文建议按刊期和标题查找疑似重刊。我们编写程序，逐字比对了馆藏副本中 12 对同日同题的招工启事。程序标出了 5 对正文有别的启事。我们核读后发现，其中 2 对只有工作地点不同。若仅按刊期和标题去重，这两对都会被误判为全文重复。”
+
+**Before**　“An earlier study illustrated the value of comparing job notices. Building on that work, we automated deduplication in the library catalogue.”
+
+**After**　“An earlier study proposed matching publication dates and headlines to find possible reprints. We wrote a program to check for differences in the text. When we ran it on 12 matching pairs of job notices in a copy of the archive, it flagged five pairs. Our review showed that two differed only in the job location. Treating all matches as duplicates would have conflated notices for jobs in different locations.”
+
+旧文说明如何找候选，本文检验能否据此合并记录。若需披露模型参与，可写“语言模型建议合并字数相同的启事，我们未采用这一规则”。在副本上跑过程序，不能写成图书馆已采用它编目。
+
 ## 异质性会改变哪项结论
 
 **弱稿**　“换胶后开胶率下降。考虑到研究存在异质性，结论宜谨慎解读。” / “Binding failures declined after the switch. The results should be interpreted with caution given the heterogeneity.”
@@ -38,19 +52,25 @@
 
 ## 漏测、预设扰动与复测
 
-**记录**　方案要求分别识别 40 张符号卡的原图和遮住右侧四分之一的图像，每张卡只有一个符号。首次导入时两组都漏了相同的 6 张卡。修正后重新测试所有卡片。两轮结果表均只给出了汇总数。
+**记录**　方案要求分别识别 40 张符号卡的原图和遮住右侧四分之一的图像，每张卡只有一个符号。首次导入时两组都漏了相同的 6 张卡。修正后重新测试所有卡片。两轮结果表只给出原图和遮挡图的正确识别数，首次为 31 和 24，复测为 35 和 26。
 
 **弱稿**　“我们模拟了缺失和遮挡两种扰动。模型在遮挡下认对了 26 张卡。” / “We simulated missing and partially obscured cards. The model identified 26 obscured symbols correctly.”
 
+**作者在稿外解释**　“我想说，原来能认出的符号至少有 9 个被遮住后就认不出了。模型可能靠右侧的笔画来区分符号。”
+
 **方法**　“我们分别用原图和遮住右侧四分之一的图像测试模型。首次运行因导入错误，两种条件下均遗漏了相同的 6 张卡。修正后，我们在两种条件下重新测试了全部 40 张卡。”
 
-**结果**　“首次测试的 34 张卡中，模型正确识别了 31 张原图和 24 张遮挡图上的符号。复测全部 40 张卡时，相应数量为 35 张和 26 张。”
+**结果**　“首次测试的 34 张卡中，模型正确识别了 31 张原图和 24 张遮挡图上的符号。复测全部 40 张卡时，模型在原图中正确识别了 35 个符号，在遮挡图中正确识别了 26 个。模型在原图中认出的符号，至少有 9 个在遮挡后未能认出。”
 
-**English.** “We tested the model on the original images and on copies with the rightmost quarter masked. An import error excluded the same six cards from both conditions on the first run. After correcting the error, we retested all 40 cards under both conditions.”
+**讨论**　“符号右侧的笔画可能提供了辨认线索。我们只遮挡了右侧，尚不清楚遮住其他位置的同等面积会不会同样影响识别。”
 
-“On the first run, the model correctly identified 31 of 34 symbols in the original images and 24 of 34 in the masked images. On retesting, it identified 35 of 40 and 26 of 40, respectively.”
+**Methods**　“We tested the model on the original images and on copies with the rightmost quarter masked. An import error excluded the same six cards from both conditions on the first run. After correcting the error, we retested all 40 cards under both conditions.”
 
-只有遮挡是预设扰动。复测改变了分母，不能替代首次结果。复测时两种条件下正确识别的数量相差 9 张。缺少逐卡明细，无法确定有几张卡在遮挡后由识别正确变为错误。
+**Results**　“On the first run, the model correctly identified 31 of 34 symbols in the original images and 24 of 34 in the masked images. In the retest with all 40 cards, it identified 35 symbols correctly in the original images and 26 in the masked images. The model thus missed at least nine symbols it had identified correctly in the originals.”
+
+**Discussion**　“Strokes on the right may help distinguish the symbols. We did not test whether masking an area of the same size elsewhere would impair recognition to a similar extent.”
+
+遮挡是预设扰动，漏测改变了首次测试的分母，复测不能替代首次结果。作者的两句话也要分开核对。即使遮挡后认对的 26 个符号全在原来认对的 35 个之中，也有 9 个由对变错。若另有符号由错变对，由对变错的符号就会更多。汇总数足以给出下限，确数要看逐卡记录，右侧笔画的作用则是待检验的解释。
 
 ## 句子与论证的最小改动
 
@@ -109,7 +129,13 @@ The proportion of overdue loans fell by 5 percentage points. The library also ex
 
 **点估计与区间。** “平均延迟差为 −8 ms，见图 2。”若差值按新系统减旧系统计算，95% 区间为 −21 至 +5 ms，可写“新系统的平均延迟估计缩短 8 ms，但 95% 置信区间从缩短 21 ms 到延长 5 ms，变化方向仍不确定（图 2）。”若新系统被称为等效，须另有相应的界值和证据。
 
-**成组概括与重要例外。** “其余任务见补表 3。”若材料给出“八项任务中七项的准确率提高 2～4 个百分点，低照度任务下降 6 个百分点”，把这句放入正文即可。低照度例外限制了普遍改善的主张，可以自然引向按照明条件报告的结果。材料若仅给出图号，先核查原表。
+**成组概括与重要例外。** 原稿按任务逐项列出新旧系统的准确率差，删短后只剩“其余任务见补表 3”。核对该表，两个系统在每项任务中判读同一批 100 幅图像，按新系统减旧系统计算，八项差值依次为 +2、+3、+4、+2、+4、+3、+2、−6 个百分点。最后一项是低照度任务。
+
+**可写**　“新旧系统在每项任务中判读同一组 100 幅图像。与旧系统相比，新系统在八项任务中的七项上准确率高出 2～4 个百分点，在低照度任务中则低了 6 个百分点（补表 3）。”
+
+**English**　“For each task, both systems classified the same set of 100 images. Accuracy was 2–4 percentage points higher with the new system on seven of eight tasks and 6 points lower on the low-light task (Supplementary Table 3).”
+
+逐项数值留在已核对的表中，正文比删短稿多写几句，读者才能看清优势适用的范围。若低照度表现是主要问题，宜先报该项，按材料补足两系统各自的准确率和差值的不确定性。若只有正文里的明细，先保留唯一可供复核的记录，不能凭表号认定读者另有出处可查。
 
 **质性研究。** 访谈中，轮班人员描述照明时段与工作时间冲突。也有人在照明充足时因入口关闭无法使用场地。可写“开放时间限制了轮班人员使用场地。部分叙述指向夜间照明时段，另有受访者提到，照明开启时入口仍可能关闭。”例外改变了解释范围，不能据此估算总体发生率。
 
@@ -177,19 +203,23 @@ A shared time window makes the measurement relevant. Establishing a contribution
 
 ## 同一组观察怎样从标题写到下一段
 
-### 标题、开头和结尾各解决一个问题
+### 连读相邻两节
 
-**材料**　图书馆有 20 家分馆。在两个观察周之间，12 家试行周末延时开放，全部 12 家的周末入馆次数均增加。另 8 家中有 3 家增加。延时组中，3 家的全周入馆次数增加，9 家未增加。分时统计可以区分原开放时段和新增时段，没有个人追踪记录。
+**材料**　图书馆有 20 家分馆。在两个观察周之间，12 家试行周末延时开放。原稿中的数字和分时比较已对照各馆记录核实。记录能区分原开放时段与新增时段，没有个人追踪记录。
 
-**原稿**　“开放时间调整及入馆情况分析。我们进一步分析了各馆的变化。延时组周末入馆次数增加的有 12 家，另一组有 3 家，延时组有 9 家全周未增加。综上，延时开放吸引了更多读者。随后又分析了分时数据。”
+**改前**
 
-**可用标题**　延时开放的分馆周末入馆次数均增加
+**开放时间调整及入馆情况分析**　“我们分析了各分馆的变化。周末入馆次数增加的分馆，延时组有 12 家，另一组有 3 家。延时组有 9 家全周未增加。综上，延时开放吸引了更多读者。下文进一步分析分时数据。”
 
-**正文**　“与前一个观察周相比，12 家延时开放的分馆周末入馆次数均增加，另 8 家中有 3 家增加。在延时组，只有 3 家的全周入馆次数也增加。”
+**分时数据分析**　“为进一步了解分时变化，我们考察了原开放时段。延时组有 5 家增加，7 家减少。总之，各馆变化不一。”
 
-**下一段可以这样开头**　“为确定增量出现在哪些时段，我们分别查看了原开放时段与新增时段的入馆记录。”
+**改后**
 
-若关心增加是否延续到全周，末句也可写“延时组 12 家中有 9 家的全周入馆次数未增加。”两个版本任选其一，均已区分时间范围。现有材料不能证明读者人数增加，也不能证明同一批人改变了到访时间。若资料没有分时记录，省去下一段的预告。
+**周末入馆次数增加，全周未必增加**　“与前一个观察周相比，12 家延时分馆的周末入馆次数均增加，8 家未延时分馆中有 3 家增加。在延时组，只有 3 家分馆的全周入馆次数也增加。”
+
+**七家分馆在原开放时段的入馆次数减少**　“分时记录显示，12 家延时分馆中，5 家在原有的周末开放时段也接待了更多人次。其余 7 家在原时段的入馆次数减少，但各馆新增时段的入馆次数均超过了原时段的减少量。”
+
+首节区分周末和全周，第二节解释周末总数增加与原时段减少如何并存。没有个人记录，不能判断读者人数是否增加，或同一批人是否改变了到访时间。若只有周末和全周总数，写到第一节即可。
 
 ### 条件先于数字
 
