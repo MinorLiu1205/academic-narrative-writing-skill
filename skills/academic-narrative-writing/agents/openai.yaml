@@ -1,6 +1,6 @@
 interface:
-  display_name: "Academic Narrative Writing v2.2.1"
-  short_description: "中英文论文写作与审阅，提炼发现、精简结果并核对证据，润色和翻译保留原意"
-  default_prompt: "请使用 $academic-narrative-writing 完成本次写作任务。起草或实质重写时先独立判断材料共同说明什么，再核查遗漏和越界。审阅、润色与翻译遵守各自范围。"
+  display_name: "Academic Narrative Writing v2.3.0"
+  short_description: "中英文论文写作与审阅，提炼发现、逐句核对依据与衔接，多轮修改守住授权范围"
+  default_prompt: "请使用 $academic-narrative-writing 完成本次写作任务。起草或实质重写时先独立判断材料共同说明什么，再逐句核对依据、指代与上下文，检查遗漏和越界。审阅、润色与翻译遵守各自范围。"
 policy:
   allow_implicit_invocation: true

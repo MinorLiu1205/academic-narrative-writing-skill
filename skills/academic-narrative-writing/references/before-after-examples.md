@@ -1,4 +1,4 @@
-# 编辑判断示例 · v2.2.1
+# 编辑判断示例 · v2.3.0
 
 以下研究、文献、数字和图表均为虚构。例句只处理眼前的问题。换了材料、写作位置或修改权限，判断也可能改变。不要把示例中的事实、句式或段落顺序移入稿件。
 
@@ -275,3 +275,45 @@ The exception limits the scope of the first sentence. Repeating the median trend
 - 较好：“如果研究目标是提高当前条件下平均误差估计的精度，可以增加该条件下的独立测量样本；如果要检验误差在其他工作条件下的表现，新增数据就应覆盖相应的条件。”
 
 **原因：**研究设计的差别由研究目标自然产生，而不是依赖“重要意义”作桥接。实际设计还须结合独立性、方差结构、各条件下的精度及资源约束。
+
+## 从读者的疑问回到原稿（四个独立虚构短例）
+
+### 哪份乐谱少了四小节
+
+**改前**　“这首歌有两种谱本。后者为方便演唱，删掉了四小节。” / “The song survives in two versions. The latter omits four bars to make the song easier to sing.”
+
+读到“后者”时，读者还不知道有哪两种谱本。下一段才依次列出手稿和初印本。谱例显示，手稿的钢琴前奏共十二小节，初印本只保留了其中的后八小节。把谱本名称提前能解决指代问题。至于缩短前奏是否为了方便演唱，材料中没有记载。
+
+**改后**　“这首歌的钢琴前奏在手稿中有十二小节，在初印本中有八小节。手稿开头的四小节未见于初印本。” / “The piano introduction spans twelve bars in the manuscript and eight in the first edition. The opening four bars of the manuscript are absent from the printed score.”
+
+### 何处需要补苗
+
+**改前**　“我们开发了逐穴识别法，为精准育苗提供了新工具。” / “We developed a cell-by-cell detection method for precision horticulture.”
+
+苗圃要找出育苗盘中的空穴。原方法只报告整盘叶片覆盖率。研究者用两种方法分析同一组照片，再到苗床逐穴查验。两盘各有 40 穴。
+
+**改后**　“两盘苗的叶片覆盖率都是 80%，单看覆盖率无法判断哪盘需要补苗。我们按穴位分割照片，逐穴识别幼苗。新方法在甲盘标出六个空穴，在乙盘未标出空穴。两盘共 80 穴的判定均与人工查验结果一致。” / “Leaves covered 80% of each tray, so coverage alone could not tell the grower which tray needed more seedlings. Our method divides each image into regions corresponding to tray cells and checks each region for a seedling. It flagged six empty cells in tray A and none in tray B. Manual inspection confirmed the classification of all 80 cells.”
+
+这次比较说明了两盘覆盖率相同时，逐穴识别能多告诉种植者什么。若没有人工查验，仍可报告标出了哪些位置，准确性则有待核实。
+
+### 谁听到了回声
+
+**改前**　“与前人发现一致，仪器证实后排听众都听到了回声。” / “As in the earlier study, the instrument confirmed that everyone in the back row heard an echo.”
+
+五名听者轮流坐在后排中央试听。编辑核对了该座位的实测脉冲响应图和五人各自填写的听评表。所引旧文只查到题录，题名提到厅堂回声，未见研究结果。
+
+**改后**　“后排中央测得的脉冲响应在主峰后 80 毫秒出现次峰。在该位置试听的五人中，三人报告听到了回声。” / “At the center of the back row, the measured impulse response showed a second peak 80 ms after the main peak. Three of the five listeners at that position reported hearing an echo.”
+
+仅凭次峰不能替听者作答。要与前人比较，还得核对对方报告的是声学测量还是听者的感受。
+
+### 织样数能否写成织工人数
+
+作者已确认结果第二段应按织样计数，授权修改这一段，其他位置只提意见。织工可以提交多块织样。登记表中每块织样占一行，表里没有可识别织工的记录。
+
+**改前**　“20 名织工中，8 名用了两种纬线。” / “Eight of the 20 weavers used two types of weft yarn.”
+
+**第二段净稿**　“20 块织样中有 8 块用了两种纬线。” / “Eight of the 20 swatches contained two types of weft yarn.”
+
+**另给作者**　“摘要也把这项结果写成了‘40% 的织工’。表中能算出织样占比，无法按人去重。建议核对摘要的统计单位。” / “The abstract also gives this figure as ‘40% of weavers.’ The records support a percentage of swatches but do not identify individual weavers. Please check the unit in the abstract.”
+
+核对摘要有助于发现同一误读。摘要原文保留，意见单列。若作者只要第二段净稿，交付到该段为止。

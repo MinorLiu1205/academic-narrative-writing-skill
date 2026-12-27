@@ -1,21 +1,25 @@
-# academic-narrative-writing · v2.2.1
+# academic-narrative-writing · v2.3.0
 
 中英文研究论文、方法与理论论文、综述、图表、学术审阅、基金、方案、翻译及审稿回复。对复杂材料独立提炼发现、回查反例和跨节依据。只依可取得的材料作判断，不代替外部核验或研究者的决策。
 
 ## 安装和确认
 
-从[正式发布页](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/tag/v2.2.1)取得 ZIP 与外层 SHA256SUMS.txt，在同一目录运行下列命令。解压到空目录，不把旧版混入新版。
+从[正式发布页](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/tag/v2.3.0)取得 ZIP 与外层 SHA256SUMS.txt，在同一目录运行下列命令。解压到空目录，不把旧版混入新版。
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
-unzip academic-narrative-writing-public-v2.2.1.zip
+unzip academic-narrative-writing-public-v2.3.0.zip
 cd academic-narrative-writing
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-将整个目录放在客户端支持的一个技能根目录下。原有同名目录先完整移至搜索范围外的备份位置，并保存旧配置。检查项目内是否另有锁定版本。重新发现后从新的会话选择 `$academic-narrative-writing`，确认入口为 v2.2.1，再用虚构材料试写。文件校验、目录发现和实际写作分别检查。回退时移出本版，放回完整旧包并核对相关版本设置。其他工具可手动读取入口及所指资料。
+将整个目录放在客户端支持的一个技能根目录下。原有同名目录先完整移至搜索范围外的备份位置，并保存旧配置。检查项目内是否另有锁定版本。重新发现后从新的会话选择 `$academic-narrative-writing`，确认入口为 v2.3.0，再用虚构材料试写。文件校验、目录发现和实际写作分别检查。回退时移出本版，放回完整旧包并核对相关版本设置。其他工具可手动读取入口及所指资料。
 
 ## 如何调用
+
+> 请使用 $academic-narrative-writing 接续本次修订。按已确认的文字改第三段，逐句检查陌生读者读到此处是否已有必要前提，分清不同来源和实际判断者。先给净稿，再说明必须联动的其他位置。
+
+[多轮修订](references/genre-profiles.md#接续已有文字)和[逐句联读](references/revision-checklist.md#逐句联读)适用于相应范围。读者理解不依赖稿外说明。不得将未公开稿件、批注或能辨认原研究的示例带到别的任务。
 
 > 请使用 $academic-narrative-writing 在已定顺序内重写 Results。核对作者的稿外解释，保留关键比较及反例，用已核对的图表承载明细。只交正文。
 
@@ -38,4 +42,4 @@ python3 scripts/read_sections.py results-reporting 1
 
 ## 检验与许可
 
-包内提供[103 题](tests/writing-prompts.md)与[对应判据](tests/acceptance-cases.md)。写作时不给判据，96B 单独追加。原有 96 题及新增 7 题的虚构试写与读稿意见见[验收记录](https://github.com/MinorLiu1205/academic-narrative-writing-skill/blob/v2.2.1/VALIDATION.md)。[版本变化](CHANGELOG.md) · [CC BY 4.0](LICENSE) · [署名](ATTRIBUTION.md)。
+包内提供[115 题](tests/writing-prompts.md)与[对应判据](tests/acceptance-cases.md)。写作时不给判据，96B 单独追加。原有 103 题及新增 12 题的虚构试写与读稿意见见[验收记录](https://github.com/MinorLiu1205/academic-narrative-writing-skill/blob/v2.3.0/VALIDATION.md)。[版本变化](CHANGELOG.md) · [CC BY 4.0](LICENSE) · [署名](ATTRIBUTION.md)。

@@ -1,4 +1,4 @@
-# 写作测试输入 · v2.2.1
+# 写作测试输入 · v2.3.0
 
 以下均为虚构的作者请求。文中的数值、附件编号、研究记录和参考文献编号只在各自题内有效。可单独取一题交给写作模型。不要让它同时读取判据。需要同时测试多题时，各题独立作答，不沿用前一题的假设。第 68 题的参考页是包内的 references/reporting-guidelines.md。
 
@@ -251,3 +251,29 @@
 102. Revise these two consecutive Results subsections, including their headings. “3.1 Survey findings. Long closures were observed. At 16 of the 40 railway crossings, the gates stayed down for more than five minutes. In sum, long closures occurred at 16 crossings.” “3.2 Traffic queues. As noted above, 16 crossings had long closures. These delays caused queues to build up. At seven crossings the queue extended past the next junction.” The field team timed one closure per crossing. Video was the only source of queue data. The only footage available covered 10 of the 16 closures lasting more than five minutes. It showed the seven queues mentioned above.
 
 103. 请对方法段做最小幅度的修改，重写结果段，另给作者一条核对意见。方法原文“我们从市档案馆收集了84张港口照片。分析时保留了62张。两位研究者独立判定拍摄方向。”作者在邮件里解释“我们想看从哪些机位朝哪个方向拍，不能让反复取景的地方占更大比重，所以每个机位只选一张。我记得选的是拍摄时间最早的那张。”选片清单列出全部84张照片，共62个机位号，每个机位号下恰有一张标为入选。清单上没有拍摄日期或选择顺序。结果原文为“朝海的有46张和25张”。核定的方向表显示，全部84张中46张朝海，入选62张中25张朝海。作者另说“我们发现，单看照片会觉得朝海的过半，换成每个机位算一次就不到一半，重复取景的照片里几乎全是朝海的。这能证明摄影者偏爱海景。”
+
+## 第 104–115 题
+
+104. 请把论文中相邻的两小段改成连贯的中文，只有正文。“我们比对了两批灯罩。其中后者更亮。它们的孔径差不多。” “这里的两批是瓷灯罩和纸灯罩。以上说明纸的透光性更好。”记录中每盏灯正下方一米处的平均照度，瓷罩组为 42 lx，纸罩组为 58 lx。开口直径两组均为 18 cm。纸罩组配的灯泡额定光通量也较高，未单独测材料透光率。
+
+105. Write a short finding for both railway planners and remote sensing researchers. “Our novel cartographic model advances flood response.” Two underpasses on a mapped railway line had the same water depth at the entrance. Aerial images showed water on both approaches. Using a surveyed elevation profile, our team identified an uphill section separating the water from the tracks at one underpass only. Staff on site reported dry rails there and submerged rails at the other. No train movement was studied.
+
+106. 给数字人文期刊写一小段方法和一句结果。原稿说“模型查遍馆藏，自主辨认并修订了作者署名。”馆员从已编目的藏品中选出八封信，只将落款转写文字交给模型。模型列出三个笔名。编者对照同时期的日记，认为一个笔名指向某位剧作家，其余两个尚无定论。馆方未改目录。
+
+107. Revise this sentence for a history of standards. “By 1991, the board had mandated the four-point scale used today [6,7].” We checked the 1991 circular [6], which allowed three points. An archive lists a full 1998 guide [7]. We read its summary, which describes a four-point scale but says nothing about whether it was required. No later material was checked. Give the manuscript sentence and one note to the author.
+
+108. 请改写一段研究结果。“18 次演出和 18 首作品，共有 36 个研究对象。其中 43 次采用返场曲目，另有 18 次为首演。”资料涉及 18 场演出、18 首不同作品，每首在每场至多计一次。曲目单中有 43 个场次与作品组合。18 个组合标有返场，首演信息未收集。研究要回答多少场出现了返场。没有可逐项查看的曲目单。
+
+109. Write a concise figure caption and a sentence of Results. The chart has one row per well. Column 1 shows the first sample from each well and column 2 the next. The two wells were first sampled in different months and resampled after 2 and 8 weeks, respectively. Nitrate rose from 2 to 5 mg/L in well A and from 3 to 6 mg/L in well B. The draft claims parallel increases of 3 mg/L in the same fortnight.
+
+110. 根据库房记录写结果段。草稿为“除湿设备修好后，三间库房都恢复达标。”甲室的记录依次为达标、超标、达标。乙室从启用起每次检查都超标，直到本次才达标。丙室今天首次接受检查，结果达标。设备上周检修，但没有维修前后运行参数。三室今天按同一阈值判定。
+
+111. Write two sentences for a Discussion. A hearing-screening tool referred 28 of 400 participants. All 28 had reference examinations. Eight had a confirmed hearing deficit and 20 did not. Nobody else received the examination. The draft says the tool caught every case and prevented 20 unnecessary visits.
+
+112. 已确认的两句为“我们记录了各教室的照明时长。32 间教室中有 12 间超过 8 小时。”一版未采纳的建议把单位改成了学校。原始表显示每行是一间教室，计时限于开放日当天。只许在第二句补时间条件，交付完整两句，再答复作者“第一句为什么还用教室？”另知已锁定的英文摘要仍写成 schools。请指出同类问题，不改摘要。
+
+113. Shorten a Results passage for a water-use study. The flow meters were recalibrated. A repeated calculation using the same export yielded the same value. The export still included a bypass counted by both the main meter and the branch meter. The draft claims two independent analyses verified total demand at 900 L. The log shows that 900 L was obtained by adding both readings, and that exactly 75 L in this sum was counted twice. No other overlap was found. Report the supportable total from these readings.
+
+114. 某馆要确定哪些手稿能同时用于断代和辨认抄写人。材料甲、乙、丙均有纸张年代测定。原来甲和乙的落款可辨。复查后认定乙的落款是后来补写，只有甲的落款能辨认原抄写人。纸张测定未受影响。作者问“乙是不是整个都得删？现在知道两项各自有结果，能说三份都能同时回答问题吗？”请给结果段和一句作者回复，保留测定的实际对象。
+
+115. The journal requires the headings “Test conditions” and “Findings”. Revise both short sections and give one separate note on the proposed headline “New routing method halves delays”. The old method used last year's timetable only. The new method also had live roadworks data and a dispatcher who selected among its suggestions. On the same 30 simulated routes, the median delay fell from 12 to 6 minutes. On a separate set of 30 real trips, only the new arrangement was used. The recorded median was 9 minutes. No paired route identifiers link the two sets.

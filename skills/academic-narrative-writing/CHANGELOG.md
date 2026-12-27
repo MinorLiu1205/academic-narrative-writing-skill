@@ -1,5 +1,12 @@
 # 版本变更
 
+## 2.3.0 · 2026-12-27 · 逐句联读与多轮修订
+
+- [接续改稿](references/genre-profiles.md#接续已有文字)从已确认的表述起步。用原始材料判断事实，按授权处理相似问题和跨段影响。区分提议、确认和文件更新。
+- [逐句联读](references/revision-checklist.md#逐句联读)从第一次读到此处能知道什么开始。核对指代、前提、关键动词，回读修改两侧。[全文复核](references/whole-manuscript.md#整稿收束)分开看行文、主线、材料和替代解释。
+- [科学判断](references/scientific-judgment.md)辨别不同来源能证明的行为和后果。方法写清参与者及实际输入，结果分清重复、配对、时间与适用条件，讨论对照各方实际可得的信息。跨学科案例同时说明现场问题和研究贡献。
+- 补充四组[双语示例](references/before-after-examples.md)。保留原 103 项题面及判据，增加 12 项独立虚构练习，见[实写与核验](https://github.com/MinorLiu1205/academic-narrative-writing-skill/blob/v2.3.0/VALIDATION.md)。调用名、许可证和读取工具不变。
+
 ## 2.2.1 · 2026-12-26 · Results 科学表达与篇幅控制
 
 - 将分散的标题、首句和收束规则合并到[完整问题的写法](references/results-reporting.md)。按问题组织证据，标题和段首共同交代发现，避免重复小结。作者定稿只作获准且必要的修改。
