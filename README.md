@@ -1,8 +1,16 @@
-# Academic Narrative Writing v2.3.0
+# Academic Narrative Writing v2.4.0
 
 面向各学科中英文 Article 的写作、结构审阅、修订与翻译。覆盖标题、摘要、引言、方法、结果、讨论、结论、图表及补充材料。适配原始研究、理论与方法论文、综述、观点文章，也可按需用于基金与方案。
 
-**版本 v2.3.0 · 2026-12-27 · MinorLiu1205 · CC BY 4.0**
+**版本 v2.4.0 · 2026-12-27 · MinorLiu1205 · CC BY 4.0**
+
+## 读者合上稿子以后，能讲清研究改变了什么判断吗？
+
+写一篇面向一线工程师的短报时，研究者常把“依据在方法里，结论在讨论里”当作已经交代清楚。工程师拿着摘要做决定，需要知道结论能管到什么时候。若两种操作只在开机时比较过，连续运转时只跟踪了一组，摘要里的一句“效果相同”足以改变现场决定。
+
+v2.4.0 把这类风险放到[起草和回读](skills/academic-narrative-writing/SKILL.md)中处理。先依据材料回答，再只看交出去的稿子能读出什么。比较两者，找到最早会让同行读错的地方。争议较大时可[分开核对材料与阅读净稿](skills/academic-narrative-writing/references/reader-review.md)，短任务按委托直接完成。[按任务取段](skills/academic-narrative-writing/scripts/route.py)只负责找到有关的小节。
+
+**想亲自比较**，可先下载[离线匿名首读页](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/download/v2.4.0/ANW-v2.4.0-First-Read.html)，用浏览器本地打开。先读一稿并尝试复述，再比较另外两稿。可以跳题，导出文件留在本机，刷新会清空。先读后看[试验与结果](VALIDATION.md)，避免已知答案影响判断。
 
 ## 从第一遍阅读中发现问题
 
@@ -18,9 +26,9 @@ v2.3.0 将这项检查与[多轮修订](skills/academic-narrative-writing/refere
 
 [入口](skills/academic-narrative-writing/SKILL.md)和[核心章程](skills/academic-narrative-writing/references/style-charter.md)供每个任务阅读。起草、实质修订和科学审阅先用[主动判断](skills/academic-narrative-writing/references/scientific-judgment.md)，然后按工作内容阅读专题。整稿按问题分节回查。仅润色、翻译和审阅各守范围。可用[分页读取器](skills/academic-narrative-writing/scripts/read_sections.py)逐页读取本包参考文件，无需安装第三方依赖。
 
-[下载完整安装包](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/download/v2.3.0/academic-narrative-writing-public-v2.3.0.zip) · [发布记录与校验值](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/tag/v2.3.0) · [安装说明](skills/academic-narrative-writing/README.md)
+[下载完整安装包](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/download/v2.4.0/academic-narrative-writing-public-v2.4.0.zip) · [发布记录与校验值](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/tag/v2.4.0) · [安装说明](skills/academic-narrative-writing/README.md)
 
-[全文构思与回查](skills/academic-narrative-writing/references/whole-manuscript.md) · [变更说明](skills/academic-narrative-writing/CHANGELOG.md) · [103 题回归与 12 项专项试写](VALIDATION.md)
+[全文构思与回查](skills/academic-narrative-writing/references/whole-manuscript.md) · [变更说明](skills/academic-narrative-writing/CHANGELOG.md) · [115 题实写与匿名对照](VALIDATION.md)
 
 ### 同一份材料写进三个位置
 
@@ -32,7 +40,7 @@ v2.3.0 将这项检查与[多轮修订](skills/academic-narrative-writing/refere
 
 这组虚构材料中，方法写到计时定义即可。结果保留比较依据，讨论指出固定顺序对解释的影响。详见[方法写作](skills/academic-narrative-writing/references/methods-reporting.md)及[中英文对照](skills/academic-narrative-writing/references/before-after-examples.md)。
 
-### v2.3.0 的适用方式
+### v2.4.0 的适用方式
 
 - **全文**保留事实、证据身份、分析单位与必要条件。按委托区分只审阅、翻译、局部润色和实质重写。
 - **方法**交代对象、操作、条件与判据。成熟方法点明实际用法，改良方法写明差异，原创方法在正文保留关键规则。开发过程本身构成研究时，交代它提供的证据和真实时序。
@@ -91,7 +99,7 @@ v2.3.0 将这项检查与[多轮修订](skills/academic-narrative-writing/refere
 | [结果写作](skills/academic-narrative-writing/references/results-reporting.md) | 分母、定量与定性表达、证据分层和跨方法承接 |
 | [编辑示例](skills/academic-narrative-writing/references/before-after-examples.md) | 跨学科虚构短例与判断依据 |
 | [检查清单](skills/academic-narrative-writing/references/revision-checklist.md) | 科学与读者双向检查、充分披露及免责表达判断 |
-| [验收场景](skills/academic-narrative-writing/tests/acceptance-cases.md) | 保留原 103 项，新增 12 项跨学科练习 |
+| [验收场景](skills/academic-narrative-writing/tests/acceptance-cases.md) | 沿用 115 项跨学科练习 |
 | [虚构测试输入](skills/academic-narrative-writing/tests/writing-prompts.md) | 与 115 项判据分别保存，可在不提供答案的情况下实际试写 |
 | [安装与使用](skills/academic-narrative-writing/README.md) | 完整导入、调用与文件校验 |
 | [验收记录](VALIDATION.md) | 测试范围、发现的问题、复测与文件检查 |
@@ -99,7 +107,7 @@ v2.3.0 将这项检查与[多轮修订](skills/academic-narrative-writing/refere
 
 ## 复核本版
 
-公开仓库只用虚构练习。本次稿件、逐题评阅和校验步骤见[验证说明](VALIDATION.md)。此前的匿名对照见[v2.2.1 记录](validation/v2.2.1.md)及[v2.2.0 记录](validation/v2.2.0.md)。单次试写差异不能预测所有学科或模型上的性能。用户稿件无需传给本仓库。使用历史版本的复核程序时，请切换到对应版本。
+公开仓库只用虚构练习。本次稿件、逐题评阅和校验步骤见[验证说明](VALIDATION.md)。[上一版实写](validation/v2.3.0.md)及[研发记录](validation/v2.4.0/iterations.md)保留各次取舍。此前的匿名对照见[v2.2.1 记录](validation/v2.2.1.md)及[v2.2.0 记录](validation/v2.2.0.md)。单次试写差异不能预测所有学科或模型上的性能。用户稿件无需传给本仓库。使用历史版本的复核程序时，请切换到对应版本。
 
 ## 使用示例
 

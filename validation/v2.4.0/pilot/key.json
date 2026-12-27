@@ -1,0 +1,26 @@
+{
+  "P1": {
+    "N": "solo",
+    "U": "free",
+    "T": "base",
+    "W": "split"
+  },
+  "P2": {
+    "F": "free",
+    "N": "base",
+    "L": "split",
+    "T": "solo"
+  },
+  "P3": {
+    "M": "base",
+    "R": "split",
+    "D": "solo",
+    "J": "free"
+  },
+  "P4": {
+    "C": "split",
+    "V": "solo",
+    "N": "free",
+    "K": "base"
+  }
+}

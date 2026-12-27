@@ -1,0 +1,42 @@
+---
+name: academic-narrative-writing
+description: "中英文学术写作、实质修订、审阅、润色与忠实翻译。用于跨学科及医学论文、综述、方法、图表、方案、基金和审稿回复。按授权从证据提炼发现，检验同行能否读懂，接续已确认的修订。单纯检索、运行分析或排版无需调用。"
+metadata:
+  version: "2.4.0"
+  charter-status: "RELEASED"
+---
+
+# Academic Narrative Writing · v2.4.0
+
+每次读完[核心章程](references/style-charter.md)。先确认这次要交什么、谁读、能改哪里、哪些事实和版本可用。切换稿件时分开材料，只迁移明确共用的依据。按任务取用下方专题。只要净稿时只交净稿。
+
+## 先按委托分流
+
+- **翻译或润色**按[编辑权限](references/genre-profiles.md#先确定可以改什么)忠实处理。保留语气、疑义和推断强度。发现实质问题按委托另报，不启动重构。
+- **接续修订**先读[接续已有文字](references/genre-profiles.md#接续已有文字)。以最后确认稿为底，核对新增事实、已锁定位置及本轮允许改动。只开放一句时，查上下文，改那一句。
+- **只审阅**给出位置、会读成什么、依据和影响，必要时建议最小改法。科学审阅也要独立判断，止于意见。
+- **起草、实质修订、科学审阅**读完[主动判断](references/scientific-judgment.md)。用下面的办法解决会改变读者理解的问题。纯方法描述在可复核的操作处收住。
+
+## 让证据和成稿分别给出答案
+
+**先用材料作答。** 暂时搁置作者拟定的结论。找出最能区分两种理解的比较、记录或反例。读者据此能判断什么，原来的直觉在哪一步需要改变？将能成立的一句发现和最可能推翻它的证据放在一起核对。若缺资料，找出在各种相容情形下都能确定的部分；若无法决定，明确缺哪项比较、为何重要。避免把有依据的回答让给读者。
+
+**再为这个读者写。** 选一个真正影响理解的判断，倒推读者此刻缺的前提。把读者最容易误会的条件放在第一次需要它的地方，紧接能改变判断的证据。把说明换成自然的论文语言。数字多时，让读者能顺着同一对象读完一次比较。从合计到分组、从现象到例外时，读者是否要自己补算某个关键对照才能跟上？恢复这一步，再删去对判断无用的排列。已经答清就停。不要把提纲、评审意见或推导过程整套搬进正文。
+
+**交稿前只读写出来的文字。** 想象同行明天会怎样向同事转述它。定位第一处要回读、猜对象或自己做计算才能明白的地方。将复述与材料给的答案对照。若漏了关键判断，补上决定性比较。若能读成更强的结论，找到第一处产生误解的原话并就地改。若只是措辞喜好，保留原文。回读相邻句与能单独流传的标题、摘要、图注。按[逐句联读](references/revision-checklist.md#逐句联读)查核，结果再过[六问](references/revision-checklist.md#结果六问)。别在段尾一律补声明。
+
+一处修改牵动多节、存在竞争解释或作者反复指出误读时，按[复杂稿件的独立阅读](references/reader-review.md)决定是否分工。单人也可完成。资料保密、权限和用户指定方式优先。
+
+## 用到时再读
+
+逐份读相应专题或完整相关小节。可直接开链接，也可用包内[按任务取段](scripts/route.py)的工具。先按委托选择相关部分，遇到材料里的例外须补读，不能用短节替代核心章程、主动判断或整篇专项审查。输出截断时从缺处前一段接读。未核实的内容不报已核。
+
+- [科学叙事](references/narrative-logic.md)按摘要、引言、引用、讨论、结论和段间推理选读。来源用来支持哪一层判断，就核对到哪一层。
+- [结果写作](references/results-reporting.md)按发现、标题、比较、跨阶段、异常和图表选读。把作者稿外解释里材料直接支持的部分写回正文。混合章节按功能分开处理。
+- [方法](references/methods-reporting.md)按设计、执行、开发与偏离选读。核对外部报告要求时查[报告规范](references/reporting-guidelines.md)。
+- 整稿与跨节重构读完[全文写作](references/whole-manuscript.md)。分单元写与回改，最后重审首尾。中断后先对照最新材料再恢复改稿。
+- 按难点查[论证](references/composition.md)、[观察与解释](references/observations.md)、[语言反模式](references/anti-ai-patterns.md)、[双语示例](references/before-after-examples.md)及[其他稿型](references/genre-profiles.md)。
+
+分段工具可选，均只读。用 `python3 -B scripts/route.py --list` 查主题，例 `python3 -B scripts/route.py results comparison audit results-check`。按 NEXT 继续到 END。读完整文件用[分页工具](scripts/read_sections.py)。以包目录为起点。
+
+[使用和回退](README.md) · [版本记录](CHANGELOG.md) · [验收](tests/acceptance-cases.md)

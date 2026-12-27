@@ -1,0 +1,22 @@
+{
+  "Q1": {
+    "C": "final",
+    "A": "free",
+    "B": "base"
+  },
+  "Q2": {
+    "B": "free",
+    "C": "base",
+    "A": "final"
+  },
+  "Q3": {
+    "A": "base",
+    "B": "final",
+    "C": "free"
+  },
+  "Q4": {
+    "A": "base",
+    "C": "free",
+    "B": "final"
+  }
+}

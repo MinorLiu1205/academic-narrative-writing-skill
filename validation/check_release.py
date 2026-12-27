@@ -9,7 +9,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "academic-narrative-writing"
 SKILL = ROOT / "skills" / NAME
-VERSION = "2.3.0"
+VERSION = "2.4.0"
+V230 = "963b61345407cab7eb03c74e02a035a0d492fc9a"
 V221 = "86c5219da69adfaf0e419d983e0798accbc34c7a"
 V220 = "f2f94b58e7c5208949090cc925b938ce28875ff5"
 V215 = "86b18b5b06d90b224d86033032eaea402d82c6bc"
@@ -144,7 +145,7 @@ def check_v220():
 def input_paths():
     paths = [SKILL / "SKILL.md", SKILL / "agents/openai.yaml",
              *(SKILL / "references").glob("*.md"), *(SKILL / "tests").glob("*.md")]
-    return {path.relative_to(ROOT).as_posix() for path in paths}
+    return {path.relative_to(ROOT).as_posix() for path in paths if path.name != "reader-review.md"}
 
 
 def check_inputs(record, read):
@@ -205,17 +206,17 @@ def read_decisions(text):
     return [row[1] for row in rows]
 
 
-def check_current():
-    folder = ROOT / "validation" / ("v" + VERSION)
+def check_v230():
+    folder = ROOT / "validation/v2.3.0"
     def first_input(name):
         original = folder / "first" / (Path(name).name + ".txt")
-        return original.read_bytes() if original.is_file() else (ROOT / name).read_bytes()
+        return original.read_bytes() if original.is_file() else at_commit(V230, name)
     check_inputs(folder / "input.sha256", first_input)
     def second_input(name):
         snapshot = folder / "second" / (Path(name).name + ".txt")
-        return snapshot.read_bytes() if snapshot.is_file() else (ROOT / name).read_bytes()
+        return snapshot.read_bytes() if snapshot.is_file() else at_commit(V230, name)
     check_inputs(folder / "second.sha256", second_input)
-    check_inputs(folder / "final.sha256", lambda name: (ROOT / name).read_bytes())
+    check_inputs(folder / "final.sha256", lambda name: at_commit(V230, name))
     check((folder / "first.sha256").read_text() ==
           digest((folder / "73-103.md").read_bytes()) + "  73-103.md" + chr(10), "pre-96B")
     headings(folder / "retest.md", "24 83 93 95 99 102 107 111 T1 T2 T3".split())
@@ -228,16 +229,105 @@ def check_current():
     headings(folder / "96B.md", ["96B"])
     for first, last in GROUPS:
         headings(folder / f"{first:02}-{last}.md", list(map(str, range(first, last + 1))))
-    print(f"v{VERSION} first-pass reviews (96B counted with 96):")
+    print(f"v2.3.0 first-pass reviews (96B counted with 96):")
     for first, last in (*GROUPS, (1, 103), (1, 115)):
         group = decisions[first - 1:last]
         print(f"{first:02}-{last}: {group.count('pass')} pass, {group.count('revise')} revise, {len(group)} total")
+
+
+def verify_lines(manifest, base, expected):
+    names = []
+    for line in manifest.read_text(encoding="utf-8").splitlines():
+        checksum, rel = line.split("  ", 1)
+        check(rel in expected and rel not in names, rel)
+        names.append(rel)
+        check(digest((base / rel).read_bytes()) == checksum, rel)
+    check(set(names) == set(expected), str(manifest))
+
+
+def check_current():
+    from mask_readers import HERE, read, materials
+    for rel in ["scripts/read_sections.py","LICENSE",*map(str,(
+        p.relative_to(SKILL) for p in SKILL.rglob("*.md")
+        if p.parent.name in ("references","tests") and p.name != "reader-review.md"))]:
+        old = at_commit(V230, (SKILL / rel).relative_to(ROOT))
+        check((SKILL / rel).read_bytes() ==
+              (old.replace(b"v2.3.0", b"v2.4.0", 1) if rel.endswith(".md") else old), rel)
+    from experiments import snapshot
+    from mask_readers import matched
+    for version in ['v2.3.1','v2.3.2','candidate']:
+        snapshot(version)
+    candidate = HERE / 'candidate/SHA256SUMS.txt.txt'
+    old_paths = dict(line.split('  ',1)[::-1] for line in (HERE/'frozen.sha256').read_text().splitlines())
+    for f,expected in old_paths.items():
+        source = candidate if f=='skills/academic-narrative-writing/SHA256SUMS.txt' else ROOT/f
+        check(digest(source.read_bytes())==expected,f)
+    check(set(old_paths)=={'skills/academic-narrative-writing/SHA256SUMS.txt',
+         'validation/v2.4.0/protocol.md','validation/v2.4.0/held/sealed.sha256'},'candidate')
+    verify_lines(HERE/'final.sha256',ROOT,['validation/v2.4.0/protocol.md',
+        'validation/v2.4.0/frozen.sha256','skills/academic-narrative-writing/SHA256SUMS.txt'])
+    pairs,decode=matched()
+    check(pairs==read(HERE/'held/pairs.json') and decode==read(HERE/'held/pair-key.json'), 'paired')
+    for q,d in read(HERE/'held/paired.json').items():
+        print('paired',q,[decode[q][x] for x in d['pick']])
+    verify_lines(HERE/'regression/long.sha256',HERE/'regression',['long.md'])
+    verify_lines(HERE/'transfer/sealed.sha256',HERE/'transfer',['tasks.json','reader.json'])
+    check([*read(HERE/'transfer/tasks.json')]==['Q1','Q2','Q3','Q4'],'transfer')
+    from mask_readers import transfer
+    masked,codes=transfer()
+    t=HERE/'transfer'
+    for case,answers in masked.items():
+        check(list(answers.items())==list(read(t/'anonymous.json')[case].items()), case)
+        check(list(reversed(list(answers.items())))==list(read(t/'reverse.json')[case].items()),case)
+    check(codes==read(t/'key.json'), 'transfer key')
+    for label in ('read','read2'):
+        decisions=read(t/(label+'.json'))
+        check(set(decisions)==set(codes),label)
+        for case,d in decisions.items():
+            check(isinstance(d['pick'],list) and len(set(d['pick']))==len(d['pick']) and d['note'].strip(),case)
+            print('transfer',label,case,[codes[case][k] for k in d['pick']])
+    headings(HERE/'final/edited.md',['26','47','111'])
+
+    for stage in ["pilot","held"]:
+        base=HERE / stage
+        expected=["tasks.json","reader.json"]
+        if stage=="held":
+            expected.append("follow.json")
+            for arm in ["base","free","release"]:
+                verify_lines(base / (arm+".sha256"),base,[arm+".json"])
+        verify_lines(base / "sealed.sha256",base,expected)
+        rows,key = materials(stage)
+        check(read(base / "key.json") == key, "key")
+        original=read(base / "anonymous.json")
+        check(list(original)==list(key), "order")
+        for row in rows:
+            check(list(original[row["id"]].items()) == list(row["texts"].items()), "anonymous copy")
+        for report in (["read"] if stage=="pilot" else ["read","read2"]):
+            decisions = read(base / (report+".json"))
+            check(set(decisions)==set(key), report)
+            print(stage,report)
+            for k,d in decisions.items():
+                check(isinstance(d["pick"],list) and len(set(d["pick"]))==len(d["pick"])
+                      and d["note"].strip(),k)
+                print(k,[key[k][code] for code in d["pick"]])
+    check_run(HERE / "regression")
+    check_run(HERE / "final")
+
+
+def check_run(group):
+    for a,b in [(1,36),(37,72),(73,96),(97,115)]:
+        headings(group/f"{a:02}-{b}.md",list(map(str,range(a,b+1))))
+    headings(group/"96B.md",["96B"])
+    verify_lines(group / "initial.sha256", group, ["73-96.md"])
+    decisions=read_decisions((group / "decisions.tsv").read_text(encoding="utf-8"))
+    print("v2.4.0",group.name,decisions.count("pass"),"pass",decisions.count("revise"),"revise")
 
 
 def content():
     manifest = at_commit(V221, (SKILL / "SHA256SUMS.txt").relative_to(ROOT)).decode()
     expected = {line.split("  ", 1)[1] for line in manifest.splitlines()}
     check(len(expected) == 22, "payload count")
+    expected.update(["scripts/route.py","references/reader-review.md"])
     files = {}
     check(SKILL.resolve() == SKILL, "linked skill directory")
     for path in sorted(SKILL.rglob("*")):
@@ -358,6 +448,7 @@ if __name__ == "__main__":
     check_historical_manifests()
     check_v220()
     check_v221()
+    check_v230()
     check_current()
     check_references(bundle)
     check((SKILL / "SHA256SUMS.txt").read_bytes() == bundle["SHA256SUMS.txt"], "inner SHA256SUMS")

@@ -1,0 +1,30 @@
+{
+  "H1": {
+    "J": "revision",
+    "T": "draft"
+  },
+  "H2": {
+    "V": "draft",
+    "R": "revision"
+  },
+  "H3": {
+    "E": "draft",
+    "K": "revision"
+  },
+  "H4": {
+    "Z": "revision",
+    "H": "draft"
+  },
+  "H5": {
+    "L": "revision",
+    "N": "draft"
+  },
+  "H6": {
+    "L": "draft",
+    "Y": "revision"
+  },
+  "H6b": {
+    "L": "revision",
+    "S": "draft"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "H1": {
+    "P": "base",
+    "J": "release",
+    "R": "free"
+  },
+  "H2": {
+    "F": "free",
+    "E": "base",
+    "K": "release"
+  },
+  "H3": {
+    "C": "base",
+    "M": "free",
+    "H": "release"
+  },
+  "H4": {
+    "H": "release",
+    "R": "base",
+    "Z": "free"
+  },
+  "H5": {
+    "P": "release",
+    "C": "free",
+    "S": "base"
+  },
+  "H6": {
+    "G": "free",
+    "Z": "release",
+    "R": "base"
+  },
+  "H6b": {
+    "F": "base",
+    "V": "free",
+    "C": "release"
+  }
+}
