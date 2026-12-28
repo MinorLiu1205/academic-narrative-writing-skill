@@ -1,19 +1,19 @@
-# academic-narrative-writing · v2.4.0
+# academic-narrative-writing · v2.4.1
 
 中英文研究论文、方法与理论论文、综述、图表、学术审阅、基金、方案、翻译及审稿回复。对复杂材料独立提炼发现、回查反例和跨节依据。只依可取得的材料作判断，不代替外部核验或研究者的决策。
 
 ## 安装和确认
 
-从[正式发布页](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/tag/v2.4.0)取得 ZIP 与外层 SHA256SUMS.txt，在同一目录运行下列命令。解压到空目录，不把旧版混入新版。
+从[正式发布页](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/tag/v2.4.1)取得 ZIP 与外层 SHA256SUMS.txt，在同一目录运行下列命令。解压到空目录，不把旧版混入新版。
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
-unzip academic-narrative-writing-public-v2.4.0.zip
+unzip academic-narrative-writing-public-v2.4.1.zip
 cd academic-narrative-writing
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-将整个目录放在客户端支持的一个技能根目录下。原有同名目录先完整移至搜索范围外的备份位置，并保存旧配置。检查项目内是否另有锁定版本。重新发现后从新的会话选择 `$academic-narrative-writing`，确认入口为 v2.4.0，再用虚构材料试写。文件校验、目录发现和实际写作分别检查。回退时移出本版，放回完整旧包并核对相关版本设置。其他工具可手动读取入口及所指资料。
+将整个目录放在客户端支持的一个技能根目录下。原有同名目录先完整移至搜索范围外的备份位置，并保存旧配置。检查项目内是否另有锁定版本。重新发现后从新的会话选择 `$academic-narrative-writing`，确认入口为 v2.4.1，再用虚构材料试写。文件校验、目录发现和实际写作分别检查。回退时移出本版，放回完整旧包并核对相关版本设置。其他工具可手动读取入口及所指资料。
 
 ## 如何调用
 
@@ -21,7 +21,7 @@ shasum -a 256 -c SHA256SUMS.txt
 
 > 请用 $academic-narrative-writing 写一版讨论。读者要决定是否改变现有做法。核实哪项比较能回答这个问题，保留可能改变决定的反例。只交正文。
 
-按需读取连续小节可运行 `python3 -B scripts/route.py --list`。例如 `python3 -B scripts/route.py intro sources`，有 NEXT 就按标出的主题和页码继续。核心与主动判断另按入口整篇阅读。按章节取段工具仅用于定位原文，不识别稿件内容，不执行检查或评价质量。不能运行时直接读相应标题。
+按需读取连续小节可运行 `python3 -B scripts/route.py --list`。例如 `python3 -B scripts/route.py flow synthesis audit`。写结果标题或比较时自动带出句间关系，写引用或讨论时带出证据整合，重复小节只取一次，有 NEXT 就按标出的主题和页码继续。核心与主动判断另按入口整篇阅读。按章节取段工具仅用于定位原文，不识别稿件内容，不执行检查或评价质量。不能运行时直接读相应标题。
 
 
 > 请使用 $academic-narrative-writing 接续本次修订。按已确认的文字改第三段，逐句检查陌生读者读到此处是否已有必要前提，分清不同来源和实际判断者。先给净稿，再说明必须联动的其他位置。
@@ -49,4 +49,4 @@ python3 scripts/read_sections.py results-reporting 1
 
 ## 检验与许可
 
-包内提供[115 题](tests/writing-prompts.md)与[对应判据](tests/acceptance-cases.md)。写作时不给判据，96B 单独追加。原 115 题、独立试写与匿名评阅见[验收记录](https://github.com/MinorLiu1205/academic-narrative-writing-skill/blob/v2.4.0/VALIDATION.md)。[版本变化](CHANGELOG.md) · [CC BY 4.0](LICENSE) · [署名](ATTRIBUTION.md)。
+包内提供[125 题](tests/writing-prompts.md)与[对应判据](tests/acceptance-cases.md)。写作时不给判据，96B 单独追加。原 115 题、新增 10 题与匿名评阅见[验收记录](https://github.com/MinorLiu1205/academic-narrative-writing-skill/blob/v2.4.1/VALIDATION.md)。[版本变化](CHANGELOG.md) · [CC BY 4.0](LICENSE) · [署名](ATTRIBUTION.md)。

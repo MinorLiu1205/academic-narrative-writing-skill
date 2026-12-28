@@ -9,7 +9,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "academic-narrative-writing"
 SKILL = ROOT / "skills" / NAME
-VERSION = "2.4.0"
+VERSION = "2.4.1"
+V240 = "dee339acf4682430517bfe7b54fb67865641f215"
 V230 = "963b61345407cab7eb03c74e02a035a0d492fc9a"
 V221 = "86c5219da69adfaf0e419d983e0798accbc34c7a"
 V220 = "f2f94b58e7c5208949090cc925b938ce28875ff5"
@@ -59,7 +60,9 @@ def check_cases():
         previous = entries(at_commit(V221, rel).decode(), order, stem + " v2.2.1")
         check(previous[:len(original)] == original, stem + " changed in v2.2.1")
         order.extend(map(str, range(104, 116)))
-        current = entries(page.read_text(encoding="utf-8"), order, stem)
+        inherited = entries(at_commit(V240, rel).decode(), order, stem + " v2.4.0")
+        current = entries(page.read_text(encoding="utf-8"), order + list(map(str,range(116,126))), stem)
+        check(current[:len(inherited)] == inherited, stem + " changes to v2.4.0 item")
         check(current[:len(previous)] == previous, stem + " changes to v2.2.1 item")
     for first, last in ((1, 36), (37, 72), (73, 96)):
         data = (ROOT / "validation" / f"answers-{first:02d}-{last}.md").read_bytes()
@@ -77,7 +80,7 @@ def check_cases():
         check(re.findall(r"^## ([TH]?\d+) *$", body, re.M) == order.split(), filename)
     record = (ROOT / "validation" / "review.md").read_text(encoding="utf-8")
     check(re.findall(r"^\| (\d+) \|", record, re.M) == [str(i) for i in range(1, 97)], "review")
-    print("Unchanged v2.2.1 prompts and criteria: 103 cases including follow-up 96B. Added: 12.")
+    print("Inherited 115 cases plus a separate follow-up 96B. Added 10.")
 
 
 def headings(path, expected):
@@ -235,23 +238,24 @@ def check_v230():
         print(f"{first:02}-{last}: {group.count('pass')} pass, {group.count('revise')} revise, {len(group)} total")
 
 
-def verify_lines(manifest, base, expected):
+def verify_lines(manifest, base, expected, revision=None):
     names = []
     for line in manifest.read_text(encoding="utf-8").splitlines():
         checksum, rel = line.split("  ", 1)
         check(rel in expected and rel not in names, rel)
         names.append(rel)
-        check(digest((base / rel).read_bytes()) == checksum, rel)
+        data = at_commit(revision, (base/rel).relative_to(ROOT)) if revision else (base/rel).read_bytes()
+        check(digest(data) == checksum, rel)
     check(set(names) == set(expected), str(manifest))
 
 
-def check_current():
+def check_v240():
     from mask_readers import HERE, read, materials
     for rel in ["scripts/read_sections.py","LICENSE",*map(str,(
         p.relative_to(SKILL) for p in SKILL.rglob("*.md")
         if p.parent.name in ("references","tests") and p.name != "reader-review.md"))]:
         old = at_commit(V230, (SKILL / rel).relative_to(ROOT))
-        check((SKILL / rel).read_bytes() ==
+        check(at_commit(V240, (SKILL / rel).relative_to(ROOT)) ==
               (old.replace(b"v2.3.0", b"v2.4.0", 1) if rel.endswith(".md") else old), rel)
     from experiments import snapshot
     from mask_readers import matched
@@ -265,7 +269,8 @@ def check_current():
     check(set(old_paths)=={'skills/academic-narrative-writing/SHA256SUMS.txt',
          'validation/v2.4.0/protocol.md','validation/v2.4.0/held/sealed.sha256'},'candidate')
     verify_lines(HERE/'final.sha256',ROOT,['validation/v2.4.0/protocol.md',
-        'validation/v2.4.0/frozen.sha256','skills/academic-narrative-writing/SHA256SUMS.txt'])
+        'validation/v2.4.0/frozen.sha256','skills/academic-narrative-writing/SHA256SUMS.txt'], V240)
+    check((HERE/'final.sha256').read_bytes() == at_commit(V240,'validation/v2.4.0/final.sha256'), 'v2.4.0 archive')
     pairs,decode=matched()
     check(pairs==read(HERE/'held/pairs.json') and decode==read(HERE/'held/pair-key.json'), 'paired')
     for q,d in read(HERE/'held/paired.json').items():
@@ -426,7 +431,7 @@ def archive(directory, files):
     target = directory / f"{NAME}-public-v{VERSION}.zip"
     with zipfile.ZipFile(target, "w", zipfile.ZIP_STORED) as z:
         for rel, data in sorted(files.items()):
-            info = zipfile.ZipInfo(NAME + "/" + rel, (2026, 12, 27, 0, 0, 0))
+            info = zipfile.ZipInfo(NAME + "/" + rel, (2026, 12, 28, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             z.writestr(info, data)
@@ -449,6 +454,8 @@ if __name__ == "__main__":
     check_v220()
     check_v221()
     check_v230()
+    check_v240()
+    from verify_v241 import check_current
     check_current()
     check_references(bundle)
     check((SKILL / "SHA256SUMS.txt").read_bytes() == bundle["SHA256SUMS.txt"], "inner SHA256SUMS")

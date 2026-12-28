@@ -1,0 +1,32 @@
+{
+  "H1": {
+    "B": "一名医师相隔6周两次判读同一批240张成人腕部X线片，正确率均为90%（216/240）。在独立复核组确认的60张骨折片中，医师独立判读时检出48张，查看软件提示时检出54张。在180张无骨折片中，医师独立判读时将12张误判为骨折，查看提示时误判18张。与独立判读相比，查看提示时少漏判了6张，也多误报了6张。",
+    "C": "同一名医师判读同一批240张成人腕部X线片时，查看软件提示比独立判读少漏诊6张，但多误报6张。在独立复核组确认有骨折的60张片中，医师独立判读时检出48张（80%），查看提示时检出54张（90%）。在180张无骨折的片中，独立判读时有12张被误判为骨折，查看提示时则有18张。两次判读的总体准确率均为90%（216/240）。",
+    "A": "同一名医师两次均完成了全部240张成人腕部X线片的判读，均判对216张（90.0%）。在独立复核组确认有骨折的60张片中，医师独立判读时检出48张（80.0%），查看软件提示时检出54张（90.0%）。在其余180张无骨折的片中，误判为骨折的也从12张（6.7%）增至18张（10.0%）。"
+  },
+  "H2": {
+    "A": "One patch of sky, twelve exposures\n\nLeft · Faint stars come into view\nWe lined up the stars in twelve one-minute exposures and added the images together to make this print. Light from each star adds up in the same spot, revealing stars that are hard to see in any single frame.\n\nRight · Follow the asteroid\nEach white dot marks the same small asteroid’s position in one of those frames. Start at the circled dot and follow all twelve to trace its path against the stars.",
+    "B": "One patch of sky, two views\n\nLeft · Faint stars\nWe lined up the stars in twelve one-minute exposures, then added the images together to make this print. Look for the faint stars that are hard to spot in any single exposure.\n\nRight · A moving asteroid\nStart at the circled dot. Each of the twelve white dots marks the position of the same small asteroid in one of those exposures. Follow the row to trace its path across the sky.",
+    "C": "Left · Faint stars come into view\nTo make this print, we lined up the stars in twelve one-minute exposures of the same patch of sky and added the images together. Each star’s light adds up in the same spot, revealing faint stars you might miss in a single exposure.\n\nRight · Follow the asteroid\nStart at the circled dot and follow the row. The twelve white dots trace one small asteroid’s path against the stars, one position for each of the same twelve exposures."
+  },
+  "H3": {
+    "C": "本季剧场共接待观众780人次，比上季的600人次多了三成，平均每场却从75人次降至65人次。分厅看，两厅每场平均都多了5人次，大厅从90增至95，小厅从30增至35。为什么合起来反倒少了？大厅仍演6场，小厅从2场增至6场。场均观众较少的小厅占全部场次的比重从四分之一升至一半，拉低了全剧场的平均数。同一人每次入场都计一次，来看戏的观众人数是否增加，单凭这份记录还看不出来。",
+    "A": "社区剧场本季入场780人次，比上季的600人次多了三成。增加的180人次中，小厅就占了150人次。演出由8场增至12场，场均却由75人降至65人。分厅看，大厅场均从90人增至95人，小厅从30人增至35人。两厅各涨了5人，合起来怎么反倒少了？大厅两季都演6场，小厅从2场增至6场。场均人数较少的小厅占了本季一半的场次，上季只占四分之一。同一人看几场就算几人次，观众人数是否增加还无从判断。",
+    "B": "社区剧场上季演了8场，本季演了12场，总入场人次从600增至780，增长三成。场均观众却从75人减至65人。分厅看，两厅平均每场都多了5人，大厅从90人增至95人，小厅从30人增至35人。为什么合起来场均人数反而少了？大厅两季都演了6场，场均观众较少的小厅从2场增至6场，场次占比从四分之一升至一半，拉低了全剧场的平均数。剧场只记入场次数，同一人看几场就算几人次，无法据此判断来看戏的人是否更多。"
+  },
+  "H4": {
+    "B": "We tested whether an electronic clearance form shortened stays in a surgical recovery unit. We randomly assigned 200 adults to the electronic form or the usual paper form (100 per group). For every participant, we recorded the time from arrival until a clinician signed the form and the time from arrival until departure. Median time to clearance was 24 minutes shorter with the electronic form (72 vs 96 minutes), but median time to departure was only 2 minutes shorter (104 vs 106 minutes). The group medians alone cannot establish whether the electronic form reliably speeds discharge.",
+    "A": "To test whether an electronic clearance form sped up discharge from a surgical recovery unit, we randomly assigned 200 adults to the new form or the usual paper form (100 per group). For every participant, we measured time from arrival to a clinician’s signature and to actual departure. With the electronic form, median time to signature was 24 minutes shorter (72 vs 96 minutes), but median time to departure was only 2 minutes shorter (104 vs 106 minutes). The group medians alone leave the effect on discharge time uncertain.",
+    "C": "We tested whether an electronic clearance form shortened patients’ stays in a surgical recovery unit. We randomly assigned 200 adults to the electronic form or the usual paper form (100 per group). We recorded clearance and departure times for every participant. Clinicians signed the electronic form a median of 72 minutes after patient arrival, compared with 96 minutes for the paper form. Median time from arrival to departure was 104 and 106 minutes, respectively. Although median time to clearance was 24 minutes shorter with the electronic form, the median stay was only 2 minutes shorter."
+  },
+  "H5": {
+    "C": "隔壁排练时，录音室内可听见低音鼓声。检修时两室间的门始终关闭。在排练室固定位置用音箱循环播放同一段鼓声，音量不变。录音室同一测点初测51分贝，用胶条临时封住门底缝后降至43分贝，揭掉胶条后回升至50分贝。门底缝可能是传声通道之一。胶条已拆，未做永久处理。请下一班按原条件重复封缝、揭除和测量，核实封缝后声级能否再次下降约8分贝。",
+    "B": "隔壁排练时，录音室内可听见低音鼓声。检修时在排练室固定位置用音箱循环播放同一段鼓声，音量和录音室测点不变，两室间的门始终关闭。初测声级为51分贝，用胶条临时封住门底缝后降至43分贝，揭掉胶条后回升至50分贝。门底缝可能是传声路径之一。交班时胶条已拆，建议下一班在相同条件下按上述顺序复测，确认封缝后声级能否再次下降约8分贝。",
+    "A": "隔壁排练时，录音室内能听见低音鼓声。本班将音箱放在排练室固定位置，以相同音量循环播放同一段鼓声。两室之间的门始终关闭，录音室测点不变。初测声级为51分贝，用胶条临时封住门底缝后降至43分贝，撕掉胶条后回升至50分贝，接近初值。门底缝很可能是传声途径之一。请下一班按上述条件重复这三次测量，核实封缝后的降幅能否重现。"
+  },
+  "H6": {
+    "A": "For your entry, I’d cite 1998, the year the speaker was recorded saying “to fold the noon.” The transcript dates from 2012. This was our only transcript match, and a curator confirmed it by listening to the recording. Please describe it as our earliest confirmed example so far. Our collection spans 1970–2010, and recordings made before 1990 remain untranscribed and unchecked for this phrase. We have no information about what the speaker meant.",
+    "C": "For your entry, I’d cite the 1998 recording as our earliest confirmed example of “to fold the noon.” We found a single match in our searchable transcripts. It comes from that recording, which was transcribed in 2012. A curator verified the phrase by listening to the recording. Our collection spans 1970–2010. Recordings before 1990 remain untranscribed and unchecked, so we can’t rule out an earlier example. We have no information on what the speaker meant.",
+    "B": "For your entry, I’d cite the 1998 recording as our earliest confirmed example of “to fold the noon.” The only match in our transcript search came from that recording, transcribed in 2012. A curator verified the wording by listening to the recording. Our collection spans 1970–2010. Recordings made before 1990 remain untranscribed and unchecked, so an earlier example may still come to light. We have no information on what the speaker meant by the phrase."
+  }
+}

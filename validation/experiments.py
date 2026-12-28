@@ -28,7 +28,7 @@ def snapshot(tag):
         if old.is_file():
             data=old.read_bytes()
         elif tag=='candidate':
-            data=(ROOT/'skills'/NAME/path).read_bytes()
+            data=subprocess.check_output(['git','show',f'dee339acf4682430517bfe7b54fb67865641f215:skills/{NAME}/{path}'],cwd=ROOT)
         elif path=='README.md':
             data=f'# {tag} 实验副本\n\n只在指定试写中读取，不作正式安装。\n'.encode()
         else:

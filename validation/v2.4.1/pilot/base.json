@@ -1,0 +1,12 @@
+{
+  "P1": "达到再利用标准的批次增加45批，送检合格率下降10个百分点\n\n两年间，所有送检批次均按同一再利用标准检验。去年送检的200批中有150批合格（75%），今年送检的300批中有195批合格（65%）。",
+  "P2": "New probe exceeds the 2 s settling time limit in liquid Z\n\nThe new probe met the requirement in only two of the three liquids, settling in 1 s in X, 2 s in Y and 3 s in Z. The old probe took 4, 5 and 7 s, respectively. Each probe was tested once per liquid.",
+  "P3": "本月原纸入库量从上月的四吨增至六吨。\n\n本月访客等候时间中位数从上月的八分钟缩短至五分钟。",
+  "P4": "Workshop photographs taken before shipping show every crease found at unpacking on the same 6 of the 18 prints, ruling out the truck journey as the origin of those creases. Without observations from before mounting and wrapping, we cannot tell whether the creases formed during either step or were already present.",
+  "P5": "仅凭两份乐器清单中相同的错字，无法断定甲本抄自乙本。两本所记年月相同，均未注明日期，抄写先后无从考定，既可能是一本抄自另一本，也可能是两本都沿用了同一底稿中的错字。",
+  "P6": "Both gauges passed the bench test, yet neither gave a usable reading when the frame vibrated.",
+  "P7": "两版语言识别准确率均为85%，至少120条录音的识别结果不同\n\n在同一组1000条录音中，两版各正确识别850条。新版纠正了旧版的60条误判，由于正确识别总数相同，可推知新版也误判了旧版识别正确的60条录音。两版对这120条录音（12%）的判断一对一错。另有90条录音两版均识别错误，现有数据无法确定两版给出的错误答案是否相同。",
+  "P8": "Previous surveys recorded daily mean cabin temperatures but could not establish what temperatures respondents experienced on individual journeys. To examine how comfort varies with carriage temperature on winter evenings, we pair each commuter’s comfort rating with temperature readings logged in the same carriage during that trip.",
+  "P9": "正午时，两座钟显示的时间相同 [8]。然而到了黄昏，其中一座钟比另一座快了七分钟。我们不知道哪座钟走得更准。",
+  "P10": "A photograph dated 7 April shows the spare engine already installed, a day before the route reopened on 8 April according to the log. The same vehicle still had its old engine in a photograph taken on 2 April, placing the change between the two photographs, though no work order is available to pinpoint the date."
+}

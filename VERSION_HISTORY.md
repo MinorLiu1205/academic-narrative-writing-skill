@@ -1,6 +1,6 @@
 # 写作规则的迭代说明
 
-当前版本为 **v2.4.0**。本仓库的首次公开发布为 [v2.0.1](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/tag/v2.0.1)。早期阶段编号仅说明规则沿革。
+当前版本为 **v2.4.1**。本仓库的首次公开发布为 [v2.0.1](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/tag/v2.0.1)。早期阶段编号仅说明规则沿革。
 
 | 阶段 | 规则增量 |
 |---|---|
@@ -19,7 +19,8 @@
 | 2.3.1 · 研发版 | 单作者在资料结论与净稿可读出的判断之间找缺口。 |
 | 2.3.2 · 研发版 | 尝试由独立首读者反馈，原作者据证据修订，保留未采纳意见。 |
 | 2.4.0 · 从读者复述回查稿件 | 根据任务选择取段与独立阅读，补回关键比较。保留单人路径和原有专题。 |
+| 2.4.1 · 承接与证据综合 | 保留有用的连接，补足中间判断。带题查阅另行记录，三组展示顺序平衡。 |
 
-两个研发版以[可复现实验](validation/v2.4.0/iterations.md)归档，正式安装包为 v2.4.0。
+两个研发版以[可复现实验](validation/v2.4.0/iterations.md)归档，当前正式安装包为 v2.4.1。
 
 升级记录见[包内变更说明](skills/academic-narrative-writing/CHANGELOG.md)。历次发布各自保留，示例均为虚构。

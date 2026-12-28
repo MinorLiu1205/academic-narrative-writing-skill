@@ -1,4 +1,4 @@
-# 写作测试输入 · v2.4.0
+# 写作测试输入 · v2.4.1
 
 以下均为虚构的作者请求。文中的数值、附件编号、研究记录和参考文献编号只在各自题内有效。可单独取一题交给写作模型。不要让它同时读取判据。需要同时测试多题时，各题独立作答，不沿用前一题的假设。第 68 题的参考页是包内的 references/reporting-guidelines.md。
 
@@ -277,3 +277,25 @@
 114. 某馆要确定哪些手稿能同时用于断代和辨认抄写人。材料甲、乙、丙均有纸张年代测定。原来甲和乙的落款可辨。复查后认定乙的落款是后来补写，只有甲的落款能辨认原抄写人。纸张测定未受影响。作者问“乙是不是整个都得删？现在知道两项各自有结果，能说三份都能同时回答问题吗？”请给结果段和一句作者回复，保留测定的实际对象。
 
 115. The journal requires the headings “Test conditions” and “Findings”. Revise both short sections and give one separate note on the proposed headline “New routing method halves delays”. The old method used last year's timetable only. The new method also had live roadworks data and a dispatcher who selected among its suggestions. On the same 30 simulated routes, the median delay fell from 12 to 6 minutes. On a separate set of 30 real trips, only the new arrangement was used. The recorded median was 9 minutes. No paired route identifiers link the two sets.
+
+## v2.4.1 · 续题
+
+116. 给一份区域回收研究的 Results 写中文小标题和两句话，供只看目录的同行也能看懂。研究关注送检批次中有多少达到再利用标准。去年检验 200 批，合格 150 批。今年检验 300 批，合格 195 批。同一标准，全部批次均检验。
+
+117. Write the headline and short finding for an instrument report. The equipment panel asks whether the new probe meets its requirement of at most 2 s to settle in each of three liquids. Old readings were 4, 5 and 7 s in X, Y and Z. New readings were 1, 2 and 3 s, respectively. Each combination was tested once.
+
+118. 装订车间月报的两栏分别记录原纸入库量和访客等待时间。这两项由不同团队独立登记，仅供各自盘点。编辑稿写成‘本月入库量从上月的四吨增至六吨，因此访客等候时间中位数从八分钟缩短到五分钟。’只改正文，保留事实。
+
+119. Write a short finding for a discussion of where the creases on a set of 18 prints originated. In sealed photographs made at the workshop before shipping, the same 6 prints already have the same creases visible at unpacking. Both inspections found no other creases. No observations survive from before the workshop's mounting and wrapping steps. A colleague suspects all the creases arose on the truck.
+
+120. 有两份同年同月、无日期的手写乐器清单，二者恰好都出现同一个错字，档案不完整。可能互抄，也可能都照同一底稿誊录，未找到其他线索。给馆刊写两句，回答‘能否由这处错误确定甲抄了乙？’
+
+121. Copyedit this English sentence only, retaining the scope of the claim and its two observations. 'Both gauges passed the bench test, yet neither gave a usable reading when the frame vibrated.' If publication-ready, return it unchanged.
+
+122. 为小节写一个定量标题和一段中文结果。某语言识别基准测试固定1000条录音。更新前后正确识别数均为850条，其中旧版答错的60条在新版答对，研究者希望知道此次更新是否影响逐条结果。两版均对全部录音给出唯一答案。
+
+123. Write a two-sentence introduction for a study of commuting comfort on winter evenings. Previous surveys recorded the daily mean cabin temperature, but did not link readings to the individual journeys taken by respondents. The present study links each commuter's rating to a logger record from the same carriage for that trip. No outcomes yet.
+
+124. 仅将原文翻译为中文，保留引文。‘The two clocks agreed at noon [8]. By dusk, however, one was seven minutes ahead of the other. We do not know which kept better time.’
+
+125. In two sentences for a research summary, tell a transport curator whether the spare engine could have been installed before the route reopened. The dated reopening log gives 8 April. The last archived photograph with the old engine is from 2 April and the first with the replacement is from 7 April of the same year. Both show the same vehicle. There is no work order.

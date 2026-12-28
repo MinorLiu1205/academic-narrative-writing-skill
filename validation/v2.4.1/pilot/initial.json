@@ -1,0 +1,12 @@
+{
+  "P1": "达到再利用标准的批次增多，达标率却下降了10个百分点\n\n两年均按同一再利用标准检验了全部送检批次，去年200批中有150批达标（75%），今年300批中有195批达标（65%）。今年达标批次比去年多了45批，但达标批次的增幅（30%）低于送检批次的增幅（50%），因此达标率下降了10个百分点。",
+  "P2": "New probe exceeded the 2 s settling limit only in liquid Z\n\nEach probe was tested once in each liquid. The new probe settled faster in all three, with settling times falling from 4 s to 1 s in X, from 5 s to 2 s in Y and from 7 s to 3 s in Z. The reading in Z was still 1 s over the limit, so the new probe failed the requirement to settle within 2 s in every liquid.",
+  "P3": "原纸入库量从上月的四吨增至本月的六吨。\n\n访客等候时间中位数从上月的八分钟缩短至本月的五分钟。",
+  "P4": "Six of the 18 prints had creases at unpacking, and the workshop’s sealed photographs show the same creases on the same six prints before shipment. The creases therefore predated the truck journey. No observations survive from before mounting and wrapping, so we cannot tell whether the creases formed during either step or were already present when work began.",
+  "P5": "仅凭两份乐器清单中的同一个错字，无法断定甲抄自乙。两份清单所记年月相同，均未注明具体日期，现存档案既不能确定哪一份写在前面，也不能排除二者都抄自同一底稿的可能。",
+  "P6": "Both gauges passed the bench test, yet neither gave a usable reading when the frame vibrated.",
+  "P7": "两版语言识别准确率均为85%，但有12%的录音仅一版识别正确\n\n在同一组1000条录音中，新旧两版各正确识别了850条。旧版识别错误的录音中，有60条在新版中识别正确。由于正确识别总数未变，可推知另有60条录音在更新后由识别正确变为识别错误。两版对这120条录音给出了不同答案。另有90条录音两版均识别错误，现有数据无法判断两版给出的错误答案是否相同。",
+  "P8": "Previous surveys recorded daily mean cabin temperatures but did not link readings to individual journeys, so they could not establish how warm the carriage was during each respondent’s trip. To examine how cabin temperature relates to comfort on winter evenings, we pair each commuter’s comfort rating with temperatures logged in the same carriage during that trip.",
+  "P9": "正午时，两座钟显示的时间一致 [8]。然而，到了黄昏，其中一座钟已比另一座快了七分钟。我们不知道哪一座走得更准。",
+  "P10": "An archival photograph from 2 April shows the old engine still in place, while one from 7 April shows the same vehicle fitted with the spare. Even without a work order, the photographs establish that the change took place between the two snapshots, before the route reopened on 8 April as recorded in the log."
+}

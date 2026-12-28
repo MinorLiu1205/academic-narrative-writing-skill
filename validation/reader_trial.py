@@ -2,6 +2,7 @@
 """Build a self-contained Chinese reading trial (Python 3.9+, standard library).
 
     python3 -B validation/reader_trial.py input.json output.html
+    python3 -B validation/reader_trial.py --reference input.json reference.html
 
 Input is a nonempty array of {"id":"H1","question":"…","texts":{"X9":"…","K7":"…"}}.
 Supply anonymous codes and balanced order upstream. The first entry in each
@@ -12,6 +13,11 @@ Use a separate copy/session for each reader. No data survive a refresh.
 Export v1 uses visible milliseconds, not verified attention. Compare order records
 displayed versions, not whether someone read them. For uninterrupted first recall,
 check recall_locked and first_read_contaminated. Ratings can be left unmarked.
+
+build(rows, reference=True) shows the question and first text together until
+the answer is locked. reader-reference-v1 measures prompted understanding,
+not recall. reference_ms includes both reading and answering. Each draft's
+optional transition and inference notes are collected only after locking.
 """
 
 import argparse
@@ -123,6 +129,21 @@ def markdown(text):
     return "".join(out)
 
 
+RECALL_INTRO = """<h1>按平时的习惯阅读</h1>
+<p>每题先读一篇。点「读完了」后，原文会收起。请凭记忆回答一个问题，然后比较几份写法。</p>"""
+REFERENCE_INTRO = """<h1>带着问题读稿</h1>
+<p>每题先看一稿。写下你的理解，或选「说不清」。回答时可以随时查阅原文。</p>
+<p>锁定回答后，再比较几稿。可以并列，也可以选「都不用」。</p>"""
+RECALL_HINT = "点代号切换已展示的稿件。先前读过的内容可能让后面的稿子更容易理解。"
+REFERENCE_HINT = "点代号可切换已展示的稿件，包含第一稿。每稿下方都可单独批注。"
+
+RECALL_RESPONSE = """<section id="memory" class="sheet" hidden>
+<h1 id="question"></h1>
+<label>凭记忆写下你的判断<textarea rows="6" id="answer" autocomplete="off" spellcheck="false"></textarea></label>"""
+REFERENCE_RESPONSE = """<div id="annotation" hidden></div>
+<section id="response" class="sheet" hidden>
+<label>写下你的理解<textarea rows="4" id="answer" aria-describedby="question" autocomplete="off" spellcheck="false"></textarea></label>"""
+
 PAGE = """<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -170,6 +191,7 @@ label{display:block;margin:.6em 0}
 textarea{display:block;resize:vertical;width:100%;background:white;border:1px solid #9bb6ab;border-radius:.55rem;padding:.7rem;margin-top:.3rem}
 input[type=checkbox]{width:1.2rem;height:1.2rem;vertical-align:middle;margin-right:.45rem}
 legend{font-weight:bold;color:var(--green)}
+summary{cursor:pointer;color:var(--green)}
 #list button{display:block;width:100%;text-align:left;margin:.5rem 0}
 @media(max-width:480px){button{padding:.45rem .7rem}header,footer{gap:.45rem}#bar{width:100%}main{padding-top:.4rem}}
 </style>
@@ -180,8 +202,7 @@ legend{font-weight:bold;color:var(--green)}
 <main tabindex="-1" id="main">
 <noscript>需要启用 JavaScript 才能进行本地阅读。</noscript>
 <section id="intro" class="sheet">
-<h1>按平时的习惯阅读</h1>
-<p>每题先读一篇。点「读完了」后，原文会收起。请凭记忆回答一个问题，然后比较几份写法。</p>
+@INTRO@
 <p>可以跳过，稍后从题目列表返回。没有时间限制。</p>
 <p class="hint">记录只留在本页，包含回答、操作顺序和页面可见时长。请勿填写身份信息。刷新或关闭前，请导出记录。</p>
 <button id="start" class="primary">开始阅读</button>
@@ -190,14 +211,12 @@ legend{font-weight:bold;color:var(--green)}
 <p class="hint">导出文件包含所有题目的当前进度。下载后请按约定交还文件。</p>
 <button class="primary" id="save">导出 JSON 记录</button></section>
 <section id="task" hidden>
-<div id="compare" hidden>
-<p class="hint">点代号切换已展示的稿件。先前读过的内容可能让后面的稿子更容易理解。</p>
+@QUESTION@<div id="compare" hidden>
+<p class="hint">@HINT@</p>
 </div>
 <nav id="tabs" aria-label="切换稿件" hidden></nav>
 <article id="paper" tabindex="-1" hidden></article>
-<section id="memory" class="sheet" hidden>
-<h1 id="question"></h1>
-<label>凭记忆写下你的判断<textarea rows="6" id="answer" autocomplete="off" spellcheck="false"></textarea></label>
+@RESPONSE@
 <label><input type="checkbox" id="unclear" autocomplete="off">说不清</label>
 <p class="hint" id="notice"></p>
 </section>
@@ -211,15 +230,26 @@ legend{font-weight:bold;color:var(--green)}
 </main>
 <footer id="actions" hidden>
 <button id="skip">跳过</button><button id="back" hidden>回看原文</button>
-<button id="next" class="primary">读完了</button></footer>
+<button id="next" class="primary">@NEXT@</button></footer>
 @DATA@
 <script>@SCRIPT@</script>
 </body></html>
 """
 
 
+COMPARISON = """  } else if (r.phase==='compare') {
+    r.phase='rating';
+  } else {
+    if (!r.preference) return '请选择稿件，或选择「都不用」。';
+    r.status='completed';
+  }
+}
+"""
+
 MODEL = """
 'use strict';
+const schema='reader-trial-v1', filename='reader-trial.json';
+const progress={read:'阅读',recall:'回忆',compare:'比较',rating:'评价'};
 function newRecord(item) {
   return {
     id:item.id, order:item.codes, first_code:item.codes[0], phase:'read',
@@ -252,17 +282,114 @@ function advance(r) {
     if (!r.recall.trim() && !r.unclear) return '请写下判断，或选择「说不清」。';
     r.recall_locked=true;
     r.phase='compare';
-  } else if (r.phase==='compare') {
-    r.phase='rating';
-  } else {
-    if (!r.preference) return '请选择稿件，或选择「都不用」。';
-    r.status='completed';
+""" + COMPARISON
+
+REFERENCE_MODEL = """
+'use strict';
+const schema='reader-reference-v1', filename='reader-reference.json';
+const progress={reference:'带题查阅',compare:'比较',rating:'评价'};
+function newRecord(item) {
+  return {
+    id:item.id, order:item.codes, first_code:item.codes[0], phase:'reference',
+    status:'unstarted', ever_skipped:false, answer:'', unclear:false, answer_locked:false,
+    comparison_order:[], preference:null, ratings:item.codes.map(code=>({
+      code, burden:null, reread:'', rewrite:'', transition:'', inference:'', comparison_ms:0
+    })),
+    reference_ms:0, rating_ms:0
+  };
+}
+function measure(r,idx,ms) {
+  if (r.phase==='compare') r.ratings[idx].comparison_ms+=ms;
+  else r[r.phase+'_ms']+=ms;
+}
+function advance(r) {
+  if (r.phase==='reference') {
+    if (!r.answer.trim() && !r.unclear) return '请写下你的理解，或选择「说不清」。';
+    if (r.unclear) r.answer='';
+    r.answer_locked=true;
+    r.phase='compare';
+""" + COMPARISON
+
+
+RECALL_UI = """
+function present(r) {
+  $('memory').hidden=r.phase!=='recall';
+  if (r.phase==='read') {
+    $('paper').hidden=false;
+    $('paper').append($('t'+pos+'-0').content.cloneNode(true));
+    $('next').textContent='读完了';
+  } else if (r.phase==='recall') {
+    $('question').textContent=items[pos].question;
+    $('answer').value=r.recall;
+    $('unclear').checked=r.unclear;
+    $('notice').textContent=(r.reread_after_question?'已记录回看。':'回看原文会留下标记。')+'进入比较后，回答将锁定。';
+    $('back').hidden=false;
+    $('back').textContent='回看原文';
+    $('next').textContent='保存并比较';
   }
+}
+function tabName(code,i) { return code+(i===0?' · 首读':''); }
+function annotate(group,note) {
+  commentFields(group,note,[['reread','需要回读的位置'],['rewrite','必须重写的位置']]);
+}
+$('answer').oninput=()=>current.recall=$('answer').value;
+$('unclear').onchange=()=>current.unclear=$('unclear').checked;
+function back(r) {
+  if (r.phase==='recall') reread(r);
+  else r.phase='compare';
 }
 """
 
+REFERENCE_UI = """
+// Keep a draft while the reader tries "unclear". Only the selected response is exported.
+const drafts=items.map(()=>'');
+function showResponse(r) {
+  $('answer').value=drafts[pos];
+  $('answer').disabled=$('unclear').checked=r.unclear;
+  $('notice').textContent=r.unclear?'将只记录「说不清」。取消勾选可继续作答。':'可对照上文作答。进入比较后，回答将锁定。';
+}
+function present(r) {
+  $('question').textContent=items[pos].question;
+  $('annotation').replaceChildren();
+  $('annotation').hidden=r.phase!=='compare';
+  $('response').hidden=r.phase!=='reference';
+  if (r.phase==='reference') {
+    $('paper').hidden=false;
+    $('paper').append($('t'+pos+'-0').content.cloneNode(true));
+    showResponse(r);
+    $('next').textContent='锁定并比较';
+  } else {
+    drafts[pos]=$('answer').value='';
+    if (r.phase==='compare') annotate($('annotation'),r.ratings[version]);
+  }
+}
+function tabName(code) { return code; }
+function annotate(parent,note) {
+  const details=document.createElement('details'), summary=document.createElement('summary');
+  summary.textContent='批注稿 '+note.code+'（可选）';
+  details.className='sheet';
+  details.append(summary);
+  commentFields(details,note,[['transition','转折处（可摘录原句或标明位置）'],
+    ['inference','自己补出的推理（如有）'],['reread','回读的位置'],['rewrite','想改写的地方']]);
+  parent.append(details);
+}
+$('answer').oninput=()=>{
+  if (current && !current.answer_locked && !current.unclear) {
+    drafts[pos]=current.answer=$('answer').value;
+  }
+};
+$('unclear').onchange=()=>{
+  if (!current || current.answer_locked) return;
+  current.unclear=$('unclear').checked;
+  current.answer=current.unclear?'':drafts[pos];
+  showResponse(current);
+};
+function back(r) { if (r.phase==='rating') r.phase='compare'; }
+function interrupt() {} // Returning to the question is part of this task.
+"""
 
-SCRIPT = MODEL + """
+
+SHARED_UI = """
 const $ = id=>document.getElementById(id);
 const items=JSON.parse($('data').textContent);
 const records=items.map(newRecord);
@@ -288,6 +415,17 @@ function label(parent, text, control) {
   const l=document.createElement('label');
   l.append(text,control);
   parent.append(l);
+}
+function commentFields(parent,note,fields) {
+  for (const [key,name] of fields) {
+    const t=document.createElement('textarea');
+    t.rows=2;
+    t.autocomplete='off';
+    t.spellcheck=false;
+    t.value=note[key];
+    t.oninput=()=>note[key]=t.value;
+    label(parent,name,t);
+  }
 }
 function rating(r) {
   const choices=$('choices'), notes=$('notes');
@@ -326,15 +464,7 @@ function rating(r) {
     select.value=note.burden||'';
     select.onchange=()=>note.burden=select.value||null;
     label(group,'阅读负担　',select);
-    for (const [key,name] of [['reread','需要回读的位置'],['rewrite','必须重写的位置']]) {
-      const t=document.createElement('textarea');
-      t.rows=2;
-      t.autocomplete='off';
-      t.spellcheck=false;
-      t.value=note[key];
-      t.oninput=()=>note[key]=t.value;
-      label(group,name,t);
-    }
+    annotate(group,note);
     notes.append(group);
   }
 }
@@ -347,43 +477,33 @@ function showVersion(i) {
   display();
 }
 function display() {
-  const r=current, phase=r.phase, compare=phase==='compare', read=phase==='read';
+  const r=current, phase=r.phase, compare=phase==='compare';
   if (compare) {
     version=lastVersion[pos];
     r.comparison_order.push(r.order[version]);
   }
-  const progress={read:'阅读',recall:'回忆',compare:'比较',rating:'评价'};
   $('bar').textContent='第 '+(pos+1)+' / '+items.length+' 题 · '+progress[phase];
   $('index').hidden=$('intro').hidden=true;
   $('overview').hidden=$('download').hidden=$('task').hidden=$('actions').hidden=false;
-  $('memory').hidden=phase!=='recall';
   $('rating').hidden=phase!=='rating';
-  $('compare').hidden=$('tabs').hidden=!compare;
-  $('paper').hidden=!read && !compare;
-  $('back').hidden=read || compare;
-  $('back').textContent=phase==='recall'?'回看原文':'返回比较';
+  $('compare').hidden=$('tabs').hidden=$('paper').hidden=!compare;
+  $('back').hidden=phase!=='rating';
+  $('back').textContent='返回比较';
   $('skip').hidden=r.status==='completed';
   $('tabs').replaceChildren();
   $('paper').replaceChildren();
-  if (read || compare) {
-    $('paper').append($('t'+pos+'-'+(read?0:version)).content.cloneNode(true));
-    if (compare) {
-      r.order.forEach((code,i)=>{
-        const tab=button(code+(i===0?' · 首读':''),()=>showVersion(i));
-        tab.setAttribute('aria-pressed',String(i===version));
-        tab.disabled=i>0 && !r.comparison_order.includes(code);
-        $('tabs').append(tab);
-        if (i===version) tab.scrollIntoView({block:'nearest',inline:'nearest'});
-      });
-    }
-    $('next').textContent=read?'读完了':nextUnseen(r)<0?'填写评价':'看下一稿';
-  } else if (phase==='recall') {
-    $('question').textContent=items[pos].question;
-    $('answer').value=r.recall;
-    $('unclear').checked=r.unclear;
-    $('notice').textContent=(r.reread_after_question?'已记录回看。':'回看原文会留下标记。')+'进入比较后，回答将锁定。';
-    $('next').textContent='保存并比较';
-  } else {
+  present(r);
+  if (compare) {
+    $('paper').append($('t'+pos+'-'+version).content.cloneNode(true));
+    r.order.forEach((code,i)=>{
+      const tab=button(tabName(code,i),()=>showVersion(i));
+      tab.setAttribute('aria-pressed',String(i===version));
+      tab.disabled=i>0 && !r.comparison_order.includes(code);
+      $('tabs').append(tab);
+      if (i===version) tab.scrollIntoView({block:'nearest',inline:'nearest'});
+    });
+    $('next').textContent=nextUnseen(r)<0?'填写评价':'看下一稿';
+  } else if (phase==='rating') {
     rating(r);
     $('next').textContent=r.status==='completed'?'返回列表':pos+1===items.length?'完成并查看进度':'完成并继续';
   }
@@ -414,14 +534,11 @@ function onward() {
   if (pos+1===items.length || records[pos+1].status==='completed') overview();
   else openItem(pos+1);
 }
-$('answer').oninput=()=>current.recall=$('answer').value;
-$('unclear').onchange=()=>current.unclear=$('unclear').checked;
 $('overview').onclick=overview;
 $('start').onclick=()=>openItem(0);
 $('back').onclick=()=>{
   clock();
-  if (current.phase==='recall') reread(current);
-  else current.phase='compare';
+  back(current);
   display();
 };
 $('skip').onclick=()=>{
@@ -442,11 +559,11 @@ $('next').onclick=()=>{
 };
 $('download').onclick=$('save').onclick=()=>{
   clock();
-  const data=JSON.stringify({schema:'reader-trial-v1',records},null,2);
+  const data=JSON.stringify({schema,records},null,2);
   const url=URL.createObjectURL(new Blob([data],{type:'application/json;charset=utf-8'}));
   const a=document.createElement('a');
   a.href=url;
-  a.download='reader-trial.json';
+  a.download=filename;
   document.body.append(a);
   a.click();
   a.remove();
@@ -455,8 +572,11 @@ $('download').onclick=$('save').onclick=()=>{
 $('start').textContent='开始阅读 · 共 '+items.length+' 题';
 """
 
+SCRIPT = MODEL + SHARED_UI + RECALL_UI
+REFERENCE_SCRIPT = REFERENCE_MODEL + SHARED_UI + REFERENCE_UI
 
-def build(rows):
+
+def build(rows, *, reference=False):
     validate(rows)
     payload, templates = [], []
     for i, row in enumerate(rows):
@@ -465,18 +585,25 @@ def build(rows):
             templates.append(f'<template id="t{i}-{j}">{markdown(text)}</template>')
     data = json.dumps(payload, ensure_ascii=True).replace("<", r"\u003c").replace(">", r"\u003e").replace("&", r"\u0026")
     content = f'<script type="application/json" id="data">{data}</script>\n' + "\n".join(templates)
-    digest = base64.b64encode(hashlib.sha256(SCRIPT.encode()).digest()).decode()
-    return PAGE.replace("@HASH@", digest).replace("@SCRIPT@", SCRIPT).replace("@DATA@", content)
+    script = REFERENCE_SCRIPT if reference else SCRIPT
+    digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
+    return (PAGE.replace("@INTRO@", REFERENCE_INTRO if reference else RECALL_INTRO)
+            .replace("@HINT@", REFERENCE_HINT if reference else RECALL_HINT)
+            .replace("@QUESTION@", '<h1 id="question"></h1>\n' if reference else '')
+            .replace("@RESPONSE@", REFERENCE_RESPONSE if reference else RECALL_RESPONSE)
+            .replace("@NEXT@", "锁定并比较" if reference else "读完了")
+            .replace("@HASH@", digest).replace("@SCRIPT@", script).replace("@DATA@", content))
 
 
 def main():
     parser = argparse.ArgumentParser(description="将已匿名、已排好顺序的 JSON 题目制成离线阅读页。")
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--reference", action="store_true", help="带题查阅原文，先锁定回答再比较。")
     args = parser.parse_args()
     try:
         rows = json.loads(args.input.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_pairs)
-        page = build(rows)
+        page = build(rows, reference=args.reference)
         with args.output.open("x", encoding="utf-8", newline="\n") as output:
             output.write(page)
     except FileExistsError:

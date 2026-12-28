@@ -41,6 +41,16 @@ class Routes(unittest.TestCase):
             self.assertNotIn('判据中的示例',r.stdout.decode())
         self.assertIn('接续已有文字',pages[0].body.decode())
 
+    def test_implicit_links_keep_the_entire_section_once(self):
+        for task,topic in [('comparison','逐句判断关系'),('headings','逐句判断关系'),
+                           ('sources','多项证据能把问题回答到哪一步'),('discussion','多项证据能把问题回答到哪一步')]:
+            section = route.section('narrative-logic',topic).strip().encode()
+            only = b''.join(p.body for p in route.plan([task]))
+            mixed = b''.join(p.body for p in route.plan([task,'flow','synthesis']))
+            self.assertIn(section, only)
+            self.assertEqual(mixed.count(section),1)
+            self.assertNotIn(section,b''.join(p.body for p in route.plan(['methods','translate'])))
+
     def test_no_untrusted_inputs(self):
         for args in [(), ('../SKILL.md',),('audit','../tests'),('intro','--page','0'),('intro','--page','99')]:
             r=cli(*args)

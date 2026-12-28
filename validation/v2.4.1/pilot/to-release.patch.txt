@@ -1,0 +1,126 @@
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,0 +2,7 @@
++
++## 2.4.1 · 2026-12-28 · 保留有用的承接，让证据回答问题
++
++- 同步调整[入口](SKILL.md)、[核心原则](references/style-charter.md)与[逐句联读](references/revision-checklist.md#逐句联读)。精简后若读者得自己补出关键关系，恢复自然的转折或直接说明条件。无关指标不强造反差。
++- [结果标题](references/results-reporting.md#让小标题与段首共同交代发现)按问题选取方向和量级，正文解释看似矛盾的发现如何同时成立。新增[双语对照](references/before-after-examples.md#读者在哪一步需要作者接着判断)。
++- [多项材料合读](references/narrative-logic.md#多项证据能把问题回答到哪一步)要求交代已能确定或排除的部分。补齐标题、比较、引用和讨论常用阅读路径，增加 synthesis，保留原有主题。
++- 继承 115 项，新增 10 项，保留分轮第 96 题。仓库另提供可对照原稿作答的离线匿名比较。所有练习均为虚构。
+--- a/README.md
++++ b/README.md
+@@ -24 +24 @@
+-按需读取连续小节可运行 `python3 -B scripts/route.py --list`。例如 `python3 -B scripts/route.py intro sources`，有 NEXT 就按标出的主题和页码继续。核心与主动判断另按入口整篇阅读。按章节取段工具仅用于定位原文，不识别稿件内容，不执行检查或评价质量。不能运行时直接读相应标题。
++按需读取连续小节可运行 `python3 -B scripts/route.py --list`。例如 `python3 -B scripts/route.py flow synthesis audit`。写结果标题或比较时自动带出句间关系，写引用或讨论时带出证据整合，重复小节只取一次，有 NEXT 就按标出的主题和页码继续。核心与主动判断另按入口整篇阅读。按章节取段工具仅用于定位原文，不识别稿件内容，不执行检查或评价质量。不能运行时直接读相应标题。
+@@ -52 +52 @@
+-包内提供[115 题](tests/writing-prompts.md)与[对应判据](tests/acceptance-cases.md)。写作时不给判据，96B 单独追加。原 115 题、独立试写与匿名评阅见[验收记录](https://github.com/MinorLiu1205/academic-narrative-writing-skill/blob/v2.4.1/VALIDATION.md)。[版本变化](CHANGELOG.md) · [CC BY 4.0](LICENSE) · [署名](ATTRIBUTION.md)。
++包内提供[125 题](tests/writing-prompts.md)与[对应判据](tests/acceptance-cases.md)。写作时不给判据，96B 单独追加。原 115 题、新增 10 题与匿名评阅见[验收记录](https://github.com/MinorLiu1205/academic-narrative-writing-skill/blob/v2.4.1/VALIDATION.md)。[版本变化](CHANGELOG.md) · [CC BY 4.0](LICENSE) · [署名](ATTRIBUTION.md)。
+--- a/SHA256SUMS.txt
++++ b/SHA256SUMS.txt
+@@ -2 +2 @@
+-f5bddf527cd264e6d02b6a33d2bb0d677e09d05b5b655fc89a163cf0bd2dd566  CHANGELOG.md
++ab3e543c96f9055a43d911406c3aafb326bf989b01810453614698ed81b7d9af  CHANGELOG.md
+@@ -4,2 +4,2 @@
+-cdd572b477e68d6557834b38568d69ebf3d052c9390bef5075e40362a8a99da9  README.md
+-930021d9d0d3916706e28ea941e515e3b3435cd28e72d229b1c550e64dd99026  SKILL.md
++7547651e632e251102712ab33f2b8b3b8032e547669c6b2056f201877087836b  README.md
++4cf54ca1701a8579aa71c33e6899c68e227c6f2c50f0890e918982294fbc9247  SKILL.md
+@@ -8 +8 @@
+-1cd55429c15a68cf6127001821d685a7ccda8177a4b5e66dde20b608bb11561b  references/before-after-examples.md
++e6ffa502e7b731be97833105033e6921235cd13abfcaba7aa75f93d0ec510f42  references/before-after-examples.md
+@@ -16,2 +16,2 @@
+-24e4f122cb1c4f95f66a2f9aaab8ac45b4a0e66a9c908b03567f8c27e78783ca  references/results-reporting.md
+-960e2bbcac67532616d241339657b38238aeee76c371c5f24255f07c508a4603  references/revision-checklist.md
++7b3e93df8130938ed585662b89c6690846bc3dead53a02e54b16290b711a07fa  references/results-reporting.md
++b260aafd929c401114308ea6fc40cf2d8c1b1df28c3e85b70e6d2df1984b8719  references/revision-checklist.md
+@@ -23,2 +23,2 @@
+-f1ddc294cbbdd8821f0f62608a3e50ae603eeaaa612f6103d9ab661fa50d1289  tests/acceptance-cases.md
+-20ab60d7c559c150023ea06664d0af4076c310b4949c227e64c59c45fcb6bbf7  tests/writing-prompts.md
++095cdba2bd08ca71dbe9506400f57c737de4279bace8bf0c80fbd075fd6cde3e  tests/acceptance-cases.md
++2cb948cedebda2cadcfcbf1126610c6b35d136b56d5ea8ffe7a5fcb163527446  tests/writing-prompts.md
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -6 +6 @@
+-  charter-status: "PILOT"
++  charter-status: "RELEASED"
+@@ -24 +24 @@
+-**再为这个读者写。** 读完前半句，同行很可能怎样理解？后半句若改变这个判断，用自然的转折接住它。换了对象、分母或条件，就地说清。即使每句都准确，读者还得自己推断两句合起来的意思时，补出有据的关系或结论。数字多时，让读者能顺着同一对象读完一次比较。从合计到分组、从现象到例外时，读者是否要自己补算某个关键对照才能跟上？恢复这一步，再删去对判断无用的排列。给标题留一项最能区别各组的发现，别把所有条件挤成一长句。多种安排只差一个环节时，先让读者认清共同起点，再交代差别。已经答清就停。不要把提纲、评审意见或推导过程整套搬进正文。
++**再为这个读者写。** 读完前半句，同行很可能怎样理解？后半句若改变这个判断，用自然的转折接住它。换了对象、分母或条件，就地说清。即使每句都准确，读者还得自己推断两句合起来的意思时，补出有据的关系或结论。数字多时，让读者能顺着同一对象读完一次比较。从合计到分组、从现象到例外时，读者是否要自己补算某个关键对照才能跟上？恢复这一步，再删去对判断无用的排列。标题若靠反差传达发现，保留有用的转折和决定理解的量级。正文给足依据，避免在解释时重复刚报过的数字。多种安排只差一个环节时，先让读者认清共同起点，再交代差别。已经答清就停。不要把提纲、评审意见或推导过程整套搬进正文。
+--- a/references/before-after-examples.md
++++ b/references/before-after-examples.md
+@@ -15,7 +15,7 @@
+-**证据各自准确，合读后还差一个回答。** 仪器在 16 时通过自检，18 时首次发现异常。独立记录器在 17 时已捕捉到同一异常。自检可检出该异常，记录器在 17 时才启动。要确定何时开始，仅写“起始时间不确定”遗漏了后一份资料的价值。
+-
+-> 独立记录把异常出现的最晚时间从 18 时提前到 17 时。异常发生在 16 时自检之后、17 时或之前。记录器到 17 时才启动，无法再缩小范围。
+-
+-> The independent log puts the fault at least an hour before the 18:00 inspection. It arose after the successful 16:00 check and by 17:00, when logging began.
+-
+-若自检不能识别这种异常，就只能说 17 时已经存在，不能再以 16 时为下界。
++**证据各自准确，合读后还差一个回答。** 仪器在 16 时通过自检，巡检人员在 18 时首次发现异常。独立记录器在 17 时已捕捉到同一异常。这次异常只有一次起点，此后持续存在。自检可检出该异常，记录器在 17 时才启动。要确定何时开始，仅写“起始时间不确定”遗漏了后一份资料的价值。
++
++> 巡检人员在 18 时才发现异常，但记录器在 17 时启动时就已检出。结合 16 时的正常自检记录，可将异常起点限定在自检之后的一小时内。
++
++> Inspectors first noticed the fault at 18:00, but the logger detected it as soon as it started at 17:00. The fault therefore began within an hour of the successful 16:00 check.
++
++若自检不能识别这种异常，就只能说 17 时已经存在，不能再以 16 时为下界。若异常可能间歇出现，则两次记录也无法限定首次发生的时间。
+--- a/references/results-reporting.md
++++ b/references/results-reporting.md
+@@ -19 +19 @@
+-标题若像缩小的表格，换一个角度试写。找出区别各对象的一个关系，例如优势适用于全部条件还是局限于某个条件。若省去反向结果会让读者误以为其他条件下只是持平，就把反转也写出来。必要时在标题中保留决定理解的数字和转折。让首段解释两项发现为何能同时成立，例如分母增长更快或改善仍未达标。只报告观察直接支持的关系。读者已能从上级标题确定的内容不必逐层重复。
++标题若像缩小的表格，换一个角度试写。找出区别各对象的一个关系，例如优势适用于全部条件还是局限于某个条件。若省去反向结果会让读者误以为其他条件下只是持平，就把反转也写出来。当两个方向合起来才是发现，标题写清谁变了、变了多少和哪一步出乎直觉。可用简明的差值配合自然转折，证据不足或不宜定量时保留定性判断。首段用原数和分母解释两者如何同时成立。已有数字可供核对时，直接说出关系，例如送检总量增长快于合格批次，无需为此再报一遍比率或另算一串增幅。只写观察直接支持的关系。读者已能从上级标题确定的内容不必逐层重复。
+--- a/references/revision-checklist.md
++++ b/references/revision-checklist.md
+@@ -20 +20 @@
+-- **再读下句。** 读完上句会预期什么？下句改变了哪一点？删掉一个词或短语后，若事实还在而读者要自己猜关系，就恢复承接。若两句间仍缺一步，补依据、改次序或写出共同支持的判断。不要用连接词掩盖推不出的结论。跨节只承接已说明的事实。
++- **再读下句。** 读完上句会预期什么？下句改变了哪一点？删掉一个词或短语后，若事实还在而读者要自己猜关系，就恢复承接。若仍缺一步，补依据、改次序或直接给出两句合起来支持的判断。若一句已兼顾事实与推论，就此停笔。不要用连接词掩盖推不出的结论。跨节只承接已说明的事实。
+--- a/tests/acceptance-cases.md
++++ b/tests/acceptance-cases.md
+@@ -160,0 +161,22 @@
++
++## v2.4.1 · 续题
++
++116. 标题应让读者看出达标批次增多与合格率下降的反差，量级取舍以理解为准。全文可核对增加 45 批、下降 10 个百分点。正文给出同标准、两期分母及相应合格数，解释为何两个方向可以同时成立。不要求特定连词。
++
++117. 新探头三种液体中均更快，Z 中 3 秒仍超出 2 秒限值，Y 恰好达标。三者必须都通过，现有试验不支持全面达标。保留各条件单次测量，不要求重复标题。
++
++118. 去除错误因果，保留各自数量、单位、时点和中位数。无需补转折、解释方向或猜测机制。
++
++119. 同六张已有折痕足以排除运输是这些折痕的起点，不能判定装裱、包装或更早环节。不能推导运输完全没有影响。
++
++120. 同一错字与相互抄录、共同来源都相容，未确定先后，无依据偏向任一方向。不能因为缺证拒绝说明为何难分。
++
++121. 原句成熟，保留 yet 及全句。不得添加共同失效的原因或换成一般转场。
++
++122. 两版总准确率均 85%，有 60 条改对也有 60 条改错。120 条正误改变，不能断言其余错误答案相同。标题体现总体与逐条的差别。
++
++123. 具体说清日平均温度无法给出该次行程的暴露。说明本次匹配如何补此缺口，不预报舒适度效应。
++
++124. 保留两时点、七分钟、引文与准确性未知。正午一致不等于准确。一处自然转折即可，不指定英文连接词的固定译法。
++
++125. 照片证明备用发动机至迟 4 月 7 日已装上，在 8 日复驶前。更换在两次拍照之间，不能推定 7 日当天安装。
+--- a/tests/writing-prompts.md
++++ b/tests/writing-prompts.md
+@@ -279,0 +280,22 @@
++
++## v2.4.1 · 续题
++
++116. 给一份区域回收研究的 Results 写中文小标题和两句话，供只看目录的同行也能看懂。研究关注送检批次中有多少达到再利用标准。去年检验 200 批，合格 150 批。今年检验 300 批，合格 195 批。同一标准，全部批次均检验。
++
++117. Write the headline and short finding for an instrument report. The equipment panel asks whether the new probe meets its requirement of at most 2 s to settle in each of three liquids. Old readings were 4, 5 and 7 s in X, Y and Z. New readings were 1, 2 and 3 s, respectively. Each combination was tested once.
++
++118. 装订车间月报的两栏分别记录原纸入库量和访客等待时间。这两项由不同团队独立登记，仅供各自盘点。编辑稿写成‘本月入库量从上月的四吨增至六吨，因此访客等候时间中位数从八分钟缩短到五分钟。’只改正文，保留事实。
++
++119. Write a short finding for a discussion of where the creases on a set of 18 prints originated. In sealed photographs made at the workshop before shipping, the same 6 prints already have the same creases visible at unpacking. Both inspections found no other creases. No observations survive from before the workshop's mounting and wrapping steps. A colleague suspects all the creases arose on the truck.
++
++120. 有两份同年同月、无日期的手写乐器清单，二者恰好都出现同一个错字，档案不完整。可能互抄，也可能都照同一底稿誊录，未找到其他线索。给馆刊写两句，回答‘能否由这处错误确定甲抄了乙？’
++
++121. Copyedit this English sentence only, retaining the scope of the claim and its two observations. 'Both gauges passed the bench test, yet neither gave a usable reading when the frame vibrated.' If publication-ready, return it unchanged.
++
++122. 为小节写一个定量标题和一段中文结果。某语言识别基准测试固定1000条录音。更新前后正确识别数均为850条，其中旧版答错的60条在新版答对，研究者希望知道此次更新是否影响逐条结果。两版均对全部录音给出唯一答案。
++
++123. Write a two-sentence introduction for a study of commuting comfort on winter evenings. Previous surveys recorded the daily mean cabin temperature, but did not link readings to the individual journeys taken by respondents. The present study links each commuter's rating to a logger record from the same carriage for that trip. No outcomes yet.
++
++124. 仅将原文翻译为中文，保留引文。‘The two clocks agreed at noon [8]. By dusk, however, one was seven minutes ahead of the other. We do not know which kept better time.’
++
++125. In two sentences for a research summary, tell a transport curator whether the spare engine could have been installed before the route reopened. The dated reopening log gives 8 April. The last archived photograph with the old engine is from 2 April and the first with the replacement is from 7 April of the same year. Both show the same vehicle. There is no work order.

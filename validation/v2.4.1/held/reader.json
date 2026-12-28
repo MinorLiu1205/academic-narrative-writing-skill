@@ -1,0 +1,26 @@
+{
+  "H1": {
+    "question": "从独立判读改为查看提示后，医师判错的片子在数量和构成上有什么变化？",
+    "key": "两次各错24张，正确率均为216/240，即90%。漏判骨折由12张减至6张，误报骨折由12张增至18张。只给出两次的分类总数，不能断言具体哪几张被纠正，也不能据此推及所有医师。"
+  },
+  "H2": {
+    "question": "How did the team use the twelve exposures to make each panel, and what should visitors look for in each?",
+    "key": "The aligned and summed exposures bring out faint stars on the left. On the right the twelve marked positions trace one asteroid’s path, with its first position circled. The dots are annotations from the same frames, not twelve objects or a second observing session. No causal or competitive relationship between the panels is established."
+  },
+  "H3": {
+    "question": "两季总入场人次、全剧场场均人次和两个厅各自的场均人次分别怎样变化，为什么会出现这样的组合？",
+    "key": "总人次由600增至780，场次由8增至12，全剧场场均由75降至65。大厅场均由90增至95，小厅由30增至35。场均较低的小厅场次占比从四分之一升至一半，拉低了总体均值。人次不能换算成不同观众的人数，也无法得出上座率。"
+  },
+  "H4": {
+    "question": "How much earlier did patients reach each reported milestone with the electronic form, and what can we tell about their typical wait between milestones?",
+    "key": "Comparing group medians from arrival, signing was 24 minutes earlier (72 versus 96) and departure only 2 minutes earlier (104 versus 106). The median individual wait after clearance is unknown. Subtracting separate medians does not establish waits of 32 and 10 minutes. The results do not establish equivalence or statistical significance."
+  },
+  "H5": {
+    "question": "交班后，哪处值得先复查，三次读数能把漏声原因确定到什么程度？",
+    "key": "优先复查门底缝。相同播放和测量条件下，临时封缝时读数由51降至43分贝，撤掉胶条后回升到50分贝，支持门底缝可能是传声通道之一。没有依据排除其他路径、保证永久修复效果或声称问题已解决。"
+  },
+  "H6": {
+    "question": "Which date can the editor cite for the spoken example, and how far back does the archive’s evidence take us?",
+    "key": "The verified utterance was recorded in 1998. The 2012 date is for transcription. This is the only match found in searchable transcripts, and recordings from 1970 through 1989 remain unchecked. The earliest use in the collection or more broadly is unsettled. No meaning or origin can be supplied from these records."
+  }
+}
