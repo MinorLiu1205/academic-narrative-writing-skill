@@ -8,6 +8,7 @@ import random
 from reader_trial import build, unique_pairs
 
 DATA = Path(__file__).resolve().parent / 'v2.4.1/held'
+SEED = 241028
 ARMS = ('base', 'free', 'final')
 IDS = tuple(f'H{i}' for i in range(1, 7))
 
@@ -16,9 +17,9 @@ def load(path):
     return json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=unique_pairs)
 
 
-def assign():
+def assign(seed=SEED):
     # Each arm occurs twice in each position, and twice under each visible letter.
-    rng = random.Random(241028)
+    rng = random.Random(seed)
     visible = list(permutations('ABC'))
     rng.shuffle(visible)
     options = list(permutations(ARMS))
@@ -30,10 +31,10 @@ def assign():
     raise ValueError('order assignment')
 
 
-def rows(rotation=0, reverse=False):
-    key = assign()
-    questions = load(DATA / 'reader.json')
-    texts = {a:load(DATA / (a+'.json')) for a in ARMS}
+def rows(rotation=0, reverse=False, *, data=DATA, seed=SEED):
+    key = assign(seed)
+    questions = load(data / 'reader.json')
+    texts = {a:load(data / (a+'.json')) for a in ARMS}
     if any(set(d) != set(IDS) for d in [questions, *texts.values()]):
         raise ValueError('unexpected task set')
     result = []
@@ -51,14 +52,14 @@ def anonymous(reverse=False):
     return {r['id']:r['texts'] for r in rows(reverse=reverse)}
 
 
-def unpack(export):
-    if export.get('schema') != 'reader-reference-v1':
-        raise ValueError('expected v2.4.1 open-text trial')
+def unpack(export, *, schema='reader-reference-v1', version='v2.4.1', data=DATA, seed=SEED):
+    if export.get('schema') != schema:
+        raise ValueError(f'expected {version} open-text trial')
     records = export['records']
-    key = assign()
+    key = assign(seed)
     if [r['id'] for r in records] != list(IDS):
         raise ValueError('unexpected records')
-    options = [[list(r['texts']) for r in rows(i)] for i in range(3)]
+    options = [[list(r['texts']) for r in rows(i, data=data, seed=seed)] for i in range(3)]
     if [r['order'] for r in records] not in options:
         raise ValueError('unrecognized order')
     out = []

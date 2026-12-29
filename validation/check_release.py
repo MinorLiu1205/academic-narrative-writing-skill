@@ -9,7 +9,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "academic-narrative-writing"
 SKILL = ROOT / "skills" / NAME
-VERSION = "2.4.1"
+VERSION = "2.5.0"
+V241 = "e0de440ce8bfa9cdfebdeef0cd3274e189b8780c"
 V240 = "dee339acf4682430517bfe7b54fb67865641f215"
 V230 = "963b61345407cab7eb03c74e02a035a0d492fc9a"
 V221 = "86c5219da69adfaf0e419d983e0798accbc34c7a"
@@ -61,9 +62,13 @@ def check_cases():
         check(previous[:len(original)] == original, stem + " changed in v2.2.1")
         order.extend(map(str, range(104, 116)))
         inherited = entries(at_commit(V240, rel).decode(), order, stem + " v2.4.0")
-        current = entries(page.read_text(encoding="utf-8"), order + list(map(str,range(116,126))), stem)
-        check(current[:len(inherited)] == inherited, stem + " changes to v2.4.0 item")
-        check(current[:len(previous)] == previous, stem + " changes to v2.2.1 item")
+        order.extend(map(str, range(116, 126)))
+        released = entries(at_commit(V241, rel).decode(), order, stem + " v2.4.1")
+        check(released[:len(inherited)] == inherited, stem + " changes to v2.4.0 item")
+        check(released[:len(previous)] == previous, stem + " changes to v2.2.1 item")
+        order.extend(map(str, range(126, 144)))
+        current = entries(page.read_text(encoding="utf-8"), order, stem)
+        check(current[:len(released)] == released, stem + " changes to v2.4.1 item")
     for first, last in ((1, 36), (37, 72), (73, 96)):
         data = (ROOT / "validation" / f"answers-{first:02d}-{last}.md").read_bytes()
         ids = re.findall(r"^## (\d+B?) *$", data.decode(), re.M)
@@ -80,7 +85,7 @@ def check_cases():
         check(re.findall(r"^## ([TH]?\d+) *$", body, re.M) == order.split(), filename)
     record = (ROOT / "validation" / "review.md").read_text(encoding="utf-8")
     check(re.findall(r"^\| (\d+) \|", record, re.M) == [str(i) for i in range(1, 97)], "review")
-    print("Inherited 115 cases plus a separate follow-up 96B. Added 10.")
+    print("Inherited 125 cases plus a separate follow-up 96B. Added 18.")
 
 
 def headings(path, expected):
@@ -351,7 +356,7 @@ def content():
     for name in ("SKILL.md", "agents/openai.yaml", "README.md", "ATTRIBUTION.md", "CHANGELOG.md"):
         check(VERSION.encode() in files[name][:500], name)
     for name in ("SKILL.md", "references/style-charter.md", "references/scientific-judgment.md"):
-        check(len(files[name]) <= 6500, name)
+        check(len(files[name]) < 6500, name)
     check_specialties(files)
     index = "".join(f"{digest(data)}  {name}\n" for name, data in files.items())
     files["SHA256SUMS.txt"] = index.encode()
@@ -431,7 +436,7 @@ def archive(directory, files):
     target = directory / f"{NAME}-public-v{VERSION}.zip"
     with zipfile.ZipFile(target, "w", zipfile.ZIP_STORED) as z:
         for rel, data in sorted(files.items()):
-            info = zipfile.ZipInfo(NAME + "/" + rel, (2026, 12, 28, 0, 0, 0))
+            info = zipfile.ZipInfo(NAME + "/" + rel, (2026, 12, 30, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             z.writestr(info, data)
@@ -455,7 +460,9 @@ if __name__ == "__main__":
     check_v221()
     check_v230()
     check_v240()
-    from verify_v241 import check_current
+    from verify_v241 import check_v241
+    check_v241(V241)
+    from verify_v250 import check_current
     check_current()
     check_references(bundle)
     check((SKILL / "SHA256SUMS.txt").read_bytes() == bundle["SHA256SUMS.txt"], "inner SHA256SUMS")

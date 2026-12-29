@@ -51,6 +51,20 @@ class Routes(unittest.TestCase):
             self.assertEqual(mixed.count(section),1)
             self.assertNotIn(section,b''.join(p.body for p in route.plan(['methods','translate'])))
 
+    def test_readers_can_find_new_checks_without_duplicate_sections(self):
+        for main, tag, source, title in (
+            ('methods', 'replication', 'methods-reporting', '从一个输出倒查实施条件'),
+            ('methods', 'roles', 'methods-reporting', '顺着研究经过写清谁作了什么判断'),
+            ('discussion', 'meaning', 'narrative-logic', '讨论要解释结果改变了什么'),
+        ):
+            part = route.section(source, title).strip().encode()
+            for tags in ([main], [tag], [main, tag], [tag, main]):
+                body = b''.join(p.body for p in route.plan(tags))
+                self.assertEqual(body.count(part), 1)
+        body = b''.join(p.body for p in route.plan(['revision']))
+        self.assertIn('叙事底稿'.encode(), body)
+        self.assertNotIn('复现条件'.encode(), body)
+
     def test_no_untrusted_inputs(self):
         for args in [(), ('../SKILL.md',),('audit','../tests'),('intro','--page','0'),('intro','--page','99')]:
             r=cli(*args)

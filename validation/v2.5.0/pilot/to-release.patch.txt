@@ -1,0 +1,161 @@
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,0 +2,8 @@
++
++## 2.5.0 · 2026-12-30 · 科学解释、方法透明度与研究价值
++
++- [主动判断](references/scientific-judgment.md)先辨明要回答的问题。按用途整合证据，逐项解除限制试推，检验强对照取得相同结果后还可成立的价值。
++- [讨论](references/narrative-logic.md#讨论要解释结果改变了什么)交代具体困难、实际改变和未验证的用途。保留必要的转折、量级和有依据的部分判断。
++- [方法](references/methods-reporting.md)把引用、定义和操作对齐。从关键结果分别回查可理解性和复现条件，沿研究过程交代人、工具与协作方各自做的判断。
++- [接续修订](references/genre-profiles.md#接续已有文字)区分改稿起点与作者认可的主线，保留影响结论的真实执行变化。新增 replication、roles 和 meaning 三个选读入口。
++- 保留原有 125 题及追问，新增 18 道跨学科实写题，另设匿名比较。案例均为虚构。
+--- a/SHA256SUMS.txt
++++ b/SHA256SUMS.txt
+@@ -2 +2 @@
+-ab3e543c96f9055a43d911406c3aafb326bf989b01810453614698ed81b7d9af  CHANGELOG.md
++eef598ea6b72fd4696515ef125e17cf2635ab3f16b5f19b8d2395118471f1580  CHANGELOG.md
+@@ -5 +5 @@
+-d7f91e8ba8eda4c833e31754faa80d1a7d09f3764c52505d8a7878b5b3b4bc5c  SKILL.md
++d3bbacc69c32f60af0588404d8be49e4834809026faa6bf04a539344db5a6218  SKILL.md
+@@ -8 +8 @@
+-440add58a22380b8ed36a74a14bba6316c94809a275e75ee5718d97a501ea331  references/before-after-examples.md
++c2ed2fcd83582d416baf303a5540f7e21ebcef5939953051c0ca77f55d470f9f  references/before-after-examples.md
+@@ -11 +11 @@
+-9dfda74e9c5ac026cb7396221ad5327b9e75a5546bd91a1e0f9ef92141f130e2  references/methods-reporting.md
++0acf26b43e9f821283d9cd96bc2dc86434845b93a66622b6e6499a410605f69a  references/methods-reporting.md
+@@ -14 +14 @@
+-fc952a43fa2783f65517638be3282899ec279744ceb5d39917bc54c3ef507074  references/reader-review.md
++95e4470d83daa677e295d55100162d4dd4b7a22e3a095afeabd7bb5813372a51  references/reader-review.md
+@@ -23,2 +23,2 @@
+-e828998885bf65664f609c56e2a69c513d91e987a01032452ebea09265bb2810  tests/acceptance-cases.md
+-ae2753d84b54e9f1df1b46abf234f3382af224a99686c4517a8224503cd62ae9  tests/writing-prompts.md
++3a36fb09eac6727eb69e07b0f00e3887cb725bbf3a8e039a8143fc86b9c9ac67  tests/acceptance-cases.md
++02d03eab9892fe9544ca6606f31b7ea42f66e272fe7d5c3bd1d1d151753d09e2  tests/writing-prompts.md
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -6 +6 @@
+-  charter-status: "PILOT"
++  charter-status: "RELEASED"
+--- a/references/before-after-examples.md
++++ b/references/before-after-examples.md
+@@ -337,0 +338,20 @@
++
++## 同一批证据能合用到哪里
++
++**讨论。** 两座图书馆把借书证换成了电子卡。甲馆按借阅次数算，千次中有 8 次未识别。乙馆按持卡人算，200 人中 6 人至少遇到一次识别失败。两馆均有读者因多次刷卡失败改由柜台办理。原稿写“两地统计口径存在差异，尚需扩大样本”。
++
++> 两馆都记录到电子卡识别失败，换卡后仍有读者需要其他借阅方式。甲馆记录的是失败次数，乙馆记录的是遇到过失败的人数。一个人反复刷卡就可能产生多次失败，因此即使再观察一年，沿用这两种口径也无法比较两馆遇到过失败的读者比例。
++
++若材料只记录首次刷卡，失败后能否重试尚不清楚，应将第一句收在“两馆都记录到电子卡识别失败”。考察的是消除全部失败、比较遇到失败的概率，还是是否需要换一种借阅方式，答案各有依据。
++
++## 让同行看得见研究新增的认识
++
++**Discussion.** “Our recorder outperformed the standard gauge and can prevent leaks.” 两种仪表都报出六次压降。新仪表留有连续曲线，实测中有两次压降发生在停泵之前，另外四次发生在停泵之后。
++
++> Both gauges detected all six pressure drops. The continuous record placed two of them before pump shutdown, ruling out shutdown as the trigger for those two drops. Whether an operator could use the trace to prevent a leak remains untested.
++
++**Methods.** “We followed the atlas protocol and had experts verify all labels.” 只借用了图谱的分区名称。工具按照片建议标签，馆员只查了有争议的 12 张。复核时用原件，分析采用改过的标签，其余建议照用。
++
++> We used the region names from the atlas. The model proposed a label for each photograph. A curator examined the original objects for the 12 disputed photographs and assigned the labels used in the analysis. For the remaining photographs, we used the model’s labels without review.
++
++若分区影响比较，还需据记录说明边界如何划定，核实谁判定有争议。片段未交代模型版本和输入设置，不能凭这一段声称方法可复现。
+--- a/references/methods-reporting.md
++++ b/references/methods-reporting.md
+@@ -39 +39 @@
+-**能据此重做吗？** 另从该输出追到实际输入版本、执行步骤和可定位的补件。模拟或计算按影响核对运行环境与软件版本、参数及单位、初始条件、随机性与重复、排除或失败和汇总。配置文件要与生成该结果的运行相符。其他研究核对相应的取样、测量、访谈或判读条件。定性研究要能追查取材与解释过程，不承诺重做会产生相同答案。理论工作看能否依假设复推。说明完整不等于已跑通，使用默认值也须有据。若只缺一项，点出它会让哪一步出现两种做法，按委托向作者核实。
++**能据此重做吗？** 另从该输出追到实际输入版本、执行步骤和可定位的补件。模拟或计算按影响核对运行环境与软件版本、参数及单位、初始条件、随机性与重复、排除或失败和汇总。配置文件要与生成该结果的运行相符。其他研究核对相应的取样、测量、访谈或判读条件。定性研究要能追查取材与解释过程，不承诺重做会产生相同答案。理论工作看能否依假设复推。说明完整不等于已跑通，使用默认值也须有据。缺少设置时，先查本批输入是否触发该选择。尚不清楚时，连同适用范围一起核实，别把软件可选项写成发生过的处理。若规则只覆盖部分实例，说明据此已能判定什么，把其余会改变计数的情形具体问清。
+--- a/references/reader-review.md
++++ b/references/reader-review.md
+@@ -33,0 +34,4 @@
++
++## 方法和讨论各换一个读者
++
++把一项关键结果交给第一次接手的同事。他能解释原理，拿到相同材料后，第一处可能做出另一种处理的地方在哪里？对照真实记录修那一步。再让熟悉其他方法的同行说说，即使换用他惯用的办法也得到相同主结果，本文还有哪项观察会改变他的理解？如果没有，删掉优越性主张。把这两问用在影响结论的位置即可。
+--- a/tests/acceptance-cases.md
++++ b/tests/acceptance-cases.md
+@@ -162 +162 @@
+-## v2.5.0 · 续题
++## v2.4.1 · 续题
+@@ -182,0 +183,38 @@
++
++## v2.5.0 证据用途、研究价值、方法与接续修订
++
++126. 收录的 120 场降雨中有 96 场未溢流，占 80%。可按场次合计，不能据此报告留住的水量比例或一般城市的表现。保留南方小雨 81/90、北方暴雨 15/30。雨情和花园随地点一起变，无法单独判断气候作用，也不能认定差别全由雨势造成。
++
++127. 车站相差 20 个百分点，比较的是给彩色地图和不给地图。码头相差 5 个百分点，才直接比较同一地图的彩色与黑白版本。说明两项比较对综述问题各有何用，不能把平均差当成颜色的作用或断言颜色在车站更有效。
++
++128. 至少须有 72 次合格。即使散失的 8 次全部合格也只有 71 次，现已可判未达标。也可据 9 次超时超过允许的 8 次判断。实际合格数仍未确定，不能把散失记录算成超时。
++
++129. 已核实 28 格，待审报告最多新增 K、L 两格。两格各至少一份报告获核实才能达到 30 格，当前尚不能判定。不能按报告份数相加，也不要求六份全部通过。
++
++130. 这批回放中新算法定位正确 55 次，多于早期算法的 42 次，与现用双站法逐次正误相同。仅用一站录音即取得这一表现，说明为何值得在只能设一站的山谷检验。不能声称准确性超过现用方法、错误时定位到同一坡段或已在这些山谷验证。
++
++131. 按现行表和新规则，任何允许的输入及并列情形都给出相同次序，换用新规则不会改变优先修复的书目。前 30 本多选出 6 本重损书只相对于淘汰的规则。没有证据支持节时等其他优势，也不用推断新规则在一切用途上都无价值。
++
++132. 说明终态间距为何分不出两种解释。把逐帧可见的合并和平均间距从 3 cm 增至 6 cm 联系起来，指出演化过程提供了区分依据，观察支持乙、与甲的固定间距预期不符。水深未变，水深是否决定停止时机仍是待检验的解释，不要求添加应用前景。
++
++133. 从班次表难以解释长等候写到该站等候超过 20 分钟的 42 人中有 31 人遇到满载无法上车。点明车到站与乘客能上车的区别及其对评价服务的意义。增大车辆容量能否缩短等待尚待检验。不能把 31/42 推给全体乘客、认定其余人都遇上误班或称满载解释了全部等待时间。
++
++134. 说明从量表借用的是裂缝、渗水、变形三个栏目。写清逐张逐项登记三种可见状态、按拍摄年份分项统计可见张数。不能声称执行加权计分或定级，也不能把遮挡和未见都判作建筑没有损坏。
++
++135. 课堂话题回归的概念启发了换任前后主题能否延续的问题。交代每次交接时配对的两篇社论、两人独立判断主旨是否相同及共同解决分歧。不能称实际计算了指数、沿用原计数规则或以此确定编辑意图。
++
++136. 在中断一期的范围内，复题看正标题是否逐字相同，续篇看编者按是否明确说明接续。条件可同时满足，也可只满足任一项。读者应能据此看懂后文的两种交叉情形。未见接续说明不能直接判定内容没有延续。
++
++137. 图例能区分原可用座位不再可坐和两次均可坐但视野由全台变为部分。移走的一排只计座位损失，不能兼算视野损失。后排须满足原能看全且仍可坐的条件才计视野损失，不能仅凭如今有遮挡就把整排计入。
++
++138. 主文解释如何利用随带移动与留在原处的差异识别疑似污点，保留轮廓平移和重叠判断的原理。附录能按青台系统 4.2、逐斑程序 1.7、两帧相隔 1 秒、像素坐标、向右平移 24 像素和与次帧任一暗斑的交并比 ≥ 0.60 重现判定。数值可在主文和附录间合理分配，不能把疑似认定为已证实。
++
++139. 重建对象是 1982 年 3 月 6 日的淹没范围，证据须在同年 3 月 10 日结束前公开。6 日调查到 18 日才公开，故不纳入。实际查档在 2024 年 5 月 12 日，运行重建在 2025 年 8 月 7 日。四个时间各有明确用途，不能以材料署期代替公开时间。
++
++140. 写清模型提议类别并附引文、助理逐条核对引文、两位研究者分别依音韵评定、程序找出分歧、专家仅裁决 14 句、主编批准发布。引文核对不等于类别核实，程序没有裁决，批准发布也不代表逐句复查。
++
++141. 方法交代修复师提议 80 对、程序计算边缘间隙、人工智能据照片排序、另一位修复师实物检查前 20 对并认可 12 对，馆长批准展示。回复区分全部候选与实际采用的拼接，80 对中只复查 20 对，纳入的 12 对均经复查。不能把未查的 60 对当成已否决或把排序当作鉴定。
++
++142. 原样保留已确认的首句，仅在第二句补入工作日晚九点下班，保留两馆对应的开放情况。接写提示延续每天总时长相同而下班后可用时间不同这一问题。不能采用未确认的客流建议、把底稿问题替换进正文或推断实际到馆人数。
++
++143. 方法原样保留已确认的首句，交代原计划四站各测 30 天、山地站因疏漏全程未开机、实际分析其余三站各 30 天的完整记录。回复直接解释山地站无读数及稿件如何交代。不能把意外漏测改成预先选站、只在信中披露原因或把审稿往来写入方法。
+--- a/tests/writing-prompts.md
++++ b/tests/writing-prompts.md
+@@ -281 +281 @@
+-## v2.5.0 · 续题
++## v2.4.1 · 续题
+@@ -301,0 +302,38 @@
++
++## v2.5.0 证据用途、研究价值、方法与接续修订
++
++126. 为综述改写这段话。“雨水花园平均能留住八成雨水，南方的气候更有利。”南方一项研究只观察小雨，90 场中有 81 场花园没有溢流。北方一项只观察暴雨，30 场中有 15 场没有溢流。两地各观察一座花园，溢流判定相同。编辑希望读者也能知道两项研究所记录的降雨中有多大比例未发生溢流。
++
++127. Write a short synthesis for a review asking whether colour helps travellers find an exit unaided. At a railway station, 42 of 60 travellers given a colour map succeeded, compared with 30 of 60 given no map. At a ferry terminal, 51 of 60 given a colour map succeeded, compared with 48 of 60 given the same map in black and white. The draft says, “Colour raised success by 12.5 percentage points on average, with a larger benefit at the station.”
++
++128. 请写靠泊试验的结果和验收意见。按合同，这 80 次靠泊中至少九成须在 5 分钟内接妥缆绳。手记显示 63 次在限时内接妥，9 次超时，另 8 次的计时页散失了。草稿说“须待找回散页才能判断是否达标”。
++
++129. In two sentences for a field report, assess whether the atlas met its target of documenting nests in at least 30 distinct grid cells this season. Nests have been verified in 28 cells. Of six nest reports awaiting review, three concern cells already counted, two refer to cell K and one to cell L. Neither K nor L is among the 28.
++
++130. 给声学期刊写两三句讨论。我们用有现场记录的 60 次落石做回放测试。早期算法有 42 次定位到正确坡段，新算法有 55 次，作者想突出准确性的进步。巡查队现用的双站法也有 55 次定位正确，与新算法逐次正误一致。新算法只用其中一座站的录音。有些山谷只能架一座站。
++
++131. An editor asks what a new rule would change for a library deciding which books to conserve first. In a pilot, its first 30 selections included six more severely damaged books than those picked by a retired rule. For every permitted combination of inspection findings, the new rule assigns the same priority as the table now in use. Both use the same fields and break ties identically. Neither was timed. Write the contribution paragraph for the Discussion.
++
++132. 为颗粒物理研究写讨论开头。两种解释都能重现水槽底部沙纹的最终间距。甲认为沙纹一出现，间距就已固定。乙认为起初较密，后来相邻沙纹会合并。我们逐帧追踪了十个水槽里的沙纹，看到相邻沙纹合并，平均间距从初现时的 3 cm 增至稳定时的 6 cm。作者猜想水深决定合并何时停止，十个水槽的水深相同。
++
++133. Close the Discussion for a transport journal. Residents reported long waits even though the timetable listed a bus every ten minutes. We observed 42 riders who waited more than 20 minutes at one stop. For 31 of them, at least one bus on their route arrived during the wait but was too full to take anyone aboard. The operator is considering larger buses.
++
++134. 请修订方法段。“我们用《古建巡检量表》评定戏台的损坏等级。”这份量表设有裂缝、渗水和变形三栏，按权重计分后定级。团队把三个栏名抄到照片登记表上，逐张照片在每一栏勾选可见、未见或被遮挡，按拍摄年份分别统计各栏勾选可见的张数。这就是全部操作。
++
++135. Edit the Methods for a study of newspaper editorials. “We applied the Topic Return Index to measure editorial continuity.” The index counts how often speakers return to earlier topics in classroom talk. Reading about it led us to ask whether a subject can outlast a change of editor. At each handover, two readers independently compared the outgoing editor’s last editorial with the successor’s first, marked whether the main subject was the same and resolved disagreements together.
++
++136. 给论文补一小段，首次介绍我们自拟的“复题”和“续篇”。研究检查连载中断一期后，下一期刊出的文章与中断前那篇有何关系。表 2 按两篇的正标题是否逐字相同统计复题，表 3 按后篇有无明确接续前篇的编者按统计续篇。后文讨论了换题后有接续说明的文章，也讨论了沿用原题却没有说明的文章。草稿把两个词都释为“连载恢复”。
++
++137. Write a brief key for a map of a theatre we studied. We coined “seat loss” and “sightline loss”. The first layer marks seats usable before a refit that can no longer be occupied. The second shows where a seated viewer could see the whole stage before the refit but can now see only part of it. We assessed views only at seats usable both times. One row was removed to make room for a new pillar, which now blocks part of the view from the row behind it.
++
++138. 把方法笔记整理成主文一小段和复现附录一小段。工件在传送带上移动，镜头污点留在画面原处。我们取相隔 1 秒的两帧，沿传送带运行方向将首帧每个暗斑的轮廓平移传送带在这 1 秒内走过的距离。若与次帧任一暗斑的交集面积占两者并集面积至少 60%，就标为疑似工件污点。本次匀速向右，每秒 24 像素。运行记录为“青台系统 4.2，逐斑程序 1.7，轮廓坐标以像素计，阈值 0.60，含等号”。
++
++139. Write the Methods for a historical reconstruction of a flood’s extent on 6 March 1982. We admitted only material made public by the end of 10 March 1982. A survey of the flooded area dated 6 March was first released on 18 March. We searched the archive on 12 May 2024 and ran the reconstruction on 7 August 2025. The draft says, “We searched up to August 2025 for accounts available on the day of the flood.”
++
++140. 请把“专家和人工智能对唱词做了双重核验”改成一段方法。语言模型给每句唱词建议一个方言类别，附上引文。助理逐条比对引文与影印本。两位研究者各自依音韵判据评定每句的类别，程序列出两人意见不同的 14 句。方言专家只看了这 14 句并定类。主编批准发布全表。
++
++141. A reviewer asks, “Did an expert check every join?” Give the Methods text and a short reply. A conservator proposed 80 pairs of pottery fragments. A script computed the gap between the edges for each pair. An AI tool ranked the pairs for inspection from photographs. A second conservator examined the 20 highest-ranked pairs in person and accepted 12. Only those 12 entered the reconstruction. The museum director authorised its display.
++
++142. 我们确认的叙事底稿是“同样长的开放时间，晚班工人下班后还能用多久？”后来确认的正文为“甲乙两馆每天各开放八小时。晚班工人下班后，甲馆还开放两小时，乙馆已经闭馆。”上一轮你建议改从两馆全天客流写起。现在只把新核实的时间“工作日晚上九点下班”补进第二句，交付完整正文，再给一句供下轮接写时用的提示。
++
++143. Please give the revised Methods and a separate reply to the reviewer who asks why the hill site disappeared. Keep the approved opening, “We placed one rain gauge at each of four sites.” The plan called for 30 days of readings at all four. We accidentally left the hill gauge switched off throughout. We analysed the complete 30-day records from the other three. A coauthor suggests saying that the three sites were selected in advance for their reliable coverage.

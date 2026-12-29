@@ -1,0 +1,32 @@
+{
+  "H1": {
+    "C": "free",
+    "B": "final",
+    "A": "base"
+  },
+  "H2": {
+    "C": "free",
+    "A": "base",
+    "B": "final"
+  },
+  "H3": {
+    "B": "base",
+    "A": "free",
+    "C": "final"
+  },
+  "H4": {
+    "B": "base",
+    "C": "final",
+    "A": "free"
+  },
+  "H5": {
+    "A": "final",
+    "B": "free",
+    "C": "base"
+  },
+  "H6": {
+    "A": "final",
+    "C": "base",
+    "B": "free"
+  }
+}

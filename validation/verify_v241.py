@@ -1,4 +1,4 @@
-"""Verify release inputs, anonymization, and exercise coverage. No prose scoring."""
+"""Replay the frozen v2.4.1 release, anonymization and exercise coverage."""
 import re
 from hashlib import sha256
 from pathlib import Path
@@ -16,27 +16,37 @@ def require(condition, detail):
         raise ValueError(str(detail))
 
 
-def inventory(path, base, paths):
-    expected = {f.relative_to(base).as_posix():sha256(f.read_bytes()).hexdigest() for f in paths}
-    entries = [x.split('  ',1) for x in path.read_text().splitlines()]
+def inventory(path, base, paths, read=Path.read_bytes):
+    expected = {f.relative_to(base).as_posix():sha256(read(f)).hexdigest() for f in paths}
+    entries = [x.split('  ',1) for x in read(path).decode().splitlines()]
     require(len(entries)==len(expected) and {k:v for v,k in entries}==expected, path)
 
 
-def check_current():
+def check_v241(revision):
+    def released(path, commit=revision):
+        return subprocess.check_output(
+            ['git', 'show', commit + ':' + path.relative_to(ROOT).as_posix()], cwd=ROOT)
+
     H = c.DATA
     P = D/'pilot'
     R = D/'regression'
+    # Pin the record index as well as the old package. Replay the working-tree
+    # records only after comparing every one of them with that index.
+    require((D/'reviewed.sha256').read_bytes() == released(D/'reviewed.sha256'), 'v2.4.1 index')
     inventory(D/'reviewed.sha256', D, [f for f in D.rglob('*')
               if f.is_file() and f != D/'reviewed.sha256'])
     inventory(D/'frozen.sha256', ROOT, [D/'protocol.md', H/'sealed.sha256',
-              S/'SHA256SUMS.txt',P/'trial.sha256',P/'to-release.patch.txt'])
+              S/'SHA256SUMS.txt',P/'trial.sha256',P/'to-release.patch.txt'], released)
+    payload = subprocess.check_output(
+        ['git', 'ls-tree', '-r', '--name-only', revision, '--', S.relative_to(ROOT).as_posix()],
+        cwd=ROOT).decode().splitlines()
+    require(len(payload) == 25, 'v2.4.1 payload')
+    inventory(S/'SHA256SUMS.txt', S, [ROOT/p for p in payload if ROOT/p != S/'SHA256SUMS.txt'], released)
     inventory(H/'sealed.sha256',H,[H/'tasks.json',H/'reader.json'])
     require(tuple(c.load(H/'tasks.json'))==c.IDS, 'six independent tasks')
-    def old(p):
-        return subprocess.check_output(['git','show',OLD+':'+p.relative_to(ROOT).as_posix()],cwd=ROOT)
     for p in [S/'LICENSE', S/'scripts/read_sections.py', *[S/'references'/(f+'.md') for f in
               ['methods-reporting','genre-profiles','composition','reporting-guidelines','whole-manuscript']]]:
-        require(old(p).replace(b'v2.4.0',b'v2.4.1',1)==p.read_bytes(),p)
+        require(released(p, OLD).replace(b'v2.4.0',b'v2.4.1',1)==released(p),p)
     tasks=c.load(P/'tasks.json')
     require(list(tasks)==[f'P{i}' for i in range(1,11)],'pilot')
     for version in ('base','initial'):
@@ -44,8 +54,8 @@ def check_current():
         require(set(answers)==set(tasks) and all(a.strip() for a in answers.values()),version)
     for name in ['writing-prompts','acceptance-cases']:
         f=S/'tests'/(name+'.md')
-        require(f.read_bytes().startswith(old(f).replace(b'v2.4.0',b'v2.4.1',1).rstrip()+b'\n'),f)
-    lines=(S/'tests/writing-prompts.md').read_text()
+        require(released(f).startswith(released(f, OLD).replace(b'v2.4.0',b'v2.4.1',1).rstrip()+b'\n'),f)
+    lines=released(S/'tests/writing-prompts.md').decode()
     now=dict(re.findall(r'^(\d+)[.] (.*)$',lines,re.M))
     require([now[str(i)] for i in range(116,126)]==list(tasks.values()),'new tasks')
     for a,b in [(1,36),(37,72),(73,96),(97,125)]:

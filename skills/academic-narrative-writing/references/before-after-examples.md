@@ -1,4 +1,4 @@
-# 编辑判断示例 · v2.4.1
+# 编辑判断示例 · v2.5.0
 
 以下研究、文献、数字和图表均为虚构。例句只处理眼前的问题。换了材料、写作位置或修改权限，判断也可能改变。不要把示例中的事实、句式或段落顺序移入稿件。
 
@@ -335,3 +335,23 @@ The exception limits the scope of the first sentence. Repeating the median trend
 **另给作者**　“摘要也把这项结果写成了‘40% 的织工’。表中能算出织样占比，无法按人去重。建议核对摘要的统计单位。” / “The abstract also gives this figure as ‘40% of weavers.’ The records support a percentage of swatches but do not identify individual weavers. Please check the unit in the abstract.”
 
 核对摘要有助于发现同一误读。摘要原文保留，意见单列。若作者只要第二段净稿，交付到该段为止。
+
+## 同一批证据能合用到哪里
+
+**讨论。** 两座图书馆把借书证换成了电子卡。甲馆按借阅次数算，千次中有 8 次未识别。乙馆按持卡人算，200 人中 6 人至少遇到一次识别失败。两馆均有读者因多次刷卡失败改由柜台办理。原稿写“两地统计口径存在差异，尚需扩大样本”。
+
+> 两馆都记录到电子卡识别失败，换卡后仍有读者需要其他借阅方式。甲馆记录的是失败次数，乙馆记录的是遇到过失败的人数。一个人反复刷卡就可能产生多次失败，因此即使再观察一年，沿用这两种口径也无法比较两馆遇到过失败的读者比例。
+
+若材料只记录首次刷卡，失败后能否重试尚不清楚，应将第一句收在“两馆都记录到电子卡识别失败”。考察的是消除全部失败、比较遇到失败的概率，还是是否需要换一种借阅方式，答案各有依据。
+
+## 让同行看得见研究新增的认识
+
+**Discussion.** “Our recorder outperformed the standard gauge and can prevent leaks.” 两种仪表都报出六次压降。新仪表留有连续曲线，实测中有两次压降发生在停泵之前，另外四次发生在停泵之后。
+
+> Both gauges detected all six pressure drops. The continuous record placed two of them before pump shutdown, ruling out shutdown as the trigger for those two drops. Whether an operator could use the trace to prevent a leak remains untested.
+
+**Methods.** “We followed the atlas protocol and had experts verify all labels.” 只借用了图谱的分区名称。工具按照片建议标签，馆员只查了有争议的 12 张。复核时用原件，分析采用改过的标签，其余建议照用。
+
+> We used the region names from the atlas. The model proposed a label for each photograph. A curator examined the original objects for the 12 disputed photographs and assigned the labels used in the analysis. For the remaining photographs, we used the model’s labels without review.
+
+若分区影响比较，还需据记录说明边界如何划定，核实谁判定有争议。片段未交代模型版本和输入设置，不能凭这一段声称方法可复现。

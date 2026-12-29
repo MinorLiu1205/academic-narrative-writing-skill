@@ -1,0 +1,26 @@
+{
+  "H1": {
+    "question": "一个人改过两次预约，又在本院同科另挂过号，研究人员怎样确定他在结果表里归入哪一格？",
+    "key": "沿前单编号追溯初始单及历次改期，限第0至14日，取这串单中首次开始接诊的记录。原日接诊含当天改时段，之后至第14日为改约后接诊，窗口内没有相应记录归未见就诊记录。独立挂号、报到均不替代关联接诊，不能从本院记录推出患者未在别处看诊。"
+  },
+  "H2": {
+    "question": "How would another team obtain the same pairs and interpret a polygon left over at the end?",
+    "key": "Only candidate retrieval by intersecting bounding rectangles came from the old workflow. Use true intersection area divided by the smaller area, inclusive 0.60 cutoff, highest remaining score globally, lower earlier then later ID for ties, and remove both members from competition. An unpaired polygon has no selected counterpart under this rule, possibly due to competition. Appearance or loss was not verified."
+  },
+  "H3": {
+    "question": "How did the team get from a comment listing several reasons to the single entry counted for that respondent?",
+    "key": "Model suggestions on 40 informed a human-defined codebook. Both researchers independently coded every response including those 40 without model suggestions. Use a stated decisive reason, otherwise multiple unranked where applicable, distinct from no identifiable reason. Disagreements went through discussion and, if needed, third-person adjudication. The spreadsheet tallied final decisions."
+  },
+  "H4": {
+    "question": "作者怎样解释两个时段的到诊率差异，各项资料为这个解释提供了多大支持？",
+    "key": "加权后仍见傍晚组较高，结合估计大小及不确定性理解。访谈使减少请假负担成为可信的可能解释，但只覆盖已到诊的傍晚组志愿者。核对资料关乎到诊记录，不能证明原因或排除组间记录差异，两处白天组差错方向未知。自选时段且工时和请假条件未测，无法把差异归为改时段的效果。"
+  },
+  "H5": {
+    "question": "What use could the operator make of the study's findings when deciding whether to assign a spare bus?",
+    "key": "Reconciled counts remain accurate retrospective information but arrive after dispatch. At the decision time the relevant comparison is the available desk rule. The forecast lowered mean absolute error from 13 to 9 overall but showed no observed advantage on the 12 busiest days (19 versus 18). Operational benefit for spare-bus decisions remains untested. No definitive inferiority claim from this subset is required."
+  },
+  "H6": {
+    "question": "重做地图后，论文对旧城区商铺数量变化可以作出什么判断？",
+    "key": "同一定位标准与固定街段缓解街名和街道范围变化的影响，在可比街段上可定位的名录商铺密度仍增加24%。不能把两次增幅之差都归给某一原因。收录机制改变可能影响覆盖且方向未定，早期漏定位更多也可能放大表面增长。缺少独立清册，难以据此确定实际商业扩张的幅度甚至是否扩张。"
+  }
+}

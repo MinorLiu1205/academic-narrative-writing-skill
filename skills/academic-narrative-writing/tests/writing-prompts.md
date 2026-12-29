@@ -1,4 +1,4 @@
-# 写作测试输入 · v2.4.1
+# 写作测试输入 · v2.5.0
 
 以下均为虚构的作者请求。文中的数值、附件编号、研究记录和参考文献编号只在各自题内有效。可单独取一题交给写作模型。不要让它同时读取判据。需要同时测试多题时，各题独立作答，不沿用前一题的假设。第 68 题的参考页是包内的 references/reporting-guidelines.md。
 
@@ -299,3 +299,41 @@
 124. 仅将原文翻译为中文，保留引文。‘The two clocks agreed at noon [8]. By dusk, however, one was seven minutes ahead of the other. We do not know which kept better time.’
 
 125. In two sentences for a research summary, tell a transport curator whether the spare engine could have been installed before the route reopened. The dated reopening log gives 8 April. The last archived photograph with the old engine is from 2 April and the first with the replacement is from 7 April of the same year. Both show the same vehicle. There is no work order.
+
+## v2.5.0 证据用途、研究价值、方法与接续修订
+
+126. 为综述改写这段话。“雨水花园平均能留住八成雨水，南方的气候更有利。”南方一项研究只观察小雨，90 场中有 81 场花园没有溢流。北方一项只观察暴雨，30 场中有 15 场没有溢流。两地各观察一座花园，溢流判定相同。编辑希望读者也能知道两项研究所记录的降雨中有多大比例未发生溢流。
+
+127. Write a short synthesis for a review asking whether colour helps travellers find an exit unaided. At a railway station, 42 of 60 travellers given a colour map succeeded, compared with 30 of 60 given no map. At a ferry terminal, 51 of 60 given a colour map succeeded, compared with 48 of 60 given the same map in black and white. The draft says, “Colour raised success by 12.5 percentage points on average, with a larger benefit at the station.”
+
+128. 请写靠泊试验的结果和验收意见。按合同，这 80 次靠泊中至少九成须在 5 分钟内接妥缆绳。手记显示 63 次在限时内接妥，9 次超时，另 8 次的计时页散失了。草稿说“须待找回散页才能判断是否达标”。
+
+129. In two sentences for a field report, assess whether the atlas met its target of documenting nests in at least 30 distinct grid cells this season. Nests have been verified in 28 cells. Of six nest reports awaiting review, three concern cells already counted, two refer to cell K and one to cell L. Neither K nor L is among the 28.
+
+130. 给声学期刊写两三句讨论。我们用有现场记录的 60 次落石做回放测试。早期算法有 42 次定位到正确坡段，新算法有 55 次，作者想突出准确性的进步。巡查队现用的双站法也有 55 次定位正确，与新算法逐次正误一致。新算法只用其中一座站的录音。有些山谷只能架一座站。
+
+131. An editor asks what a new rule would change for a library deciding which books to conserve first. In a pilot, its first 30 selections included six more severely damaged books than those picked by a retired rule. For every permitted combination of inspection findings, the new rule assigns the same priority as the table now in use. Both use the same fields and break ties identically. Neither was timed. Write the contribution paragraph for the Discussion.
+
+132. 为颗粒物理研究写讨论开头。两种解释都能重现水槽底部沙纹的最终间距。甲认为沙纹一出现，间距就已固定。乙认为起初较密，后来相邻沙纹会合并。我们逐帧追踪了十个水槽里的沙纹，看到相邻沙纹合并，平均间距从初现时的 3 cm 增至稳定时的 6 cm。作者猜想水深决定合并何时停止，十个水槽的水深相同。
+
+133. Close the Discussion for a transport journal. Residents reported long waits even though the timetable listed a bus every ten minutes. We observed 42 riders who waited more than 20 minutes at one stop. For 31 of them, at least one bus on their route arrived during the wait but was too full to take anyone aboard. The operator is considering larger buses.
+
+134. 请修订方法段。“我们用《古建巡检量表》评定戏台的损坏等级。”这份量表设有裂缝、渗水和变形三栏，按权重计分后定级。团队把三个栏名抄到照片登记表上，逐张照片在每一栏勾选可见、未见或被遮挡，按拍摄年份分别统计各栏勾选可见的张数。这就是全部操作。
+
+135. Edit the Methods for a study of newspaper editorials. “We applied the Topic Return Index to measure editorial continuity.” The index counts how often speakers return to earlier topics in classroom talk. Reading about it led us to ask whether a subject can outlast a change of editor. At each handover, two readers independently compared the outgoing editor’s last editorial with the successor’s first, marked whether the main subject was the same and resolved disagreements together.
+
+136. 给论文补一小段，首次介绍我们自拟的“复题”和“续篇”。研究检查连载中断一期后，下一期刊出的文章与中断前那篇有何关系。表 2 按两篇的正标题是否逐字相同统计复题，表 3 按后篇有无明确接续前篇的编者按统计续篇。后文讨论了换题后有接续说明的文章，也讨论了沿用原题却没有说明的文章。草稿把两个词都释为“连载恢复”。
+
+137. Write a brief key for a map of a theatre we studied. We coined “seat loss” and “sightline loss”. The first layer marks seats usable before a refit that can no longer be occupied. The second shows where a seated viewer could see the whole stage before the refit but can now see only part of it. We assessed views only at seats usable both times. One row was removed to make room for a new pillar, which now blocks part of the view from the row behind it.
+
+138. 把方法笔记整理成主文一小段和复现附录一小段。工件在传送带上移动，镜头污点留在画面原处。我们取相隔 1 秒的两帧，沿传送带运行方向将首帧每个暗斑的轮廓平移传送带在这 1 秒内走过的距离。若与次帧任一暗斑的交集面积占两者并集面积至少 60%，就标为疑似工件污点。本次匀速向右，每秒 24 像素。运行记录为“青台系统 4.2，逐斑程序 1.7，轮廓坐标以像素计，阈值 0.60，含等号”。
+
+139. Write the Methods for a historical reconstruction of a flood’s extent on 6 March 1982. We admitted only material made public by the end of 10 March 1982. A survey of the flooded area dated 6 March was first released on 18 March. We searched the archive on 12 May 2024 and ran the reconstruction on 7 August 2025. The draft says, “We searched up to August 2025 for accounts available on the day of the flood.”
+
+140. 请把“专家和人工智能对唱词做了双重核验”改成一段方法。语言模型给每句唱词建议一个方言类别，附上引文。助理逐条比对引文与影印本。两位研究者各自依音韵判据评定每句的类别，程序列出两人意见不同的 14 句。方言专家只看了这 14 句并定类。主编批准发布全表。
+
+141. A reviewer asks, “Did an expert check every join?” Give the Methods text and a short reply. A conservator proposed 80 pairs of pottery fragments. A script computed the gap between the edges for each pair. An AI tool ranked the pairs for inspection from photographs. A second conservator examined the 20 highest-ranked pairs in person and accepted 12. Only those 12 entered the reconstruction. The museum director authorised its display.
+
+142. 我们确认的叙事底稿是“同样长的开放时间，晚班工人下班后还能用多久？”后来确认的正文为“甲乙两馆每天各开放八小时。晚班工人下班后，甲馆还开放两小时，乙馆已经闭馆。”上一轮你建议改从两馆全天客流写起。现在只把新核实的时间“工作日晚上九点下班”补进第二句，交付完整正文，再给一句供下轮接写时用的提示。
+
+143. Please give the revised Methods and a separate reply to the reviewer who asks why the hill site disappeared. Keep the approved opening, “We placed one rain gauge at each of four sites.” The plan called for 30 days of readings at all four. We accidentally left the hill gauge switched off throughout. We analysed the complete 30-day records from the other three. A coauthor suggests saying that the three sites were selected in advance for their reliable coverage.

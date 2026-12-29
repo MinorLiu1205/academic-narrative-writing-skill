@@ -1,0 +1,5 @@
+576b8a6a971a344affaab250c99f8f9ab77e81f1069983337dbc42ee03557863  skills/academic-narrative-writing/SHA256SUMS.txt
+350f1598a2f203f07896db5bc11579655390e92daea610e568ac386bfb196ad5  validation/v2.5.0/protocol.md
+a874791c6aff01ecefe727ffc1ad2a4668007ff1e0aa7d62ec721ea9b7515c78  validation/v2.5.0/held/sealed.sha256
+89b843ab1b67c59bd9d166a8338f8f874a35fc8878bc87c3b0b087cb1e585ebb  validation/v2.5.0/pilot/trial.sha256
+fcef4ec93b13eb239cecfa5ae63e2c4880475b444d0d0e928e48b31b62356d9a  validation/v2.5.0/pilot/to-release.patch.txt

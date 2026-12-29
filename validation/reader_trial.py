@@ -284,9 +284,9 @@ function advance(r) {
     r.phase='compare';
 """ + COMPARISON
 
-REFERENCE_MODEL = """
+REFERENCE_TEMPLATE = """
 'use strict';
-const schema='reader-reference-v1', filename='reader-reference.json';
+const schema='@SCHEMA@', filename='@FILENAME@';
 const progress={reference:'带题查阅',compare:'比较',rating:'评价'};
 function newRecord(item) {
   return {
@@ -310,6 +310,14 @@ function advance(r) {
     r.phase='compare';
 """ + COMPARISON
 
+
+def reference_model(schema, filename):
+    if not re.fullmatch(r"[a-z0-9-]+", schema) or not re.fullmatch(r"[a-z0-9-]+\.json", filename):
+        raise ValueError("Invalid reference export identifiers")
+    return REFERENCE_TEMPLATE.replace("@SCHEMA@", schema).replace("@FILENAME@", filename)
+
+
+REFERENCE_MODEL = reference_model("reader-reference-v1", "reader-reference.json")
 
 RECALL_UI = """
 function present(r) {
@@ -576,7 +584,7 @@ SCRIPT = MODEL + SHARED_UI + RECALL_UI
 REFERENCE_SCRIPT = REFERENCE_MODEL + SHARED_UI + REFERENCE_UI
 
 
-def build(rows, *, reference=False):
+def build(rows, *, reference=False, reference_export=None):
     validate(rows)
     payload, templates = [], []
     for i, row in enumerate(rows):
@@ -586,6 +594,10 @@ def build(rows, *, reference=False):
     data = json.dumps(payload, ensure_ascii=True).replace("<", r"\u003c").replace(">", r"\u003e").replace("&", r"\u0026")
     content = f'<script type="application/json" id="data">{data}</script>\n' + "\n".join(templates)
     script = REFERENCE_SCRIPT if reference else SCRIPT
+    if reference_export is not None:
+        if not reference:
+            raise ValueError("Custom export identifiers require a reference trial")
+        script = reference_model(*reference_export) + SHARED_UI + REFERENCE_UI
     digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
     return (PAGE.replace("@INTRO@", REFERENCE_INTRO if reference else RECALL_INTRO)
             .replace("@HINT@", REFERENCE_HINT if reference else RECALL_HINT)
