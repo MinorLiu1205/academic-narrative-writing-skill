@@ -1,0 +1,34 @@
+{
+  "S1": {
+    "A": "release",
+    "B": "base"
+  },
+  "S2": {
+    "A": "base",
+    "B": "release"
+  },
+  "S3": {
+    "A": "base",
+    "B": "release"
+  },
+  "S4": {
+    "A": "release",
+    "B": "base"
+  },
+  "S5": {
+    "A": "base",
+    "B": "release"
+  },
+  "S6": {
+    "A": "release",
+    "B": "base"
+  },
+  "S7": {
+    "A": "release",
+    "B": "base"
+  },
+  "S8": {
+    "A": "base",
+    "B": "release"
+  }
+}

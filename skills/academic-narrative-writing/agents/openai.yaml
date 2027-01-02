@@ -1,6 +1,6 @@
 interface:
-  display_name: "Academic Narrative Writing v2.5.0"
-  short_description: "中英文学术写作与审阅，解释证据与研究价值，核实方法和人机分工，守住修订范围"
+  display_name: "Academic Narrative Writing v2.6.0"
+  short_description: "中英文学术写作、图文审阅和审稿回复，提炼科学判断，核对证据与实改范围，不代替同行裁决"
   default_prompt: "请使用 $academic-narrative-writing 按本次授权处理稿件，从研究问题和实际记录判断证据能说明什么，让同行读懂关键操作、研究发现及其意义。"
 policy:
   allow_implicit_invocation: true

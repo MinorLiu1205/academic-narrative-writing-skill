@@ -1,5 +1,12 @@
 # 版本变更
 
+## 2.6.0 · 2027-01-02 · 让比较回答问题
+
+- [入口](SKILL.md)和[主动判断](references/scientific-judgment.md)按读者能否作答取舍解释，保留有作用的转折、比较和明确结论。
+- [科学叙事](references/narrative-logic.md)从已经读懂结果的同行出发，核查引文和参照、反向发现的分量与启发、研究承诺和独立延伸。增加 argument 专题。
+- [图件](references/results-reporting.md#图中的关系能否成立)把连线、排列和图例还原成可核对的判断。[回复](references/genre-profiles.md#回复审稿人并回查修订稿)区分关切与建议，逐项回查稿件。新增 response，保留 review 的审阅边界。
+- 补充[跨学科示例](references/before-after-examples.md#同一组事实该写到哪里)和 28 个写作委托。继承 143 题及独立追问。只用虚构题材。补齐例题依据，按原问题复查结尾。按需读取工具兼容 CRLF 换行。
+
 ## 2.5.0 · 2026-12-30 · 科学解释、方法透明度与研究价值
 
 - [主动判断](references/scientific-judgment.md)先辨明要回答的问题。按用途整合证据，逐项解除限制试推，检验强对照取得相同结果后还可成立的价值。

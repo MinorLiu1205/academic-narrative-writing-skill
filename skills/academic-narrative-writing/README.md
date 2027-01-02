@@ -1,21 +1,26 @@
-# academic-narrative-writing · v2.5.0
+# academic-narrative-writing · v2.6.0
 
 中英文研究论文、方法与理论论文、综述、图表、学术审阅、基金、方案、翻译及审稿回复。对复杂材料独立提炼发现、回查反例和跨节依据。只依可取得的材料作判断，不代替外部核验或研究者的决策。
 
 ## 安装和确认
 
-从[正式发布页](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/tag/v2.5.0)取得 ZIP 与外层 SHA256SUMS.txt，在同一目录运行下列命令。解压到空目录，不把旧版混入新版。
+从[正式发布页](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/tag/v2.6.0)取得 ZIP 与外层 SHA256SUMS.txt，在同一目录运行下列命令。解压到空目录，不把旧版混入新版。
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
-unzip academic-narrative-writing-public-v2.5.0.zip
+unzip academic-narrative-writing-public-v2.6.0.zip
 cd academic-narrative-writing
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-将整个目录放在客户端支持的一个技能根目录下。原有同名目录先完整移至搜索范围外的备份位置，并保存旧配置。检查项目内是否另有锁定版本。重新发现后从新的会话选择 `$academic-narrative-writing`，确认入口为 v2.5.0，再用虚构材料试写。文件校验、目录发现和实际写作分别检查。回退时移出本版，放回完整旧包并核对相关版本设置。其他工具可手动读取入口及所指资料。
+将整个目录放在客户端支持的一个技能根目录下。原有同名目录先完整移至搜索范围外的备份位置，并保存旧配置。检查项目内是否另有锁定版本。重新发现后从新的会话选择 `$academic-narrative-writing`，确认入口为 v2.6.0，再用虚构材料试写。文件校验、目录发现和实际写作分别检查。回退时移出本版，放回完整旧包并核对相关版本设置。其他工具可手动读取入口及所指资料。
 
 ## 如何调用
+
+观点稿用 `argument` 检验比较本身能否给出答案。讨论用 `discussion`，涉及文献和参照再加 `sources`。图件用 `figures` 查连线、布局和正文分工。审稿回复用 `response` 核实批评、建议和实际改动，审阅别人的稿件用 `review`。这些操作不运行统计检验，不代画图，也不会自行修改或提交文稿。
+
+> 请使用 $academic-narrative-writing，按审稿来函和已确认的改稿拟答。哪些关切已经有图表可以回答？哪些说法现在还不能写成已完成？只交回复草案。
+
 
 短任务先分清权限，复杂稿件可按[独立阅读](references/reader-review.md)选择一次有具体目的的复核。无需额外模型、外部账号或联网。多人分工取决于宿主和材料权限，单人复读及模型评阅均不能代替真正的同行判断。
 
@@ -49,4 +54,4 @@ python3 scripts/read_sections.py results-reporting 1
 
 ## 检验与许可
 
-包内提供[143 题](tests/writing-prompts.md)与[对应判据](tests/acceptance-cases.md)。写作时不给判据，96B 单独追加。原 125 题、新增 18 题与匿名评阅见[验收记录](https://github.com/MinorLiu1205/academic-narrative-writing-skill/blob/v2.5.0/VALIDATION.md)。[版本变化](CHANGELOG.md) · [CC BY 4.0](LICENSE) · [署名](ATTRIBUTION.md)。
+包内提供[171 题](tests/writing-prompts.md)与[对应判据](tests/acceptance-cases.md)。写作时不给判据，96B 单独追加。原 143 题、新增 28 题与匿名评阅见[验收记录](https://github.com/MinorLiu1205/academic-narrative-writing-skill/blob/v2.6.0/VALIDATION.md)。[版本变化](CHANGELOG.md) · [CC BY 4.0](LICENSE) · [署名](ATTRIBUTION.md)。

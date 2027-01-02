@@ -15,6 +15,8 @@ RULES = {
     'polish': [('genre-profiles','先确定可以改什么')],
     'review': [('genre-profiles','先确定可以改什么')],
     'revision': [('genre-profiles','先确定可以改什么')],
+    'argument': [('narrative-logic','让比较承担推论')],
+    'response': [('genre-profiles','先确定可以改什么'),('genre-profiles','回复审稿人并回查修订稿')],
     'abstract': [('narrative-logic','摘要和引言各自回答什么')],
     'intro': [('narrative-logic','引言让读者看见研究为什么值得做')],
     'sources': [('narrative-logic','让相关研究承担明确的论证任务'),('narrative-logic','多项证据能把问题回答到哪一步')],
@@ -30,7 +32,7 @@ RULES = {
     'comparison': [('results-reporting','多个比较怎样读得清'),('results-reporting','从统计结果回到所测对象'),('narrative-logic','逐句判断关系')],
     'exception': [('results-reporting','异常发生在哪里，改变了什么判断')],
     'stages': [('results-reporting','不同证据能说多远'),('results-reporting','多阶段研究怎样承接')],
-    'figures': [('results-reporting','正文与图表如何分工')],
+    'figures': [('results-reporting','图中的关系能否成立'),('results-reporting','正文与图表如何分工')],
     'discussion': [('narrative-logic','讨论要解释结果改变了什么'),('narrative-logic','多项证据能把问题回答到哪一步')],
     'synthesis': [('narrative-logic','多项证据能把问题回答到哪一步')],
     'flow': [('narrative-logic','逐句判断关系'),('narrative-logic','从一段读到下一段')],
@@ -45,7 +47,7 @@ def section(name, title):
     path = reader.references().get(name)
     if not path:
         raise ValueError('missing reference: '+name)
-    text = path.read_bytes().decode('utf-8')
+    text = path.read_bytes().decode('utf-8').replace('\r\n', '\n')
     if title is None:
         return text
     parts = re.split(r'(?m)(?=^## )', text)

@@ -1,4 +1,4 @@
-# 编辑判断示例 · v2.5.0
+# 编辑判断示例 · v2.6.0
 
 以下研究、文献、数字和图表均为虚构。例句只处理眼前的问题。换了材料、写作位置或修改权限，判断也可能改变。不要把示例中的事实、句式或段落顺序移入稿件。
 
@@ -355,3 +355,69 @@ The exception limits the scope of the first sentence. Repeating the median trend
 > We used the region names from the atlas. The model proposed a label for each photograph. A curator examined the original objects for the 12 disputed photographs and assigned the labels used in the analysis. For the remaining photographs, we used the model’s labels without review.
 
 若分区影响比较，还需据记录说明边界如何划定，核实谁判定有争议。片段未交代模型版本和输入设置，不能凭这一段声称方法可复现。
+
+## 同一组事实该写到哪里
+
+以下为独立虚构的编辑练习。对照中的意图说明留给作者，不进入论文。
+
+### 一句比较可以同时交代事实和判断
+
+原稿写“总体的完备性与个人的充分性属于不同层次”。读者看不出谁还缺什么。若只报两所学校各发出 24 张餐券，问题仍然存在。
+
+**观点稿**　两所学校各有 12 名学生，各发出 24 张餐券。甲校每人两张。乙校有八人各领三张，另外四人一张也没拿到。按人均发券量，两校都是两张。
+
+**若委托是评价每人至少一张的目标**　甲校 12 人都领到了餐券，乙校却有 4 人没有领到。乙校人均也发了两张，仍未达到全员覆盖的目标。
+
+**译写**　Both schools issued two meal vouchers per pupil on average. At one school every pupil received two. At the other, eight of the twelve received three each, leaving four with none.
+
+前一段可让读者自己发现人均数掩盖了什么。考核稿要把谁达标写明。若讨论实际用餐，还缺使用记录。
+
+### 讨论何时多回答了一件事
+
+结果写“连续称重和闭馆称重测得的净失水量相同。连续记录还显示，午后补水前，三盆植物曾低于设定的最低盆重”。讨论原稿改称连续称重“更全面地揭示了变化过程，未来还要扩大研究”，读完仍只知道多记了几次。
+
+**改后**　闭馆时的盆重可以用来核对一天的净变化。但如果温室需要在盆重跌破下限时启动补水，午后加进去的水会掩盖当天早些时候出现的缺口。要评价这样的提醒是否有用，关键的比较是提醒能否赶在人工补水之前发出。
+
+所问若只涉及日净变化，结果已经回答。若声称已及时提醒，必须有真实的提醒记录。新评价问题不能替代原有承诺。
+
+### 引文是否能区分两种读法
+
+原稿写“档案委员会核定了 800 件藏品，标准可靠”。记录表明委员会依据登记卡定类，检索程序也按登记卡字段分类。逐件比对的记录显示，两方对其中 784 件的分类一致。
+
+**改后**　检索程序对 800 件藏品中的 784 件给出了与委员会相同的类别。两方均依据登记卡。卡上若记错了产地，即使分类完全一致也发现不了这类错误。
+
+**Discussion**　This comparison tests whether the catalogue can be indexed as the panel classified it. Detecting a mistaken place of origin would require evidence beyond the register both used.
+
+若用文献介绍登记卡的字段，只需引出相应定义。若另有两个网站转引此次比较，独立比较仍只有一次。
+
+### 低确定性发现的用途
+
+原稿写“海岸站与内陆站结论相反，尚待更多数据”。主要资料来自 40 个内陆站，换罩后雨量计的平均偏差减小。同一海岸站的两场大风雨中偏差却增大。
+
+**改后**　换罩后，40 个内陆站的平均偏差减小。海岸站只有两场记录，偏差都增大了。两场雨都伴有强风。若要判断强风下是否仍有改善，可以在同一地点让两种罩具同时受雨，再按风速比较偏差。
+
+风速与地点同变，不能据此把差异归因于风，也没有依据把两场记录写成普遍的沿海效应。
+
+### 图和回复要分别经得起复查
+
+原图把样品编号、自动匹配和人工核准三列平行排列，末两列等高同色。自动匹配有 30 个候选，只有 6 个经核准。另一项研究从馆藏抽查 12 件。原图末尾还画了从核准到抽查的箭头。
+
+**改图意见**　沿同一个已核准编号标出它在 30 个候选和 6 个核准项中的位置，另外 24 个标为未获核准，不推断是否逐个看过。将馆藏抽查另列，注明抽样来源，撤去核准指向抽查的箭头。若无编号对照，改画集合数量，不编造个体路径。
+
+审稿人建议请第二位专家投票，以确定是否遗漏。现有表 2 和表注列出六个核准项，交代只核了候选，无未入选对象的复查。原回复说已证实没有遗漏。
+
+**Reply**　A second vote on the proposed matches could help resolve disagreements about those pairs. It would still leave objects outside the candidate list unexamined. Table 2 identifies the six confirmed matches among 30 proposals. We cannot estimate how many matches the search missed.
+
+若稿件已经宣称检全，表注再完整也不能抵消错误主张。须核对稿件实际改动后才可在回复中称已更正。
+
+### 批评成立时先看错话出现在何处
+
+馆方确认未记录游客实际带车情况，研究团队也未作现场观察。作者的内部拟答把“设计时允许游客带自行车”写成“已见游客带车入馆”。若这句话从未交给评审，直接答复即可。
+
+*The policy permits bicycles. We did not record whether visitors brought them into the museum.*
+
+若原文确实误报，且已在修订稿第二段改成制度允许，则要承认并定位。
+
+*We incorrectly described permission as observed use. The second paragraph now reports what the policy allows. We have no observations of bicycle use in the museum.*
+
+若记录尚未取得，连“没有做过记录”也不能由此推断。所需区分取决于来函、记录和手稿的可核范围。

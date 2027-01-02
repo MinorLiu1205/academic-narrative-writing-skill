@@ -1,15 +1,19 @@
 """Verify structure and optionally rebuild the ZIP. Writing is evaluated separately."""
 import argparse
 import hashlib
+from io import BytesIO
 from pathlib import Path
 import re
 import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "academic-narrative-writing"
 SKILL = ROOT / "skills" / NAME
-VERSION = "2.5.0"
+VERSION = "2.6.0"
+V250 = "ef955fa69ab92dd85d4360b7900635ef8a1aa5fb"
 V241 = "e0de440ce8bfa9cdfebdeef0cd3274e189b8780c"
 V240 = "dee339acf4682430517bfe7b54fb67865641f215"
 V230 = "963b61345407cab7eb03c74e02a035a0d492fc9a"
@@ -67,8 +71,14 @@ def check_cases():
         check(released[:len(inherited)] == inherited, stem + " changes to v2.4.0 item")
         check(released[:len(previous)] == previous, stem + " changes to v2.2.1 item")
         order.extend(map(str, range(126, 144)))
-        current = entries(page.read_text(encoding="utf-8"), order, stem)
-        check(current[:len(released)] == released, stem + " changes to v2.4.1 item")
+        baseline = at_commit(V250, rel).decode()
+        previous = entries(baseline, order, stem + " v2.5.0")
+        check(previous[:len(released)] == released, stem + " changes to v2.4.1 item")
+        order.extend(map(str, range(144, 172)))
+        current = page.read_text(encoding="utf-8")
+        entries(current, order, stem)
+        check(current.startswith(baseline.replace("v2.5.0", "v" + VERSION, 1).rstrip() + "\n"),
+              stem + " changes to v2.5.0 text")
     for first, last in ((1, 36), (37, 72), (73, 96)):
         data = (ROOT / "validation" / f"answers-{first:02d}-{last}.md").read_bytes()
         ids = re.findall(r"^## (\d+B?) *$", data.decode(), re.M)
@@ -85,7 +95,7 @@ def check_cases():
         check(re.findall(r"^## ([TH]?\d+) *$", body, re.M) == order.split(), filename)
     record = (ROOT / "validation" / "review.md").read_text(encoding="utf-8")
     check(re.findall(r"^\| (\d+) \|", record, re.M) == [str(i) for i in range(1, 97)], "review")
-    print("Inherited 125 cases plus a separate follow-up 96B. Added 18.")
+    print("Inherited 143 cases plus a separate follow-up 96B. Added 28.")
 
 
 def headings(path, expected):
@@ -333,11 +343,46 @@ def check_run(group):
     print("v2.4.0",group.name,decisions.count("pass"),"pass",decisions.count("revise"),"revise")
 
 
+def check_v250():
+    """Run the original verifier on its own package, scripts and frozen records."""
+    skill = SKILL.relative_to(ROOT).as_posix()
+    records = "validation/v2.5.0"
+    scripts = ["validation/" + name + ".py" for name in
+               ("verify_v250", "comparison250", "comparison", "reader_trial")]
+    data = subprocess.check_output(
+        ["git", "archive", "--format=zip", V250, skill, records, *scripts], cwd=ROOT)
+    # The original verifier calls git show for v2.4.1. Keep its working
+    # directory inside this checkout so those historical reads still work.
+    with TemporaryDirectory(dir=ROOT / "validation") as tmp:
+        snapshot = Path(tmp)
+        with zipfile.ZipFile(BytesIO(data)) as source:
+            source.extractall(snapshot)
+        folder = ROOT / records
+        index = folder / "reviewed.sha256"
+        check(folder.resolve() == folder, folder)
+        paths = list(folder.rglob("*"))
+        check(not any(path.is_symlink() for path in paths), "linked v2.5.0 record")
+        check(index.read_bytes() == (snapshot / records / index.name).read_bytes(), index)
+        verify_lines(index, folder, [path.relative_to(folder).as_posix() for path in paths
+                                     if path.is_file() and path != index])
+        payload = snapshot / skill
+        names = [p.relative_to(payload).as_posix() for p in payload.rglob("*") if p.is_file()]
+        names.remove("SHA256SUMS.txt")
+        check(len(names) == 24, "v2.5.0 payload")
+        verify_lines(payload / "SHA256SUMS.txt", payload, names)
+        subprocess.run([sys.executable, "-B", "-E", "-s", "-c",
+                        "import verify_v250; verify_v250.check_current()"],
+                       cwd=snapshot / "validation", check=True)
+
+
 def content():
     manifest = at_commit(V221, (SKILL / "SHA256SUMS.txt").relative_to(ROOT)).decode()
     expected = {line.split("  ", 1)[1] for line in manifest.splitlines()}
     check(len(expected) == 22, "payload count")
     expected.update(["scripts/route.py","references/reader-review.md"])
+    released = at_commit(V250, (SKILL / "SHA256SUMS.txt").relative_to(ROOT)).decode()
+    check(expected == {line.split("  ", 1)[1] for line in released.splitlines()},
+          "v2.5.0 payload names")
     files = {}
     check(SKILL.resolve() == SKILL, "linked skill directory")
     for path in sorted(SKILL.rglob("*")):
@@ -355,6 +400,9 @@ def content():
             check(("v"+VERSION).encode() in data[:240], rel)
     for name in ("SKILL.md", "agents/openai.yaml", "README.md", "ATTRIBUTION.md", "CHANGELOG.md"):
         check(VERSION.encode() in files[name][:500], name)
+    check(f'  version: "{VERSION}"'.encode() in files["SKILL.md"].splitlines(), "skill metadata")
+    check(f'  display_name: "Academic Narrative Writing v{VERSION}"'.encode()
+          in files["agents/openai.yaml"].splitlines(), "display version")
     for name in ("SKILL.md", "references/style-charter.md", "references/scientific-judgment.md"):
         check(len(files[name]) < 6500, name)
     check_specialties(files)
@@ -419,9 +467,9 @@ def check_references(files):
         if path.suffix != ".md":
             continue
         for url in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
-            if url.startswith(("https://", "http://", "#")):
+            if url.startswith(("https://", "http://")):
                 continue
-            target = (path.parent / url.split("#")[0]).resolve()
+            target = path if url.startswith("#") else (path.parent / url.split("#")[0]).resolve()
             scope = SKILL if SKILL in path.parents else ROOT
             check(target.is_file() and scope in target.parents, f"{path.name} -> {url}")
             if "#" in url:
@@ -436,7 +484,7 @@ def archive(directory, files):
     target = directory / f"{NAME}-public-v{VERSION}.zip"
     with zipfile.ZipFile(target, "w", zipfile.ZIP_STORED) as z:
         for rel, data in sorted(files.items()):
-            info = zipfile.ZipInfo(NAME + "/" + rel, (2026, 12, 30, 0, 0, 0))
+            info = zipfile.ZipInfo(NAME + "/" + rel, (2027, 1, 2, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             z.writestr(info, data)
@@ -462,8 +510,11 @@ if __name__ == "__main__":
     check_v240()
     from verify_v241 import check_v241
     check_v241(V241)
-    from verify_v250 import check_current
+    check_v250()
+    from verify_v260 import check_current
     check_current()
+    import confirmation260
+    confirmation260.check()
     check_references(bundle)
     check((SKILL / "SHA256SUMS.txt").read_bytes() == bundle["SHA256SUMS.txt"], "inner SHA256SUMS")
     if args.build:

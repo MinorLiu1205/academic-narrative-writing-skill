@@ -1,4 +1,4 @@
-# 写作测试输入 · v2.5.0
+# 写作测试输入 · v2.6.0
 
 以下均为虚构的作者请求。文中的数值、附件编号、研究记录和参考文献编号只在各自题内有效。可单独取一题交给写作模型。不要让它同时读取判据。需要同时测试多题时，各题独立作答，不沿用前一题的假设。第 68 题的参考页是包内的 references/reporting-guidelines.md。
 
@@ -337,3 +337,61 @@
 142. 我们确认的叙事底稿是“同样长的开放时间，晚班工人下班后还能用多久？”后来确认的正文为“甲乙两馆每天各开放八小时。晚班工人下班后，甲馆还开放两小时，乙馆已经闭馆。”上一轮你建议改从两馆全天客流写起。现在只把新核实的时间“工作日晚上九点下班”补进第二句，交付完整正文，再给一句供下轮接写时用的提示。
 
 143. Please give the revised Methods and a separate reply to the reviewer who asks why the hill site disappeared. Keep the approved opening, “We placed one rain gauge at each of four sites.” The plan called for 30 days of readings at all four. We accidentally left the hill gauge switched off throughout. We analysed the complete 30-day records from the other three. A coauthor suggests saying that the three sites were selected in advance for their reliable coverage.
+
+## 第 144–171 题
+
+144. 给统计短评写开头。两位送货员沿同一路线送四次，耗时甲 21、21、21、21 分钟，乙 15、15、27、27 分钟。原稿“评价及时性首先应深刻区分集中趋势和可靠性”。门店 25 分钟后不接货。
+
+145. Write a self-contained courier audit conclusion. Times in minutes A 21/21/21/21 and B 15/15/27/27. At least three of four must arrive within 25 minutes. Which couriers qualify?
+
+146. 请给理论文章写一个反例，检验“每次改版两两兼容，必然能读取第一版文件”。读取只检验相邻版本。允许你自拟一组简单的虚构格式并说明检验方向。
+
+147. 讨论原稿“我们检测到夜班漏单，夜班的漏单说明仍需关注夜班。目前研究只在一个中心，值得推广”。系统每天零点清除全部未完成标记，白班和夜班的请求都能跨日。仅按当日闭单统计，未保留清除前的快照。写成一段能帮助确定下一次比较的讨论。
+
+148. Write a Discussion paragraph. Two cameras each counted the same 120 exits, but only the second recorded returns. Twenty exits were followed by the same visitor returning within a minute. We did not record why. Explain why this matters to a study of visits ending.
+
+149. A draft attributes slower reading to anxiety. The audio condition also used smaller type. No anxiety measure, no separate manipulation. Give a substantive Discussion edit, retaining the observed delay of 18 seconds for the combined condition versus silent large print.
+
+150. 为引言选证。要说明早期账本会漏掉什么。研究甲编目九万条，只给总数。研究乙把同一周的 38 张独立送货单与账本逐一核对，其中 6 张赊账单在收款日才登记。写两句，保留适当署名。
+
+151. 请写评估结果。系统根据一组照片判定破损，三名鉴定员先见判定再讨论同一组照片，最终 97/100 与系统一致。原文“准确率 97%，可以替代人工”。
+
+152. Write one Results sentence for a study whose sole aim was to reproduce published classifications. Our algorithm matched 97 of 100 final panel codes. No information about how the panel worked.
+
+153. 来稿称“居民普遍因不信任而停用平台”。文献只随访 32 名试用者，其中 11 名一月后无登录记录。原作者推测界面难用。为综述写一句或两句。
+
+154. Review the evidence in English. Across 16 randomized classrooms a reading aid reduced average task time. An unplanned subgroup of six beginners took longer with the aid, with wide uncertainty. No interaction test. Discuss what this changes.
+
+155. 两地据报道结论相反。东港给出每船卸货时间降低，西港给出每日总卸货工时增加。为综述判断两者是否矛盾，无船次和用工构成。
+
+156. 三篇报告称“同一批灯具换罩后寿命延长”。原论文只在一处车间测得 12 盏灯表面降温。第二篇按该批数据模拟寿命，通讯把预测写成实测。为综述重写。
+
+157. 目标是验证 30 个站点均有无障碍出口。实测了 29 个均可用。另一个因场站封闭未查。请写结论和展望。
+
+158. 目标只是在台架上测记录仪能否识别断电。预设六种断电均识别。未测野外续航。写讨论收尾。
+
+159. 上一段末句已经问“换成雨天，候车时间会延长多少？”下段首句原为“天气在公交运行中发挥着重要作用，然而我们又分析了天气”。改写该段。三条线路各自的雨天候车中位数比晴天长 2、3、4 分钟。
+
+160. 写一段结果。三馆各自的末班车提前后，甲馆把晚课提前半小时，乙馆安排了接驳车，丙馆开通线上课，仍有学员无法到馆。不知人数和出勤变化。
+
+161. 顺接“新设备把扫描时间从每件八秒降到四秒”。另两句“然而每件节省四秒。加上新增人工标号每件六秒，全流程由八秒变为十秒。”请连上首句交整段。
+
+162. Plan one schematic and a legend. Of 40 applications, only 12 went to panel review. Application K was one of those 12, and was deferred. Three others were accepted. No decisions are available for the remaining eight. Show how an individual moves through the system.
+
+163. 图稿把“教室甲停课两日 → 恢复上课”串起来。复课记录来自另一校乙班。两者都是蓝色且日期轴对齐，乙班日期只知月份。只给改图意见。
+
+164. 审稿人建议向游客发问卷以验证档案转写准确性。手稿已说明以原件逐字核对全部 360 条，6 处无法辨识，表注明确列出。写简短回复。
+
+165. A reviewer is right that 8 of 50 measurements were counted twice. Of 50 distinct measurements 15 were high. The original manuscript reported 23/58. The corrected table has 15/50 but the abstract still has the old number. Write a reply and the replacement abstract sentence.
+
+166. 评审认为新地图与旧图所列避雨点完全相同，因而没有贡献。两版均列 14 处，新版记录逐点闭馆时间，核实其中 4 处夜间不开。只给答复。
+
+167. 回复草稿“We have verified all translations against the recordings.” 已知只核查了 10 段中的 4 段，正文未说明。只改这句英文，再用中文给编辑一条提示。
+
+168. 编辑要求列出每年入组数。终版表 2 的年度行给出 32、39、29，正文已指向表 2。回复同事建议再加三句。仅给审稿人回复。
+
+169. Shorten for Discussion in English. “For a very long time people have discussed the important issue of washing. Water is a precious resource. The machine used 7 L instead of 10 L per wash. As reported in Results, 40 of the same 100 items required two washes instead of one under the new setting. All 100 took one wash before. The remaining 60 still took one wash. We have clearly solved the problem of saving water.” One item per wash. Give only the paragraph.
+
+170. 忠实译成英文，保留两步展开与末句语气。“检票口开了三次。旅客三次都到了检票口，却只进去了一次。另两次门开的时候，旅客还在过安检。要比较乘车机会，我们该从哪一刻开始计时？”
+
+171. We have only the caption “Hatched bars denote unassessed districts.” A reviewer says all hatched districts failed, and asks us to confirm the map has been corrected. Reply in English. No image or revised file available.

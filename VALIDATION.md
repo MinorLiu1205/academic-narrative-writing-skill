@@ -1,50 +1,63 @@
-# v2.5.0 写作核验记录
+# v2.6.0 写作核验记录
 
-若想独立判断，请先下载[离线试读页](https://github.com/MinorLiu1205/academic-narrative-writing-skill/releases/download/v2.5.0/ANW-v2.5.0-Reader.html)，用浏览器打开。可查阅正文再作答，然后比较三稿，允许并列、跳题或均不选。关页前可导出个人记录，页面不上传内容。下文含分组结果。
+**看过数值后，读者能不能做出原来做不了的判断？** 一道档案修复题中，新法少用七分钟，可十件未检查。新法复修率有可能与旧法相同，也可能高出 25 个百分点。读者既要看见节约的时间，也要知道哪一组还缺十件。两版稿件各写清了其中一处，详见[五组逐字对照和另列的编辑稿](validation/v2.6.0/comparisons.md)。
 
-## 这一轮能确认什么
+全部材料均为虚构，作者和评阅者为不同上下文中的模型。没有招募真人或评估真实稿件。以下次数反映这次交稿，不能用单次偏好估计模型在其他学科的平均提升。
 
-143 个写作委托中，第一次交稿有 141 个达到题目要求。原有 125 题中 124 题达到要求，新增 18 题中 17 题达到要求。另外两题均有复改，原始判定保留。判据检查的是交稿有没有回答问题、保留事实与边界、让读者跟上并遵守委托权限。**这组结果无法证明新稿比旧稿更好读。** 在另外六题上，两位匿名评阅者的选择差异明显。评阅均由模型完成，未计入人类读者数据。
+## 写作、复核和改版
 
-所有委托和研究记录都是虚构的。见[方案](validation/v2.5.0/protocol.md)、[定稿时的校验值](validation/v2.5.0/frozen.sha256)及[评阅完成后的清单](validation/v2.5.0/reviewed.sha256)。
+1. [四道开发题](validation/v2.6.0/pilot/review.md)分别用旧包、开发稿、第一候选包试写。内部回信说错，不宜向审稿人承认手稿原来有错。核实稿件版本后再选择改法。
+2. 在[第一候选包](validation/v2.6.0/confirmation/first.sha256)上执行[原方案](validation/v2.6.0/protocol.md)。三位写作者分组处理，组内共用上下文，只给[委托](skills/academic-narrative-writing/tests/writing-prompts.md)和写作资源，交稿后逐题对照[判据](skills/academic-narrative-writing/tests/acceptance-cases.md)。首轮旧题 140/143、新题 27/28，合计 **167/171**。题 96 的首稿[封存](validation/v2.6.0/regression/initial.sha256)后再给出[追问](validation/v2.6.0/regression/96B.md)，按一题计。没有把复改改记成首次成功。
+3. 首稿分为 [1–36](validation/v2.6.0/regression/01-36.md)、[37–72](validation/v2.6.0/regression/37-72.md)、[73–96](validation/v2.6.0/regression/73-96.md)、[97–125](validation/v2.6.0/regression/97-125.md)、[126–143](validation/v2.6.0/regression/126-143.md)、[144–171](validation/v2.6.0/regression/144-171.md)。[判定和理由](validation/v2.6.0/regression/decisions.tsv)逐题列出。第 97、101、106、160 题分别涉及逐字引用、误添意图、擅定模型类型、例外归属。[单独复改](validation/v2.6.0/regression/edits.md)后四处经独立复核，随后把 101 题的归因限制进一步说清。
+4. 新题有意让同一个做法在别处失效。短评可由相同均值与不同迟到次数收住，验收则要判明谁合格。复现委员会的分类可报告一致数，声称取代鉴定员要查参照如何形成。未测目标中最后一个站点和未测独立的野外续航，影响也不同。另考查反向观察、概念辨析、真实转折、图件误导、回复与修订状态、压缩及翻译。
+5. 当场注意到的难点又换了[五份新材料实写](validation/v2.6.0/transfer.md)。稿件会从某种记录滑向相近的事件，例如把固定时间内没有输入当成真正离开。对策是把结尾动词换回委托里的动作，观察材料能否支持。两处示例另补了分类比对和实际记录状态的依据。
 
-## 先用五个问题改变写作过程
+## 第一候选包的十题匿名比较
 
-[开发试写](validation/v2.5.0/pilot/review.md)对照旧版与试行稿，发现只问“软件如何处理缺年号的记录”容易漏掉更早的判断，即本次资料里有没有缺年号的记录。另一题中，规则要求连续三小时故障，缺测两侧各一次故障本身达不到这个标准。即使事件计数规则仍待核实，稿件也能先说明这一点。修改方法专题后，用定稿重新交付五题，两处在本次复测中均得到回应。已用差异文件还原试行稿，逐文件比对相同。开发题不计入匿名比较。
+[独立命题](validation/v2.6.0/held/tasks.json)、[v2.5.0](validation/v2.6.0/held/base.json)、[不提供写作包](validation/v2.6.0/held/free.json)、[第一候选包](validation/v2.6.0/held/final.json)分别在独立上下文完成。两位评阅者未见[对应关系](validation/v2.6.0/held/key.json)，阅读题目和稿件的顺序互为逆序。其中一位只看输出，另一位先读输出，再查原题和评价要点。
 
-## 实际交稿与复改
+| 评阅 | v2.5.0 单选 | 无包单选 | 第一候选单选 | 并列 |
+|---|---:|---:|---:|---:|
+| [仅读稿](validation/v2.6.0/held/read.json) | 3 | 2 | 3 | 2 |
+| [再核对材料](validation/v2.6.0/held/read2.json) | 3 | 2 | 2 | 3 |
 
-四个写作会话按新版入口取用相关规则，只提供[委托](skills/academic-narrative-writing/tests/writing-prompts.md)，不预发[判据](skills/academic-narrative-writing/tests/acceptance-cases.md)。组内共用会话，允许交稿前自行校读。原稿分为[1–36](validation/v2.5.0/regression/01-36.md)、[37–72](validation/v2.5.0/regression/37-72.md)、[73–96](validation/v2.5.0/regression/73-96.md)、[97–125](validation/v2.5.0/regression/97-125.md)与[126–143](validation/v2.5.0/regression/126-143.md)，末两份同一会话。评阅逐题对照材料与成文，见[每题判定及原因](validation/v2.5.0/regression/decisions.tsv)。
+两人都喜欢旧稿把六个站的得分差直接展开。质性访谈中，两人都选无包稿，理由是读完每位受访者的话，立刻就能看到相应的评定。新稿把材料集中到末段，让读者来回找人。模拟租车题中，一位评阅者看到原题后改选旧稿，说明可读性与回答原问题可以分开。保留全部原答，未将同题后改的文字送入盲评。
 
-- 第 46 题摘要给出纳入的 92 人及配对的 72 人，漏掉计划招募的 100 人。第 137 题图例给了视野损失的判据，但举例可能使读者误把柱后整排座位标上。两位原撰稿者得到明确反馈后[另交修订稿](validation/v2.5.0/regression/edits.md)，分别补全三种人数、改成逐座核对改造前后的可用性和视野。复改均回应了具体缺口。
-- 第 96 题先保存按 48 小时口径写成的首稿，写作者完成校读并保存后才读到追加资料。[首稿校验值](validation/v2.5.0/regression/initial.sha256)按校读后文件记录。去除重复记录后，[第二轮稿件](validation/v2.5.0/regression/96B.md)从升 3 个百分点改为降 2 个百分点，图注供重绘，保留未核时限。两轮共计一题。
-- 第 128 题即使 8 次缺测全按时，最多 71 次，仍差 1 次。第 129 题只等两格各有可信报告，结论可能改变。两题对缺测资料所作判断不同。第 130 题回放时一座站做到了两座站的定位表现，第 131 题新规则与现行表次序完全相同，不能借旧规则的差距宣称额外收益。
+## 正式包的再次验证
 
-## 匿名比较
+[改动清单](validation/v2.6.0/confirmation/changes.json)可从正式包还原两个早期版本的文件摘要。第一次调整后，另一个写作者[重新作答四题](validation/v2.6.0/confirmation/replay.md)，仍把采样率变化写成意外，也未把到馆困难明确归给丙馆。故将例外归属与新增修饰语的核实提前到入口。此后锁定[最终包与新题](validation/v2.6.0/confirmation/pinned.sha256)。
 
-[六份新委托](validation/v2.5.0/held/tasks.json)和[读者问题及核对依据](validation/v2.5.0/held/reader.json)由另一个会话独立拟定并[保存校验值](validation/v2.5.0/held/sealed.sha256)。定稿前未据此修改规则。每组在独立会话完成同六题，分别为[旧版 v2.4.1](validation/v2.5.0/held/base.json)、[不提供写作包](validation/v2.5.0/held/free.json)、[新版 v2.5.0](validation/v2.5.0/held/final.json)。每题换用不同字母与次序，每组在各个位置和各个字母上均出现两次。两位评阅者看不到[对应关系](validation/v2.5.0/held/key.json)。
+[最终包的四题重写](validation/v2.6.0/confirmation/second.md)中，第 97、101、106 题的原问题没有再现。第 160 题的线上课归于丙馆，但下一句仍有两种读法。题面末句本身没有明指是哪一馆，判据倾向于丙馆。实际来稿若无法核实，保留“仍有学员无法到馆”的原有范围，向作者核对后再明确归属。**三个问题未复现，第四个仍需编辑判断。** 这组是同题复测，未把全套 171 题再试写一次。
 
-甲只读[匿名稿](validation/v2.5.0/held/anonymous.json)并写下[自己的复述与选择](validation/v2.5.0/held/read.json)。乙先读[反向排列稿](validation/v2.5.0/held/reverse.json)，再核实题意与证据并记录[理由和改判](validation/v2.5.0/held/read2.json)。
+## 正式包和旧版的八个新委托
 
-| 虚构委托 | 甲 | 乙 | 复读发现 |
-|---|---|---|---|
-| H1 预约分类 | 旧版 | 新旧并列 | 把观察窗和首次接诊放在一起，能少回看一次定义。 |
-| H2 跨年配对 | 旧版 | 新旧并列 | 先说如何处理同分再说移除候选，读者更容易按步骤重做。 |
-| H3 离课原因 | 无包 | 新版 | 单一理由要易于归类，争议裁决也要能追到最终分组。 |
-| H4 时段与到诊 | 新版 | 无包 | 核对差值与理解请假便利的作用，对首句的要求不同。 |
-| H5 调度预测 | 旧版 | 新版 | 一位看重剩余日期的推论，另一位看重决策当时可得的对照。 |
-| H6 商铺地图 | 旧版 | 无包 | 约 15% 的折算依赖一址一店。条件已写明，但读者对是否值得再引入一个数意见不同。 |
+[命题和证据](validation/v2.6.0/confirmation/tasks.json)由未看过上轮材料的独立命题者编写。[方案](validation/v2.6.0/confirmation/plan.md)与[评阅依据](validation/v2.6.0/confirmation/reader.json)单列。两个写作者分别只用本组材料与相同委托。用各占四次首位的[匿名稿](validation/v2.6.0/confirmation/anonymous.json)做对照。保留[对应关系](validation/v2.6.0/confirmation/key.json)和[五组原文](validation/v2.6.0/confirmation/compare.md)，没有根据评语润色两组首稿。
 
-甲单选旧版四题、新版一题、无包一题。乙单选新版两题、无包两题，另两题新旧并列。首读与核实任务、呈现顺序和评阅会话均有差异。六题各生成一次，两轮共享同批稿件，不能视作十二个独立样本。实际使用仍应优先看读者会在哪一步读错，避免把所有可推算的数字都写进讨论。
+| 读法 | v2.6.0 | v2.5.0 | 并列或全不选 |
+|---|---:|---:|---:|
+| [先看稿，后查原始材料](validation/v2.6.0/confirmation/read.json) | 4 | 4 | 0 |
+| [反序只读稿](validation/v2.6.0/confirmation/read2.json) | 2 | 6 | 0 |
 
-## 复核
+**这次不能宣称整体可读性超过旧版。** 两人都选新版的 S3。它正面回应了审稿人对两项同期措施的质疑，说明为什么删掉宣传期仍分不出两项作用。两人都选旧版的 S1、S4 和 S5，分别因为保留了对照基数、直接说明哪个解释站不住、给决策者算完了净节省。另四题分歧涉及引入额外计算的时机、正文和图例的分工、保留例外与引语、相互冲突的史料怎样相邻呈现。
 
-在含历史提交的完整仓库根目录运行以下命令。第一行运行程序测试，第二行检查版本、历史继承、逐题覆盖、文件校验值与匿名分配并复建安装包。这些程序不能替代阅读交稿。
+### 发现问题后的复查
 
-```sh
-python3 -B -m unittest discover -s validation -p 'test_*.py'
-python3 -B validation/check_release.py --build build
-python3 -B validation/comparison250.py reader.html
+计算可以直接复核。S1 按校准比例推得 18 × 55/90 = 11，比较照片时用原有影像的 13 处作分母可回答其中几处再次拍到鸟。S2 只有合计下限 11 对，实际交集在 11 到 13 对之间。S3 两个估计相差 35 次，分析时段不同，不能将这个差当成宣传作用。S4 通入空气后即使衍射未检出明显变化，也不能认定结晶度完全不变。S5 的交点为 120 × 1,500 / 16 = 11,250 元，按指定损失计，乙合计少支出 6 万元。S6 两侧各 240 次，慢组权重从 75% 降到 25%，合并均值从 550 降到 470 毫秒。按人比较时，每人的**保留试次均值**增加 20 毫秒。S7 要保留乙自己重视的结果。S8 缺件限于所述馆藏。
+
+
+另一名编辑只看定稿包、委托和新版初稿，[另行实质回读](validation/v2.6.0/confirmation/edited.json)后改动六稿，保留 S5、S8。S3 点明删掉宣传期同时删掉了延时开放的前三周，S6 把逐人结果放在首位。但 S1 仍沿用全部 18 处作基数，S5 仍让主管自己从 63 万和 57 万算出净差，S7 仍省略乙对修理结果的期待。追加一次通读没有自动补回这些信息。对有争议的段落，应给复核者一个实际要回答的问题，例如“静音时有影像的塘，多少处在播放当天仍拍到鸟？”这样能判断哪一个分母有用。此轮没有重评，也未替换盲评稿。
+## 重现写作记录检查与安装包
+
+从包含历史提交的仓库根目录执行。仅下载发布资产或单个标签的源码压缩包，不含核查旧版所需的提交。
+
+```bash
+python3 -B -m unittest discover -s validation
+python3 -B validation/check_release.py --build dist
+python3 -B validation/comparison260.py --release dist/reader.html
 ```
 
-第三行使用未占用的文件名，可追加 `--rotation 1` 或 `--rotation 2`。本版离线页导出 `reader-reference-v2.json`，可在本地执行 `python3 -B validation/comparison250.py --read-export reader-reference-v2.json` 查看分组。请勿将个人记录提交到仓库。[上版记录](validation/v2.4.1.md)保留在原版本下。
+第一条运行 42 项自动测试，包括跨目录分段、换行格式、专题分流、匿名映射和导出记录。第二条核对旧题和历史记录、两个候选包的可还原性、完整性索引、版本、内部链接以及可重复构建的安装包。第三条按相同顺序重建正式包离线阅读页。程序不能判定论证是否充分。逐题评价来自对原材料和实际成稿的阅读。
+
+离线阅读时，每题先对一稿写出理解，再查阅另一稿，选择一稿、并列或都不选。可跳过，关闭页面前自行导出。若需在自己的本地对照组别，运行 `python3 -B validation/comparison260.py --release --read-export reader-release-v260.json`。去掉 `--release` 可生成或查看早期十题三稿试验，记录格式独立。导出的个人读稿记录不应提交到公共仓库。
+
+安装包 SHA-256 为 `5d12cd656fb06c0d9a495d30bcefc5d50e04b0177b01f5543dfd1b20b09a717c`。核对[变更说明](skills/academic-narrative-writing/CHANGELOG.md)、[安装与回退](skills/academic-narrative-writing/README.md)、[本版试写记录清单](validation/v2.6.0/reviewed.sha256)或[上版记录](validation/v2.5.0.md)。
